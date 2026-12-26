@@ -1,0 +1,1131 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array}
+\usepackage{caption}
+\captionsetup{font=small}
+\captionsetup[table]{skip=6pt}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={No Wall Is Rough Enough to Carry All the Dry Grain in a Silo},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sym}{\mathbb{S}}
+\newcommand{\Cmc}{\mathcal{C}_{\mathrm{MC}}}
+\newcommand{\Cdp}{\mathcal{C}_{\mathrm{DP}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bsigma}{\boldsymbol{\sigma}}
+\newcommand{\btau}{\boldsymbol{\tau}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bn}{\hat{\mathbf{n}}}
+\newcommand{\bt}{\hat{\mathbf{t}}}
+\newcommand{\be}{\hat{\mathbf{e}}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bv}{\mathbf{v}}
+
+\title[No Wall Carries All the Dry Grain in a Silo]{No Wall Is Rough Enough to Carry All the Dry Grain in a Silo}
+\author{Dave Goel}
+\subjclass[2020]{Primary 74E20; Secondary 74L10, 74G45, 35Q74}
+\keywords{granular statics, arching, Janssen effect, Mohr--Coulomb yield condition, silo, hopper, sandpile, trapdoor, limit analysis, virial identity}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25646481}{December 26, 2026, 04:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PTGHZ.MGFZJ}{mathpreprints.org/PTGHZ.MGFZJ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Classical theories of how dry grains load their container, from Janssen's silo formula of 1895 to Terzaghi's trapdoor, Walker's hopper, and the sandpile models of the 1990s, add a closure assumption to the equations of equilibrium, such as a constant ratio of horizontal to vertical stress. We prove closed-form three-dimensional bounds that need no such assumption. They use only equilibrium, the pointwise Mohr--Coulomb yield condition with internal friction angle $\phi$, and Coulomb friction at the boundary, and they hold for every construction history. In a cohesionless circular silo of radius $R$ and height at least $R\cot\phi$, every piecewise continuously differentiable admissible stress field puts a load of at least $\frac{1}{3}\pi\rho g R^3\cot\phi$ on the floor, the weight of a cone of grain, however rough the wall. Hence the classical passive Janssen saturation load cannot occur when the wall friction coefficient exceeds $3\tan\phi/(2K_p)$, where $K_p = (1+\sin\phi)/(1-\sin\phi)$; this threshold is $0.289$ at $\phi = 30^\circ$. A positive lower bound of the same kind holds for every Lipschitz cross-section and every height. When cohesionless grains slip downward along the whole wall and the top carries no shear moment, the load on a smooth floor lies below an exponentially saturating envelope of Janssen's form, for every bounded Lipschitz cross-section. Without a body force, a cohesionless body in a connected bounded Lipschitz domain with a traction-free boundary patch carries no stress at all, whatever $\phi$ and the boundary friction; it cannot lock itself. For conical hoppers we prove two-sided power-law bounds on the outlet load under explicit conditions on the angles, the outlet friction, and the top shear moment; the upper bound assumes mobilized slip. For every cohesionless sandpile on a flat base we bound the second moment of the basal pressure from both sides, and the lower bound excludes a hydrostatic pressure profile. The bounds extend to trapdoors of arbitrary Lipschitz shape, Drucker--Prager materials, and heterogeneous media. We compare them with conic-programming optima, discrete-element simulations, and the measurements of Janssen (1895), Bertho et~al.\ (2003), and Vanel et~al.\ (1999).\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PTGHZ.MGFZJ}{mathpreprints.org/PTGHZ.MGFZJ} and \href{https://github.com/david44hello/paper_silo_floor_load/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 04:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25646481}{doi:10.5281/zenodo.25646481} (latest \href{https://doi.org/10.5281/zenodo.25646480}{25646480}) \textperiodcentered{} \href{https://github.com/david44hello/paper_silo_floor_load/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+Dry grains in a container do not load its floor with their full weight, because friction passes part of the weight to the walls. The classical predictions of this \emph{arching} effect, for silos~\cite{janssen1895,sperl2006}, trapdoors~\cite{terzaghi1936,terzaghi1943}, hoppers~\cite{jenike1964,walker1966}, and sandpiles~\cite{bouchaud1995,wittmer1996,wittmer1997}, all add a closure assumption to the equations of equilibrium. The best known is Janssen's constant ratio $K$ of horizontal to vertical stress. Some assumption is needed for a formula, because equilibrium gives three equations for the six components of the stress, and measured stresses depend on how the packing was built~\cite{mueth1998,vanel1999pre,didwania2000,goldenberg2005}.
+
+This paper asks what can be proved without a closure. We use only the equilibrium equations $\divg\bsigma = \rho\bg$, the pointwise Mohr--Coulomb (or Drucker--Prager) yield condition, and Coulomb friction at the boundary. From these we derive closed-form bounds for every admissible three-dimensional stress field. We do not assume horizontal uniformity, a constant $K$, prescribed slip surfaces, associated plastic flow, or a construction history. Four consequences can be stated in words. First, no wall is rough enough to carry all the dry grain in a silo: the floor always bears a positive load, and in a deep circular silo at least the weight of a cone of grain. Second, the classical passive Janssen saturation load cannot occur in a deep cohesionless circular silo when the wall friction exceeds an explicit threshold. Third, a cohesionless body with a traction-free boundary patch cannot lock itself: without a body force it carries no stress. Fourth, no cohesionless sandpile on a flat base has a hydrostatic basal pressure, whatever its construction history. Table~\ref{tab:overview} sets our results beside the earlier theories, and Figure~\ref{fig:silo_regime} shows the bounds for a circular silo.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Earlier theories and the bounds proved here. The theorems state all hypotheses.}
+\label{tab:overview}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
+\toprule
+Geometry & What was known & What is proved here \\
+\midrule
+Silo, any slip & Janssen: constant $K$~\cite{janssen1895}. Cowin: averaged equilibrium with an assumed ratio of wall stress to interior stress~\cite{cowin1977}. & Two lower bounds on the floor load. In a deep cohesionless circular silo it is at least $\frac{1}{3}\pi\rho g R^3\cot\phi$ for every wall friction, which excludes the passive Janssen value for $\mu_w > 3\tan\phi/(2K_p)$ (Theorem~\ref{thm:silo_floor}, Corollary~\ref{cor:refute_passive}). \\
+\addlinespace[3pt]
+Silo, mobilized slip & Saturation~\cite{bertho2003}, overshoots~\cite{ovarlez2003}, and the reverse Janssen effect~\cite{mahajan2020} were observed in experiments and simulations. & An upper envelope of Janssen's form with a closed-form ratio $K_-(\phi,\eta)$ for every bounded Lipschitz cross-section; a ceiling for the reverse Janssen effect; no self-locking without load (Theorem~\ref{thm:mobilized_reverse}). \\
+\addlinespace[3pt]
+Conical hopper & Plastic critical equilibrium everywhere, or prescribed radial stress fields~\cite{jenike1964,sokolovskii1965,walker1966,enstad1975}. & Two-sided power-law bounds; an outlet load of cubic order in the outlet radius when the upper exponent exceeds $3$; the necessary condition $R_1 \le 3c/(\rho g)$ for a full cohesive arch (Theorem~\ref{thm:hopper}). \\
+\addlinespace[3pt]
+Sandpile & Moment identities with local closures~\cite{bouchaud1995,wittmer1996,wittmer1997}; a triangular pressure profile excluded for a symmetric wedge~\cite{michalowski2004}. & Two-sided bounds on the second moment of the basal pressure for every cohesionless mound; hydrostatic pressure excluded; a sharper lower bound on the base friction (Theorem~\ref{thm:sandpile}). \\
+\addlinespace[3pt]
+Trapdoor & Vertical slip planes with constant $K$~\cite{terzaghi1936,terzaghi1943}; planar roof mechanisms~\cite{smith2012,osman2019}. & A lower bound for every horizontal Lipschitz trapdoor in three dimensions, with transfer to Drucker--Prager materials and heterogeneous media (Theorem~\ref{thm:unification}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_silo_regime_map.pdf}
+\caption{Bounds for a cohesionless circular silo. (a)~Floor load at $\phi = 30^\circ$, $H = 4R$, on a smooth floor. Solid green: the lower bound of Theorem~\ref{thm:silo_floor}. Dashed blue: the upper bound of Theorem~\ref{thm:mobilized_reverse}(2A) under mobilized slip, drawn up to $\mu_w = \tan 30^\circ \approx 0.5774$. Dots: minima of the discretized conic program (SOCP) of Section~\ref{sec:numerics} on a $16\times 48$ mesh. For $\mu_w > \mu_w^{\mathrm{crit}} = 0.289$ the passive Janssen load (dash-dotted red) lies below the lower bound and cannot occur. (b)~The threshold $\mu_w^{\mathrm{crit}}(\phi)$ (red curve) for deep silos. Above it the passive Janssen saturation value is unattainable. The glass beads of Bertho et~al.~\cite{bertho2003} (nominal $\phi = 25^\circ$, $\mu_w = 0.30$) and the wheat-on-wood cells of Janssen~\cite{janssen1895,sperl2006} lie just above it; Janssen's cells are square, and the square case of~(1B) gives the same threshold. In the violet region $\mu_w \ge \cot\phi$ the bound~(1A) is not available, but~(1B) still excludes the passive Janssen value. Dashed: the cap $\mu_{w,\mathrm{eff}} \le \tan\phi$, which keeps the ceiling of Theorem~\ref{thm:mobilized_reverse}(2B) finite for every $\mu_w$ when $\phi < 45^\circ$.}
+\label{fig:silo_regime}
+\end{figure}
+
+\subsection*{Main results}
+The five theorems are stated in full in Sections~\ref{sec:silo_floor}--\ref{sec:unification}. Here $\rho$ is the mass density, $g$ the gravitational acceleration, $c$ the cohesion, $\mu_w = \tan\delta_w$ the wall friction coefficient, and $K_p = (1+\sin\phi)/(1-\sin\phi) = 1/K_a$ the Rankine ratio. The friction-independent lower bounds in items (1), (3), and (5) integrate the stress over a sloping surface inside the material. They hold for every piecewise-$C^1$ stress field, and more generally under the roof-trace hypothesis of Section~\ref{sec:setup}.
+\begin{enumerate}[label=\textbf{(\arabic*)},itemsep=3pt]
+\item \textbf{Lower bounds for silos (Theorem~\ref{thm:silo_floor}).} Let $F(H)$ be the vertical load on the floor of a silo of height $H$. We prove two lower bounds. The first has Janssen's exponential form with a closed-form ratio $K_+$. It holds for cohesionless grains ($c = 0$, no wall adhesion) in star-shaped cross-sections, under explicit conditions on the wall friction and with zero top shear moment. The second does not depend on wall or floor friction and holds for every Lipschitz cross-section. For cohesionless grains it is always positive, so no wall is rough enough to carry all the grain. For a cohesionless circular silo with $H \ge R\cot\phi$ it reads
+\[
+F(H) \;\ge\; \tfrac{1}{3}\pi\rho g R^3\cot\phi ,
+\]
+the weight of a cone of grain with base radius $R$ and height $R\cot\phi$.
+The passive Janssen saturation value $\rho g\pi R^3/(2\mu_w K_p)$ is smaller than this whenever $\mu_w > \mu_w^{\mathrm{crit}}(\phi) = 3\tan\phi/(2K_p)$, and then no admissible stress field attains it. The threshold is $0.2887$ at $\phi = 30^\circ$. Cowin~\cite{cowin1977} had to assume how the wall stress relates to the interior stress; the two bounds need no such assumption. For a rough wall at $\phi = 30^\circ$, $H = 4R$, and a smooth floor, the second bound lies within $7.7\%$ of the optimum of a discretized conic program (Section~\ref{sec:numerics}).
+
+\item \textbf{Mobilized slip and self-locking (Theorem~\ref{thm:mobilized_reverse}).} Suppose that cohesionless grains slip downward along the whole wall with $0 < \mu_w \le \tan\phi$, and that the top shear moment vanishes. Then, for every bounded Lipschitz cross-section, the load on a smooth floor lies below an exponentially saturating envelope of Janssen's form with a closed-form ratio $K_-(\phi,\eta)$. On circles and circumscribed polygons this is Janssen's formula with $K_-$ in place of $K$. On a frictional floor the bound carries an explicit prefactor, as long as the floor friction is sub-critical. The ratio $K_-$ lies within $1.1\%$ of the active Rankine ratio $K_a$ for $\eta \le 0.4$ and $\phi \in [20^\circ, 50^\circ]$. This is an upper envelope: we do not claim that $F(H)$ converges as $H \to \infty$. A second exponential bound limits the reverse Janssen effect, under conditions stated in the theorem. Finally, a six-line argument excludes self-locking. In a connected bounded Lipschitz domain with a nonempty, relatively open, traction-free boundary patch, a cohesionless stress field with $\divg\bsigma = \mathbf{0}$ vanishes identically, for every $\phi \in (0,\pi/2)$ and every boundary friction.
+
+\item \textbf{Conical hoppers (Theorem~\ref{thm:hopper}).} Let $\alpha$ be the half-angle of the hopper, $R_1$ its outlet radius, and $\alpha + \delta_w < \pi/2$. For cohesionless grains with zero top shear moment we prove a power-law lower bound when $\tan(\alpha+\delta_w) < \cot\phi$, and a power-law upper bound under mobilized downward slip when $\sec\alpha < 2\csc\phi - 1$. Both bound the outlet load minus a multiple of the outlet shear moment, which vanishes on a smooth outlet. When the exponent $m_-$ of the upper bound exceeds $3$, the load on a smooth outlet without surcharge stays below $\rho g\pi R_1^3/[(m_- - 3)\tan\alpha]$ for every fill height. A friction-independent lower bound shows that, for $H \ge R_1\cot\phi$ and without surcharge, a cohesive arch can carry the full weight only if $R_1 \le 3c/(\rho g)$.
+
+\item \textbf{Sandpiles (Theorem~\ref{thm:sandpile}).} Consider a cohesionless mound on a flat base, with a traction-free upper surface that meets the base along its edge and no side walls. Let $\langle r^2\rangle_{\mathrm{base}}$ be the mean of $r^2$ over the base weighted with the basal pressure, and let $I_{r^2}$ and $I_{z^2}$ be the means of $r^2$ and $z^2$ over the volume of the mound. Then
+\[
+I_{r^2} + 2K_a I_{z^2} \;\le\; \langle r^2\rangle_{\mathrm{base}} \;\le\; \min\bigl(R_{\max}^2,\; I_{r^2} + 2K_p I_{z^2}\bigr),
+\]
+where $R_{\max}$ is the largest distance of a base point from the origin. A hydrostatic pressure would give exactly $I_{r^2}$, so it is excluded for every construction history. The theorem does not say that every pile has a central pressure dip. It also raises the necessary base friction of a $30^\circ$ cone at $\phi = 30^\circ$ by $41\%$ over the estimate that uses only $r \le R$. In the experiments of Vanel et~al.~\cite{vanel1999pre}, piles with a central dip and piles with a central peak both lie $7.0\%$ to $8.8\%$ above our lower bound.
+
+\item \textbf{Trapdoors and other materials (Theorem~\ref{thm:unification}).} The friction-independent bound of item~(1) holds for every horizontal Lipschitz trapdoor below a vertical prism of material. This extends the planar results of Smith~\cite{smith2012} and Osman and Jacobsz~\cite{osman2019} to three dimensions. The inequalities also transfer to circular Drucker--Prager yield cones~\cite{drucker1952a,colmenares2002} with $0 < \alpha_{\mathrm{DP}} < 1/(2\sqrt{3})$ (and $k_{\mathrm{DP}} = 0$ for the cohesionless statements), and to variable density, cohesion, and friction, wherever the extremal parameters satisfy the hypotheses of the transferred theorem.
+\end{enumerate}
+
+\subsection*{Relation to earlier work}
+The study of these problems goes back to Coulomb's wedge analysis~\cite{coulomb1776}, Rankine's earth-pressure ratios~\cite{rankine1857}, and Janssen's silo experiments~\cite{janssen1895,sperl2006}. Apart from numerical limit analysis of single problems and special planar mechanisms, the predictions for the four geometries have rested on closure assumptions.
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+\item \emph{Vertical silos:} Janssen~\cite{janssen1895} assumed horizontally uniform vertical stress and a constant horizontal-to-vertical stress ratio $K = \sigma_{rr}/\sigma_{zz}$, obtaining exponential depth saturation $F(H) = \rho g |D| \lambda (1 - e^{-H/\lambda})$. Cowin~\cite{cowin1977} (see also~\cite{sundaram1979}) achieved an important conceptual advance by averaging vertical equilibrium over an arbitrary cross-section $D$, showing that Janssen's differential equation survives with $K(z) = \bar{\sigma}_{nn,\partial D}/\bar{\sigma}_{zz,D}$---yet Cowin's bound still required \emph{assuming} a priori control over this wall-to-interior distribution factor rather than deriving it from interior equilibrium. Subsequent bin-load theories by Walker~\cite{walker1966}, Walters~\cite{walters1973}, Enstad~\cite{enstad1975}, Drescher~\cite{drescher1991}, and Nedderman~\cite{nedderman1992} introduced assumed circular-arc stress trajectories or distribution factors, while experiments and discrete-element simulations uncovered dynamical saturation~\cite{bertho2003}, filling overshoots~\cite{ovarlez2003,boutreux1997,vanel1999epjb,landry2003}, and the \emph{reverse Janssen effect}~\cite{mahajan2020} in which downward wall friction amplifies bottom weight above the hydrostatic column weight.
+\item \emph{Converging hoppers:} Classical theories of Jenike~\cite{jenike1964}, Sokolovskii~\cite{sokolovskii1965}, Walker~\cite{walker1966}, and Enstad~\cite{enstad1975} assumed everywhere-active plastic critical equilibrium with the Haar--von K\'arm\'an intermediate-stress closure or prescribed radial stress fields.
+\item \emph{Sandpiles and heaps:} Following measurements of a central pressure minimum beneath funnel-poured sandpiles~\cite{brockbank1997,vanel1999pre}, Bouchaud, Cates, Wittmer, and Claudin~\cite{bouchaud1995,wittmer1996,wittmer1997} noted global stress-moment identities and introduced hyperbolic local closures (Fixed Principal Axes and Oriented Stress Linearity), Didwania, Cantelaube, and Goddard~\cite{didwania2000} and Goldenberg and Goldhirsch~\cite{goldenberg2005} demonstrated static multiplicity across constitutive and preparation histories, and Michalowski and Park~\cite{michalowski2004} excluded a shape-following triangular basal pressure profile for a symmetric sand wedge via moment equilibrium. Crucially, no closed arbitrary-topography three-dimensional Mohr--Coulomb bracket on the basal radial second moment $\langle r^2\rangle_{\mathrm{base}}$ was proved to tighten the trivial geometric limit $\langle r^2\rangle_{\mathrm{base}} \le R_{\max}^2$ across arbitrary three-dimensional hoop-stress states or to sharpen the minimum base-friction bound.
+\item \emph{Buried trapdoors and underground cavities:} Terzaghi~\cite{terzaghi1936,terzaghi1943} modeled arching above a yielding trapdoor using vertical slip planes and constant $K$, and later models prescribed parabolic or log-spiral arches~\cite{iglesia2014}. Planar active-trapdoor roof-block mechanisms and limit analyses were established by Smith~\cite{smith2012} (recovering the exact planar triangular deep floor $\frac{1}{2}\cot\phi$ for a strip of width $2a$ and shallow-depth formula) and Osman and Jacobsz~\cite{osman2019}. Meanwhile, computational finite-element limit analysis (FELA)~\cite{drucker1952b,salencon1983,sloan1988,sloan1989,lyamin2002,krabbenhoft2007} produces problem-specific numerical brackets via conic programming, while classical yield-design duality~\cite{salencon1983} bounds statically admissible stress states directly (with kinematic collapse-load interpretations requiring associated flow $\psi = \phi$, which real granular media violate~\cite{drescher1993}).
+\end{enumerate}
+
+\subsection*{Method and organization}
+Our unified analytical framework pairs two exact integral tools: (i) a two-dimensional horizontal virial identity coupled to exponential or scale-invariant power-law multipliers and exact von Neumann trace extremals on the three-dimensional Mohr--Coulomb cone, and (ii) an exact three-dimensional eikonal-roof divergence theorem on the Lipschitz distance cone above any cross-section or trapdoor.
+
+Section~\ref{sec:setup} fixes notation and proves the algebraic lemmas and the boundary-trace result. Sections~\ref{sec:silo_floor}--\ref{sec:unification} state and prove Theorems~\ref{thm:silo_floor}--\ref{thm:unification}. Section~\ref{sec:numerics} compares the bounds with discretized conic programs, discrete-element simulations, and published measurements. Section~\ref{sec:discussion} states the scope of the results and four open questions.
+
+\section{Mathematical Formulation and Foundational Lemmas}
+\label{sec:setup}
+
+\subsection{Conventions, Admissible Stress Fields, and Yield Cones}
+
+Let $\Omega \subset \R^3$ be a bounded Lipschitz domain occupied by a static granular continuum with mass density $\rho(\bx) > 0$ (uniform $\rho$ unless stated otherwise in Theorem~\ref{thm:unification}C) and gravitational acceleration $g > 0$. We adopt the \emph{compression-positive} symmetric stress convention $\bsigma(\bx) \in \Sym^3$, where positive eigenvalues correspond to compression and the traction exerted \emph{by the grains on a boundary} with outward unit normal $\bn$ is $\mathbf{t} = \bsigma\bn$, with normal compression $\sigma_{nn} = \bn\cdot\bsigma\bn$ and tangential shear vector $\btau_n = \bsigma\bn - \sigma_{nn}\bn$.
+
+For silos, hoppers, and buried trapdoors (Theorems~\ref{thm:silo_floor}--\ref{thm:hopper} and~\ref{thm:unification}A), the vertical coordinate $z \in [0, H]$ increases \emph{downward} from the top surface $z = 0$ to the floor or outlet $z = H$, so $\bg = +g\be_z$ and static equilibrium reads $\divg\bsigma = \rho g\be_z$. For granular heaps and sandpiles (Theorem~\ref{thm:sandpile}), $z \ge 0$ increases \emph{upward} from the flat base $B \subset \{z = 0\}$ to the traction-free surface $z = h(\bx_\perp)$, so $\bg = -g\be_z$ and $\divg\bsigma = -\rho g\be_z$. We write horizontal coordinates $\bx_\perp = (x, y)$, $r = |\bx_\perp|$, horizontal stress block $\bsigma_{\perp\perp} = (\sigma_{\alpha\beta})_{\alpha,\beta\in\{x,y\}}$, and vertical shear vector $\bsigma_{\perp z} = (\sigma_{xz}, \sigma_{yz})$.
+
+We work in the Sobolev divergence space
+\begin{equation}
+\Sigma(\Omega) := \bigl\{\bsigma \in L^2(\Omega; \Sym^3) : \divg\bsigma \in L^2(\Omega; \R^3)\bigr\},
+\end{equation}
+so that normal traction traces $\bsigma\bn \in H^{-1/2}(\partial\Omega; \R^3)$ are well-defined and the generalized Gauss--Green identity~\cite{evans2015}
+\begin{equation}
+\int_\Omega \bv\cdot(\divg\bsigma)\,dV + \int_\Omega \nabla\bv : \bsigma\,dV = \langle \bsigma\bn, \bv\rangle_{\partial\Omega}
+\end{equation}
+holds for every $\bv \in W^{1,\infty}(\Omega; \R^3)$. For the interior volume-virial and stress-moment theorems (Theorems~\ref{thm:silo_floor}(1A), \ref{thm:mobilized_reverse}, \ref{thm:hopper}(1--2), and \ref{thm:sandpile}), $\bsigma \in \Sigma(\Omega)$ with $L^1$ exterior boundary traces suffices directly via global distributional testing against Lipschitz test fields (using essential suprema/infima on measurable boundary quantities). For the eikonal-roof theorems (Theorems~\ref{thm:silo_floor}(1B), \ref{thm:hopper}(3), and \ref{thm:unification}(5A)), which integrate over an interior Lipschitz subdomain $\mathcal{K}_E \subset \Omega$ whose roof $\Sigma_{\mathrm{roof}}$ has zero volume, we additionally assume that $\bsigma$ is piecewise-$C^1$ (or belongs to $\Sigma(\Omega)$ with an $L^1(\partial\mathcal{K}_E; \R^3)$ normal trace obeying the pointwise Mohr--Coulomb plane-traction inequality $|\btau_n| \le \sigma_{nn}\tan\phi + c$ and $\sigma_{nn} \ge -c\cot\phi$ $\mathcal{H}^2$-a.e.\ on $\Sigma_{\mathrm{roof}}$, which holds automatically for any continuous or piecewise-$C^1$ admissible stress field). Throughout, the continuous extensions $(1 - e^{-\alpha H})/\alpha := H$ and $(e^{+\alpha H} - 1)/\alpha := H$ are understood at $\alpha = 0$ (i.e.\ $\mu_w = 0$).
+
+Let $\lambda_1(\bsigma) \ge \lambda_2(\bsigma) \ge \lambda_3(\bsigma)$ denote the ordered eigenvalues of $\bsigma \in \Sym^3$. For internal friction angle $\phi \in (0, \pi/2)$, define the classical Rankine passive and active ratios
+\begin{equation}
+K_p := \frac{1 + \sin\phi}{1 - \sin\phi} > 1, \qquad K_a := \frac{1 - \sin\phi}{1 + \sin\phi} = K_p^{-1} \in (0, 1).
+\end{equation}
+The cohesionless and cohesive-frictional three-dimensional Mohr--Coulomb cones ($c \ge 0$) are
+\begin{align}
+\Cmc(\phi, 0) &:= \bigl\{\bsigma \in \Sym^3_+ : \lambda_1(\bsigma) \le K_p\lambda_3(\bsigma)\bigr\}, \\
+\Cmc(\phi, c) &:= \bigl\{\bsigma \in \Sym^3 : \tilde{\bsigma} := \bsigma + c\cot\phi\,\mathbf{I} \in \Cmc(\phi, 0)\bigr\}.
+\end{align}
+Equivalently, $\lambda_1(\bsigma) - K_p\lambda_3(\bsigma) \le 2c\sqrt{K_p}$ and $\lambda_3(\bsigma) \ge -c\cot\phi$. At fixed $c > 0$, as $\phi \to 0^+$ the cone $\Cmc(\phi, c)$ converges to the Tresca cone $\lambda_1 - \lambda_3 \le 2c$; for cohesionless grains ($c = 0$), $\Cmc(\phi, 0) \subset \Sym^3_+$ collapses as $\phi \to 0^+$ to the nonnegative isotropic ray $\{p\mathbf{I} : p \ge 0\}$. On any wall with outward normal $\bn$ and orthogonal wall-tangent shear components $(\tau_w, \tau_\theta)$, three-dimensional Coulomb wall friction ($\mu_w = \tan\delta_w \ge 0$, wall adhesion $c_w \ge 0$) requires $\sqrt{\tau_w^2 + \tau_\theta^2} \le \mu_w \sigma_{nn} + c_w$ with $\sigma_{nn} \ge 0$; in particular, on a vertical wall ($\tau_w = \sigma_{nz}$, $\tau_\theta = \sigma_{nt}$),
+\begin{equation}
+\sqrt{\sigma_{nz}^2 + \sigma_{nt}^2} \le \mu_w \sigma_{nn} + c_w, \qquad \sigma_{nn} \ge 0.
+\end{equation}
+On a horizontal floor $z = H$ with Coulomb friction coefficient $\mu_b \ge 0$, $|\bsigma_{\perp z}| \le \mu_b\sigma_{zz}$; because weak boundary-trace transmission (Proposition~\ref{prop:trace} below) enforces $\sigma_{zz} \ge 0$ and $|\bsigma_{\perp z}| \le \sigma_{zz}\tan\phi$ $\mathcal{H}^2$-a.e.\ on any flat cohesionless boundary face, we define the effective floor friction
+\begin{equation}
+\mu_{b,\mathrm{eff}} := \min(\mu_b, \tan\phi).
+\end{equation}
+
+\subsection{Foundational Algebraic Lemmas}
+
+\begin{lemma}[Mohr--Coulomb Plane-Traction Equivalence]
+\label{lem:mc_equiv}
+For any $\bsigma \in \Sym^3$ and $\phi \in (0, \pi/2)$, $\bsigma \in \Cmc(\phi, 0)$ if and only if $\sigma_{nn} \ge 0$ and $|\btau_n| \le \sigma_{nn}\tan\phi$ for every unit vector $\bn \in S^2$. More generally, $\bsigma \in \Cmc(\phi, c)$ ($c \ge 0$) if and only if $|\btau_n| \le \sigma_{nn}\tan\phi + c$ and $\sigma_{nn} \ge -c\cot\phi$ for all $\bn \in S^2$.
+\end{lemma}
+
+\begin{proof}
+\textit{Step 1.} Diagonalize $\bsigma = \mathrm{diag}(\lambda_1, \lambda_2, \lambda_3)$ with $\lambda_1 \ge \lambda_2 \ge \lambda_3$, and write $\bn = (n_1, n_2, n_3) \in S^2$ with weights $p_i = n_i^2 \ge 0$, $\sum_i p_i = 1$. Then $\sigma_{nn} = \sum_i \lambda_i p_i$ and $\sigma_{nn}^2 + |\btau_n|^2 = |\bsigma\bn|^2 = \sum_i \lambda_i^2 p_i$.
+
+\noindent\textit{Step 2.} For $c = 0$, if $\bsigma = \mathbf{0}$ both sides hold trivially. If $\lambda_3 < 0$, then $\bsigma \notin \Cmc(\phi, 0)$ (since $\Cmc(\phi, 0) \subset \Sym^3_+$) and testing $\bn = \be_3$ gives $\sigma_{nn} = \lambda_3 < 0$, violating $\sigma_{nn} \ge 0$; thus both sides require $\lambda_3 \ge 0$. If $\lambda_3 = 0 < \lambda_1$, then $\bsigma \notin \Cmc(\phi, 0)$ (since $\lambda_1 > 0 = K_p\lambda_3$), and testing $\bn = \sqrt{1 - \varepsilon}\,\be_3 + \sqrt{\varepsilon}\,\be_1$ ($\varepsilon \in (0, 1)$) gives $\sigma_{nn} = \varepsilon\lambda_1$ and $|\btau_n| = \sqrt{\varepsilon(1 - \varepsilon)}\lambda_1$, so $|\btau_n|/\sigma_{nn} = \sqrt{(1 - \varepsilon)/\varepsilon} \to \infty$ as $\varepsilon \to 0^+$, violating $|\btau_n| \le \sigma_{nn}\tan\phi$. Thus we may assume $\lambda_1 \ge \lambda_3 > 0$.
+
+\noindent\textit{Step 3.} Then $|\btau_n| \le \sigma_{nn}\tan\phi$ is equivalent to $|\bsigma\bn|^2 \le \sec^2\phi\,\sigma_{nn}^2$. At fixed $\sigma_{nn} \in [\lambda_3, \lambda_1]$, the linear function $\sum_i \lambda_i^2 p_i$ subject to $\sum_i \lambda_i p_i = \sigma_{nn}$ is maximized on the extreme edge $p_2 = 0$, yielding $(\lambda_1 + \lambda_3)\sigma_{nn} - \lambda_1\lambda_3$.
+
+\noindent\textit{Step 4.} Maximizing over $s = \sigma_{nn} \in [\lambda_3, \lambda_1]$ gives $\max_{\bn}(|\bsigma\bn|^2/\sigma_{nn}^2) = \max_s [(\lambda_1+\lambda_3)/s - \lambda_1\lambda_3/s^2] = (\lambda_1+\lambda_3)^2/(4\lambda_1\lambda_3)$, attained at $s = 2\lambda_1\lambda_3/(\lambda_1+\lambda_3) \in [\lambda_3, \lambda_1]$.
+
+\noindent\textit{Step 5.} Hence $(\lambda_1+\lambda_3)^2/(4\lambda_1\lambda_3) \le \sec^2\phi = (1-\sin^2\phi)^{-1} \iff [(\lambda_1-\lambda_3)/(\lambda_1+\lambda_3)]^2 \le \sin^2\phi \iff \lambda_1 \le K_p\lambda_3$ with $\lambda_3 > 0$.
+
+\noindent\textit{Step 6.} For $c > 0$, apply steps~1--5 to the shifted tensor $\tilde{\bsigma} = \bsigma + c\cot\phi\,\mathbf{I}$, which has $\tilde{\sigma}_{nn} = \sigma_{nn} + c\cot\phi$ and $\tilde{\btau}_n = \btau_n$, so $|\tilde{\btau}_n| \le \tilde{\sigma}_{nn}\tan\phi \iff |\btau_n| \le \sigma_{nn}\tan\phi + c$.
+\end{proof}
+
+\begin{proposition}[Weak $H(\divg)$ Boundary-Trace Transmission]
+\label{prop:trace}
+Let $\Omega \subset \R^3$ be a bounded Lipschitz domain and let $\bsigma \in \Sigma(\Omega)$ obey $\bsigma(\bx) \in \Cmc(\phi, c)$ a.e.\ in $\Omega$ ($\phi \in (0, \pi/2)$, $c \ge 0$) with an $L^1(\partial\Omega; \R^3)$ normal traction trace $\mathbf{t}_n = \sigma_{nn}\bn + \btau_n$. Then on every flat boundary face (such as a silo floor, hopper outlet, sandpile base, or horizontal trapdoor) and on every relatively open $C^2$ boundary patch $S \subset \partial\Omega$ (such as circular, elliptical, conical, or polygonal wall faces),
+\begin{equation}
+\sigma_{nn} \ge -c\cot\phi \quad \text{and} \quad |\btau_n| \le \sigma_{nn}\tan\phi + c \qquad \mathcal{H}^2\text{-a.e.\ on } S.
+\end{equation}
+In particular, when $c = 0$: (i)~$\sigma_{zz} \ge 0$ and $|\bsigma_{\perp z}| \le \sigma_{zz}\tan\phi$ $\mathcal{H}^2$-a.e.\ on every flat horizontal floor or base (justifying basal pressure nonnegativity in Theorem~\ref{thm:sandpile} and $\mu_{b,\mathrm{eff}} = \min(\mu_b, \tan\phi)$ in weak $H(\divg)$), and (ii)~on every piecewise-$C^2$ lateral wall, $|\btau_n| \le \sigma_{nn}\tan\phi$ $\mathcal{H}^2$-a.e.\ (justifying $\mu_{w,\mathrm{eff}} = \min(\mu_w, \tan\phi)$ in weak $H(\divg)$).
+\end{proposition}
+
+\begin{proof}
+\textit{Step 1.} Fix any compactly contained open subset $S' \Subset S$ lying inside a single local coordinate chart of $S$. Since $S$ is $C^2$ (with $C^1$ outward unit normal $\bn$), for sufficiently small $\delta > 0$ the inward normal collar $\Phi(\mathbf{y}, s) := \mathbf{y} - s\bn(\mathbf{y})$ maps $S' \times (0, \delta)$ diffeomorphically onto $U_\delta \subset \Omega$ with $\nabla s(\bx) = -\bn(\mathbf{y})$ identically on $U_\delta$ (by Gauss's lemma, $\bn(\mathbf{y})\cdot\partial_\alpha(\mathbf{y} - s\bn(\mathbf{y})) = 0$; Jacobian $1 + O(s)$).
+
+\noindent\textit{Step 2.} For any nonnegative $\psi \in C_c^1(S')$ and any $C^1$ unit tangent field $\be_\tau \perp \bn$ on $S'$, set $\boldsymbol{\xi}(\mathbf{y}) := \tan\phi\,\bn(\mathbf{y}) - \be_\tau(\mathbf{y})$ (or $\boldsymbol{\xi} := \bn$ for the normal bound) and define $\mathbf{w}_\delta(\Phi(\mathbf{y}, s)) := (1 - s/\delta)_+\,\psi(\mathbf{y})\,\boldsymbol{\xi}(\mathbf{y}) \in W^{1,\infty}(\Omega; \R^3)$, extended by $\mathbf{0}$ outside $U_\delta$. Testing $\divg\bsigma \in L^2(\Omega; \R^3)$ against $\mathbf{w}_\delta$ via Gauss--Green yields
+\begin{equation*}
+\int_{S'} \psi\,(\mathbf{t}_n\cdot\boldsymbol{\xi})\,dA = \frac{1}{\delta}\int_{U_\delta} \psi(\mathbf{y})\bigl(\bsigma(\bx)\bn(\mathbf{y})\bigr)\cdot\boldsymbol{\xi}(\mathbf{y})\,dV + R_\delta,
+\end{equation*}
+where the remainder $R_\delta$ combines the divergence term $\int_{U_\delta} (\divg\bsigma)\cdot\mathbf{w}_\delta\,dV$ and the bounded tangential-gradient term $(1-s/\delta)\nabla_\parallel(\psi\boldsymbol{\xi}) : \bsigma$. By absolute continuity of the Lebesgue integral for $\bsigma, \divg\bsigma \in L^1(\Omega)$, $R_\delta \to 0$ as $\delta \to 0^+$.
+
+\noindent\textit{Step 3.} At a.e.\ $\bx = \Phi(\mathbf{y}, s) \in U_\delta$, Lemma~\ref{lem:mc_equiv} applied pointwise to $\bsigma(\bx) \in \Cmc(\phi, c)$ with unit vector $\bn(\mathbf{y})$ yields $(\bsigma(\bx)\bn(\mathbf{y}))\cdot\boldsymbol{\xi}(\mathbf{y}) \ge -c$ (respectively $\ge -c\cot\phi$ for $\boldsymbol{\xi} = \bn$). Since $\frac{1}{\delta}\int_{U_\delta}\psi(\mathbf{y})\,dV \to \int_{S'}\psi\,dA$, letting $\delta \to 0^+$ yields $\int_{S'}\psi(\sigma_{nn}\tan\phi - \btau_n\cdot\be_\tau + c)\,dA \ge 0$ and $\int_{S'}\psi(\sigma_{nn} + c\cot\phi)\,dA \ge 0$ for all nonnegative $\psi \in C_c^1(S')$. Taking a countable dense family of $C^1$ unit tangent fields $\be_\tau$ on $S'$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Exact Linear-Form Extremals on $\Cmc(\phi, 0)$]
+\label{lem:cone_extremals}
+For any $\mathbf{A} \in \Sym^3$ with ordered eigenvalues $a_1 \ge a_2 \ge a_3$:
+\begin{enumerate}
+\item $\Tr(\mathbf{A}\bsigma) \le 0$ for all $\bsigma \in \Cmc(\phi, 0)$ if and only if $K_p \sum_{a_i > 0} a_i + \sum_{a_i < 0} a_i \le 0$.
+\item $\Tr(\mathbf{A}\bsigma) \ge 0$ for all $\bsigma \in \Cmc(\phi, 0)$ if and only if $\sum_{a_i > 0} a_i + K_p \sum_{a_i < 0} a_i \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textit{Step 1.} By positive homogeneity of $\Cmc(\phi, 0)$ (noting that $\lambda_3 = 0 \implies \bsigma = \mathbf{0}$), the nonzero cone is generated by $\mathcal{B} := \{\bsigma \in \Sym^3 : \mathbf{I} \preceq \bsigma \preceq K_p\mathbf{I}\}$.
+
+\noindent\textit{Step 2.} By the von Neumann trace inequality~\cite{mirsky1975}, $\max_{\bsigma\in\mathcal{B}} \Tr(\mathbf{A}\bsigma) = \max_{1 \le \lambda_i \le K_p} \sum_{i=1}^3 a_i\lambda_i = K_p \sum_{a_i > 0} a_i + \sum_{a_i < 0} a_i$, attained when $\bsigma$ shares the eigenbasis of $\mathbf{A}$ with $\lambda_i = K_p$ for $a_i > 0$ and $\lambda_i = 1$ for $a_i \le 0$.
+
+\noindent\textit{Step 3.} Replacing $\mathbf{A}$ by $-\mathbf{A}$ gives~(2).
+\end{proof}
+
+\begin{lemma}[Closed-Form Cone Thresholds $K_+(\phi, \eta)$ and $K_-(\phi, \eta)$]
+\label{lem:k_roots}
+Let $\phi \in (0, \pi/2)$ and $\eta \ge 0$. Define the symmetric matrix family
+\begin{equation}
+\mathbf{A}(K, \xi) := \begin{pmatrix} 1 & 0 & \xi \\ 0 & 1 & 0 \\ \xi & 0 & -2K \end{pmatrix}, \qquad K > 0, \quad |\xi| \le \eta K.
+\end{equation}
+\begin{enumerate}
+\item \emph{(Upper threshold $K_+$):} $\Tr(\mathbf{A}(K, \xi)\bsigma) \le 0$ for all $\bsigma \in \Cmc(\phi, 0)$ and all $|\xi| \le \eta K$ if and only if $\eta < \cot\phi$ and $K \ge K_+(\phi, \eta)$, where
+\begin{equation}
+K_+(\phi, \eta) := \frac{2 + \sin\phi + \sin^2\phi + \sin\phi\sqrt{(3 + \sin\phi)^2 + 4\eta^2(1 + \sin\phi)}}{2(\cos^2\phi - \eta^2\sin^2\phi)}.
+\label{eq:K_plus}
+\end{equation}
+\item \emph{(Lower threshold $K_-$):} $\Tr(\mathbf{A}(K, \xi)\bsigma) \ge 0$ for all $\bsigma \in \Cmc(\phi, 0)$ and all $|\xi| \le \eta K$ if and only if $0 < K \le K_-(\phi, \eta)$, where, valid for \emph{all} $\phi \in (0, \pi/2)$ and \emph{all} $\eta \ge 0$,
+\begin{equation}
+K_-(\phi, \eta) := \frac{2(1 - \sin\phi)}{2 - \sin\phi + \sin^2\phi + \sin\phi\sqrt{(3 - \sin\phi)^2 + 4\eta^2(1 - \sin\phi)}} > 0.
+\label{eq:K_minus}
+\end{equation}
+\item \emph{(Exact limits and monotonicity):} $K_+(\phi, 0) = K_p$ and $K_-(\phi, 0) = K_a$; as $\phi \to 0^+$, $K_\pm(\phi, \eta) = 1 \pm \frac{1}{2}(1 + \sqrt{9 + 4\eta^2})\sin\phi + O(\sin^2\phi)$; and the product $\eta\,K_-(\phi, \eta)$ is strictly increasing in $\eta > 0$ and strictly decreasing in $\phi \in (0, \pi/2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textit{Step 1.} The eigenvalues of $\mathbf{A}(K, \xi)$ are $a_2 = 1 > 0$ and $a_{1,3} = \frac{1 - 2K}{2} \pm \Delta(\xi)$ with $\Delta(\xi) := \sqrt{(K + \frac{1}{2})^2 + \xi^2}$. Since $\Delta(\xi) > |K - \frac{1}{2}|$, we always have $a_1 > 0$ and $a_3 < 0$.
+
+\noindent\textit{Step 2.} By Lemma~\ref{lem:cone_extremals}(1), $\Tr(\mathbf{A}\bsigma) \le 0$ iff $K_p(1 + a_1) + a_3 \le 0$, i.e., $(K_p - 1)\Delta(\xi) \le (K_p + 1)K - \frac{1}{2}(3K_p + 1)$. Since $\Delta(\xi)$ increases with $|\xi|$, the worst case is $|\xi| = \eta K$. Dividing by $K_p + 1$ and using $(K_p - 1)/(K_p + 1) = \sin\phi$ and $(3K_p + 1)/(2K_p + 2) = 1 + \frac{1}{2}\sin\phi$ yields
+\begin{equation*}
+\sin\phi\sqrt{\left(K + \tfrac{1}{2}\right)^2 + \eta^2 K^2} \le K - \left(1 + \tfrac{1}{2}\sin\phi\right).
+\end{equation*}
+
+\noindent\textit{Step 3.} The right-hand side must be positive ($K > 1 + \frac{1}{2}\sin\phi$) and exceed the left-hand side as $K \to \infty$, which holds iff $\sin\phi\sqrt{1 + \eta^2} < 1 \iff \eta < \cot\phi$. Squaring cancels $\frac{1}{4}\sin^2\phi$ identically and gives the quadratic
+\begin{equation*}
+(\cos^2\phi - \eta^2\sin^2\phi)K^2 - (2 + \sin\phi + \sin^2\phi)K + (1 + \sin\phi) \ge 0,
+\end{equation*}
+whose discriminant factors as $\sin^2\phi[(3+\sin\phi)^2 + 4\eta^2(1+\sin\phi)] > 0$; the condition $K > 1 + \frac{1}{2}\sin\phi$ uniquely selects the larger root~\eqref{eq:K_plus}.
+
+\noindent\textit{Step 4.} By Lemma~\ref{lem:cone_extremals}(2), $\Tr(\mathbf{A}\bsigma) \ge 0$ iff $1 + a_1 + K_p a_3 \ge 0$, which upon dividing by $K_p + 1$ at $|\xi| = \eta K$ yields
+\begin{equation*}
+\sin\phi\sqrt{\left(K + \tfrac{1}{2}\right)^2 + \eta^2 K^2} \le \left(1 - \tfrac{1}{2}\sin\phi\right) - K.
+\end{equation*}
+At $K = 0$, $\mathrm{LHS} = \frac{1}{2}\sin\phi < 1 - \frac{1}{2}\sin\phi = \mathrm{RHS}$; as $K$ rises to $1 - \frac{1}{2}\sin\phi$, LHS strictly increases while RHS decreases to $0$. Thus a unique positive root $K_- \in (0, 1 - \frac{1}{2}\sin\phi)$ exists for \emph{every} $\phi \in (0, \pi/2)$ and \emph{every} $\eta \ge 0$. Squaring cancels $\frac{1}{4}\sin^2\phi$ and yields $(\cos^2\phi - \eta^2\sin^2\phi)K^2 - (2 - \sin\phi + \sin^2\phi)K + (1 - \sin\phi) \ge 0$, whose unique root in $(0, 1 - \frac{1}{2}\sin\phi)$ is given uniformly across all $\eta \ge 0$ (including the linear degeneracy at $\eta = \cot\phi$ and the regime $\eta > \cot\phi$ where the quadratic leading coefficient is negative) by the rationalized formula~\eqref{eq:K_minus}.
+
+\noindent\textit{Step 5.} Setting $\eta = 0$ yields $K_+(\phi, 0) = K_p$ and $K_-(\phi, 0) = K_a$. Finally, writing $s = \sin\phi \in (0, 1)$,
+\begin{equation*}
+\frac{1}{\eta K_-(\phi, \eta)} = \frac{1}{2\eta}\!\left(\frac{2 - s + s^2}{1 - s}\right) + \frac{1}{2}\sqrt{\frac{1}{\eta^2}\!\left[\frac{s(3 - s)}{1 - s}\right]^2 + \frac{4s^2}{1 - s}}
+\end{equation*}
+has every term strictly decreasing in $\eta > 0$ and strictly increasing in $s \in (0, 1)$ (since $\frac{d}{ds}\frac{2-s+s^2}{1-s} = \frac{1 + 2s - s^2}{(1-s)^2} > 0$ and $\frac{d}{ds}\frac{s(3-s)}{1-s} = \frac{3 - 2s + s^2}{(1-s)^2} > 0$), proving~(3).
+\end{proof}
+
+\begin{lemma}[3D Wall Coulomb-Cone Corner Inequality]
+\label{lem:wall_cone}
+At any point on a vertical wall with outward normal $\bn$, horizontal unit tangent $\bt$, support distance $h := \bx_\perp\cdot\bn$, and tangential lever $t := \bx_\perp\cdot\bt$, suppose $\sqrt{\sigma_{nz}^2 + \sigma_{nt}^2} \le \mu_w \sigma_{nn}$ with $\sigma_{nn} \ge 0$. Then:
+\begin{enumerate}
+\item Whenever $h > \mu_w |t|$, for both signs of wall shear, $|\sigma_{nz}| \le \frac{\mu_w}{\sqrt{h^2 - \mu_w^2 t^2}}(h\sigma_{nn} + t\sigma_{nt})$.
+\item For any $h \in \R$, if downward wall slip is fully mobilized ($\sigma_{nz} = +\mu_w\sigma_{nn}$), then $\sigma_{nt} = 0$ identically, and for every $H_{\sup} > 0$ with $h \le H_{\sup}$ we have the undivided inequality $\mu_w(h\sigma_{nn} + t\sigma_{nt}) = \mu_w h\sigma_{nn} \le H_{\sup}\,\sigma_{nz}$ (hence $h\sigma_{nn} + t\sigma_{nt} \le (H_{\sup}/\mu_w)\,\sigma_{nz}$ whenever $\mu_w > 0$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textit{Step 1.} For either sign $\epsilon \in \{+1, -1\}$, the Cauchy--Schwarz inequality in $\R^2$ gives
+\begin{equation*}
+\epsilon\sigma_{nz}\sqrt{h^2 - \mu_w^2 t^2} - \mu_w t\,\sigma_{nt} \le \sqrt{(h^2 - \mu_w^2 t^2) + \mu_w^2 t^2}\sqrt{\sigma_{nz}^2 + \sigma_{nt}^2} = h\sqrt{\sigma_{nz}^2 + \sigma_{nt}^2} \le \mu_w h\,\sigma_{nn}.
+\end{equation*}
+Rearranging and dividing by $\sqrt{h^2 - \mu_w^2 t^2} > 0$ yields~(1).
+
+\noindent\textit{Step 2.} If $\sigma_{nz} = +\mu_w\sigma_{nn}$, then $\sigma_{nt}^2 \le \mu_w^2\sigma_{nn}^2 - \sigma_{nz}^2 = 0 \implies \sigma_{nt} = 0$; multiplying $h \le H_{\sup}$ by $\mu_w\sigma_{nn} = \sigma_{nz} \ge 0$ gives~(2).
+\end{proof}
+
+\begin{lemma}[Rotation-Invariant Horizontal-to-Vertical Stress Bracket]
+\label{lem:rot_bracket}
+For every $\bsigma \in \Cmc(\phi, c)$ ($\phi \in (0, \pi/2)$, $c \ge 0$) and every orthonormal frame $(\be_x, \be_y, \be_z)$:
+\begin{align}
+2 K_a \sigma_{zz} - 4c\sqrt{K_a} &\le \sigma_{xx} + \sigma_{yy} \le 2 K_p \sigma_{zz} + 4c\sqrt{K_p}, \label{eq:rot3d}\\
+K_a \sigma_{zz} - 2c\sqrt{K_a} &\le \sigma_{xx} \le K_p \sigma_{zz} + 2c\sqrt{K_p}. \label{eq:rot2d}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\textit{Step 1.} For $c = 0$, $\lambda_3\mathbf{I} \preceq \bsigma \preceq \lambda_1\mathbf{I}$ with $\lambda_1 \le K_p\lambda_3$, so every diagonal entry satisfies $\sigma_{xx}, \sigma_{yy}, \sigma_{zz} \in [\lambda_3, \lambda_1]$ in every rotated frame. Thus $K_a\sigma_{zz} \le \lambda_3 \le \sigma_{xx} \le \lambda_1 \le K_p\sigma_{zz}$, and identically for $\sigma_{yy}$; summing gives~\eqref{eq:rot3d}.
+
+\noindent\textit{Step 2.} For $c > 0$, apply step~1 to $\tilde{\bsigma} = \bsigma + c\cot\phi\,\mathbf{I} \in \Cmc(\phi, 0)$ and use $2(1 - K_a)c\cot\phi = 4c\sqrt{K_a}$ and $2(K_p - 1)c\cot\phi = 4c\sqrt{K_p}$.
+\end{proof}
+
+\section{Theorem 1: Two-Regime 3D Silo Apparent-Mass Floor}
+\label{sec:silo_floor}
+
+Consider a vertical silo $\Omega = D \times (0, H)$ of bounded Lipschitz cross-section $D \subset \R^2$ (area $|D|$), obeying $\divg\bsigma = \rho g\be_z$, $\bsigma \in \Cmc(\phi, c)$, wall friction $\sqrt{\sigma_{nz}^2 + \sigma_{nt}^2} \le \mu_w\sigma_{nn} + c_w$ on $\partial D \times (0, H)$, and top vertical surcharge $\sigma_{zz}(\bx_\perp, 0) = q_0(\bx_\perp) \ge 0$ (total surcharge $Q_0 := \int_D q_0\,dA$). Define the slice vertical load and horizontal shear moment
+\begin{equation}
+F(z) := \int_D \sigma_{zz}(\bx_\perp, z)\,dA, \qquad M(z) := \int_D \bx_\perp\cdot\bsigma_{\perp z}(\bx_\perp, z)\,dA
+\end{equation}
+(note that $M(0) = 0$ depends on the chosen origin unless the top horizontal shear resultant vanishes, and holds automatically under pointwise zero top shear $\bsigma_{\perp z}(\bx_\perp, 0) = \mathbf{0}$).
+
+\begin{theorem}[Two-Regime Exact 3D Silo Apparent-Mass Floor]
+\label{thm:silo_floor}
+Every admissible three-dimensional stress field in $\Omega = D \times (0, H)$ satisfies both lower bounds below:
+\begin{enumerate}
+\item[\textbf{(1A)}] \textbf{Virial-Exponential Floor (Star-Shaped Cross-Sections, $c = c_w = 0$, $M(0) = 0$):} Suppose $D$ is star-shaped about the origin with $\operatorname*{ess\,inf}_{\partial D}(h - \mu_w|t|) > 0$ (where $h := \bx_\perp\cdot\bn$ and $t := \bx_\perp\cdot\bt$) and $M(0) = 0$. Set
+\begin{equation}
+\lambda_D^+ := \operatorname*{ess\,sup}_{\partial D} \frac{\mu_w}{\sqrt{h^2 - \mu_w^2 t^2}}, \qquad R_{\max} := \max_{\overline{D}} |\bx_\perp|, \qquad \eta_D^+ := \lambda_D^+ R_{\max}.
+\end{equation}
+Whenever $\eta_D^+ < \cot\phi$, let $\alpha_+ := 2\lambda_D^+ K_+(\phi, \eta_D^+)$ via~\eqref{eq:K_plus}. Then
+\begin{equation}
+F(H) - \lambda_D^+ M(H) \ge Q_0\,e^{-\alpha_+ H} + \rho g |D|\,\frac{1 - e^{-\alpha_+ H}}{\alpha_+}.
+\label{eq:thm1A}
+\end{equation}
+On a smooth floor ($\mu_b = 0$), $M(H) = 0$; on any frictional floor ($\mu_b \ge 0$), $|M(H)| \le \mu_{b,\mathrm{eff}} R_{\max} F(H)$, giving
+\begin{equation}
+F(H) \ge \frac{1}{1 + \eta_D^+\mu_{b,\mathrm{eff}}}\left(Q_0\,e^{-\alpha_+ H} + \rho g |D|\,\frac{1 - e^{-\alpha_+ H}}{\alpha_+}\right).
+\label{eq:thm1A_rough}
+\end{equation}
+In particular, taking the origin at the symmetry center (so that $M(0) = 0$ and $M(H)$ are evaluated about that center): for a centered circular silo of radius $R$, $\lambda_D^+ = \mu_w/R$, $\eta_D^+ = \mu_w$, and $K_+(\phi, \mu_w) \to K_p$ as $\mu_w \to 0^+$ (asymptotically exact); for a centered square silo of side $L = 2a$, $\lambda_D^+ = \mu_w/(a\sqrt{1-\mu_w^2})$ ($\mu_w < 1$) and $\eta_D^+ = \sqrt{2}\,\mu_w/\sqrt{1-\mu_w^2}$; for a centered ellipse $x^2/a^2 + y^2/b^2 \le 1$ ($a \ge b$), $\bv = \bx_\perp$ satisfies the wall corner condition $h > \mu_w|t|$ whenever $\mu_w(a^2 - b^2)/(2ab) < 1$ (with the exponential multiplier still requiring $\eta_D^+ < \cot\phi$; see Remark~\ref{rem:ellipse} for arbitrary aspect ratios).
+
+\item[\textbf{(1B)}] \textbf{3D Eikonal-Roof Arching Floor (All Lipschitz $D$, All $\mu_w, \mu_b \in [0, \infty]$, $c \ge 0$):} Assume the roof-trace hypothesis of Section~\ref{sec:setup}, which holds for every piecewise-$C^1$ field. Let $d_{\partial D}(\bx_\perp) := \dist(\bx_\perp, \partial D)$, $D_{\mathrm{roof}} := \{\bx_\perp \in D : d_{\partial D}(\bx_\perp) < H\tan\phi\}$, and $D_{\mathrm{cap}} := D \setminus D_{\mathrm{roof}}$. Then, independently of wall and floor friction,
+\begin{equation}
+F(H) \ge \rho g \int_D \min\!\bigl(H,\; d_{\partial D}(\bx_\perp)\cot\phi\bigr)\,dA + \int_{D_{\mathrm{cap}}} q_0(\bx_\perp)\,dA - c\cot\phi\,|D_{\mathrm{roof}}|.
+\label{eq:thm1B}
+\end{equation}
+For deep cohesionless silos ($c = 0$), Eq.~\eqref{eq:thm1B} evaluates in closed form to:
+\begin{itemize}
+\item Circle of radius $R$ ($H \ge R\cot\phi$): $F(H) \ge \frac{1}{3}\pi\rho g R^3\cot\phi$.
+\item Square of side $L$ ($H \ge \frac{1}{2}L\cot\phi$): $F(H) \ge \frac{1}{6}\rho g L^3\cot\phi$.
+\item Rectangle $a \times b$ with $a \le b$ ($H \ge \frac{1}{2}a\cot\phi$): $F(H) \ge \rho g\cot\phi\left(\frac{1}{4}a^2 b - \frac{1}{12}a^3\right)$.
+\item Planar slit of width $2W$ ($H \ge W\cot\phi$): $F(H)/\text{length} \ge \rho g W^2\cot\phi$.
+\end{itemize}
+For deep cohesive silos ($c > 0$, $q_0 = 0$), bottom support can vanish ($F(H) = 0$) only when $R \le R_{\mathrm{crit}} := 3c/(\rho g)$ (circle) or $L \le L_{\mathrm{crit}} := 6c/(\rho g)$ (square), independent of $\phi$, $\mu_w$, and $\mu_b$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Unattainability of Classical Passive Janssen]
+\label{cor:refute_passive}
+In a deep cohesionless circular silo ($H \ge R\cot\phi$, under the eikonal roof-trace hypothesis of Section~\ref{sec:setup}), whenever wall friction exceeds
+\begin{equation}
+\mu_w > \mu_w^{\mathrm{crit}}(\phi) := \frac{3\tan\phi}{2 K_p} = \frac{3\sin\phi(1-\sin\phi)}{2\cos\phi(1+\sin\phi)},
+\end{equation}
+the classical passive Janssen saturation value $F_J^{\mathrm{pass}} = \rho g \pi R^3/(2\mu_w K_p)$ lies strictly below $\frac{1}{3}\pi\rho g R^3\cot\phi$ and is therefore strictly unattainable for any statically admissible three-dimensional Mohr--Coulomb stress field. At $\phi = 30^\circ$, $\mu_w^{\mathrm{crit}} = \sqrt{3}/6 \approx 0.2887$; at $\mu_w = \tan 30^\circ \approx 0.5774$, every admissible bottom weight satisfies $F(H) \ge 2 F_J^{\mathrm{pass}}$.
+\end{corollary}
+
+\begin{corollary}[Cohesive Circular Silo Extension]
+\label{cor:cohesive_silo}
+In a circular silo of radius $R$ centered at the origin with internal cohesion $c \ge 0$, wall adhesion $c_w \ge 0$, zero centered top shear moment $M(0) = 0$, and $0 < \mu_w < \cot\phi$, shifting $\tilde{\bsigma} = \bsigma + c\cot\phi\,\mathbf{I}$ in Theorem~\ref{thm:silo_floor}(1A) yields
+\begin{equation}
+F(H) - \frac{\mu_w}{R}M(H) \ge Q_0 e^{-\alpha_+ H} + \rho g\pi R^2\frac{1 - e^{-\alpha_+ H}}{\alpha_+} - \pi R^2(1 - e^{-\alpha_+ H})\!\left[c\cot\phi\!\left(1 - \frac{1}{K_+}\right) + \frac{c_w}{\mu_w K_+}\right],
+\end{equation}
+which remains finite in the Tresca limit $\phi \to 0^+$ with $c\cot\phi(1 - 1/K_+) \to \frac{1}{2}(1 + \sqrt{9 + 4\mu_w^2})\,c$, and as $\mu_w \to 0^+$ reduces continuously to $F(H) \ge Q_0 + \rho g\pi R^2 H - 2\pi R H c_w$.
+\end{corollary}
+
+\begin{proof}
+Set $\tilde{\bsigma} := \bsigma + c\cot\phi\,\mathbf{I} \in \Cmc(\phi, 0)$. On $r = R$, $\sigma_{nz} \le \mu_w\sigma_{nn} + c_w = \mu_w\tilde{\sigma}_{nn} + (c_w - \mu_w c\cot\phi)$, while $\tilde{F} = F + \pi R^2 c\cot\phi$, $\tilde{H}_\perp = H_\perp + 2\pi R^2 c\cot\phi$, and $\tilde{M} = M$. Applying the global distributional test of steps~1--4 of Theorem~\ref{thm:silo_floor}(1A) to $\tilde{\bsigma}$ with $\alpha_+ = \frac{2\mu_w}{R}K_+(\phi,\mu_w)$ (so $2\pi R/\alpha_+ = \pi R^2/(\mu_w K_+)$ and the extra constant wall term adds $2\pi R(\mu_w c\cot\phi - c_w)(1 - e^{-\alpha_+ H})/\alpha_+$) and subtracting $\pi R^2 c\cot\phi$ yields the stated bound; the Tresca limit follows directly from Lemma~\ref{lem:k_roots}(3), and $\mu_w \to 0^+$ yields $2\pi R H c_w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:silo_floor}]
+\emph{Part (1A):}
+\textit{Step 1.} Testing weak vertical balance $\divg\bsigma_z = \rho g$ against $e^{\alpha z}$ and weak horizontal balance $\nabla_\perp\cdot\bsigma_{\perp\perp} + \partial_z\bsigma_{\perp z} = \mathbf{0}$ against $\lambda_D^+ e^{\alpha z}\bx_\perp$ on $\Omega = D \times (0, H)$ via Gauss--Green~\cite{evans2015} (with $F(0) = Q_0, M(0) = 0$; on smooth slices this encodes the horizontal virial identity $\oint_{\partial D}(h\sigma_{nn}+t\sigma_{nt})\,ds = H_\perp(z) - dM/dz$ with $H_\perp(z) := \int_D (\sigma_{xx}+\sigma_{yy})\,dA$) gives
+\begin{align*}
+e^{\alpha H}F(H) - Q_0 + \int_0^H e^{\alpha z}\oint_{\partial D}\sigma_{nz}\,ds\,dz - \alpha\int_0^H e^{\alpha z}F(z)\,dz &= \rho g|D|\frac{e^{\alpha H} - 1}{\alpha}, \\
+\lambda_D^+ e^{\alpha H}M(H) + \lambda_D^+\int_0^H e^{\alpha z}\oint_{\partial D}(h\sigma_{nn}+t\sigma_{nt})\,ds\,dz &= \lambda_D^+\int_0^H e^{\alpha z}\bigl[H_\perp(z) + \alpha M(z)\bigr]\,dz.
+\end{align*}
+
+\noindent\textit{Step 2.} By Lemma~\ref{lem:wall_cone}(1), $\sigma_{nz} \le \lambda_D^+(h\sigma_{nn} + t\sigma_{nt})$ a.e.\ on $\partial D \times (0, H)$. Subtracting the second identity from the first yields
+\begin{equation*}
+e^{\alpha H}\bigl[F(H) - \lambda_D^+ M(H)\bigr] - Q_0 + \int_0^H e^{\alpha z}\bigl[\lambda_D^+ H_\perp(z) + \lambda_D^+\alpha M(z) - \alpha F(z)\bigr]\,dz \ge \rho g|D|\frac{e^{\alpha H} - 1}{\alpha}.
+\end{equation*}
+
+\noindent\textit{Step 3.} Setting $K := \alpha/(2\lambda_D^+)$, the bracketed integrand divided by $\lambda_D^+$ equals $\int_D \Tr(\mathbf{A}(K, \xi)\bsigma)\,dA$ after rotating the local $(x,y)$ frame so $\bx_\perp = |\bx_\perp|\be_1$, with $\xi = \eta_D^+ K |\bx_\perp|/R_{\max} \in [0, \eta_D^+ K]$.
+
+\noindent\textit{Step 4.} By Lemma~\ref{lem:k_roots}(1), choosing $K = K_+(\phi, \eta_D^+)$ ($\alpha = \alpha_+$) makes $\Tr(\mathbf{A}(K,\xi)\bsigma) \le 0$ pointwise everywhere in $\Omega$. Dropping the non-positive integral and multiplying by $e^{-\alpha_+ H}$ gives~\eqref{eq:thm1A} (with $\mu_w = 0$ giving $F(H) \ge Q_0 + \rho g|D|H$ directly by vertical balance).
+
+\noindent\textit{Step 5.} Since $|M(H)| \le \int_D |\bx_\perp||\bsigma_{\perp z}|\,dA \le R_{\max}\mu_{b,\mathrm{eff}} F(H)$, we obtain $F(H) - \lambda_D^+ M(H) \le (1 + \eta_D^+\mu_{b,\mathrm{eff}})F(H)$, yielding~\eqref{eq:thm1A_rough}. (Outward floor shear $M(H) \ge 0$ only strengthens~\eqref{eq:thm1A}.)
+
+\medskip
+\noindent\emph{Part (1B):}
+\textit{Step 1.} Because $d_{\partial D}$ is $1$-Lipschitz on $D$, Rademacher's theorem and the eikonal property of distance functions~\cite{evans2015} imply $|\nabla_\perp d_{\partial D}| = 1$ $\mathcal{L}^2$-a.e.\ in $D$. Define the Lipschitz eikonal solid $\mathcal{K}_E := \{(\bx_\perp, z) \in D \times [0, H] : z \ge H - h_E(\bx_\perp)\}$ with $h_E(\bx_\perp) := \min(H, d_{\partial D}(\bx_\perp)\cot\phi)$. Its boundary decomposes (up to $\mathcal{H}^2$-null ridges) into the base $B = D \times \{H\}$ ($\bn = +\be_z$), the top cap $\Sigma_{\mathrm{cap}} = D_{\mathrm{cap}} \times \{0\}$ ($\bn = -\be_z$), and the sloping roof $\Sigma_{\mathrm{roof}} = \{(\bx_\perp, H - d_{\partial D}\cot\phi) : \bx_\perp \in D_{\mathrm{roof}}\}$. Notice $\mathcal{K}_E$ meets the side wall $\partial D \times [0, H]$ only along the one-dimensional rim $\partial D \times \{H\}$ (surface area zero), eliminating wall friction completely.
+
+\noindent\textit{Step 2.} On $\Sigma_{\mathrm{roof}}$, the outward unit normal and coplanar unit tangent are
+\begin{equation*}
+\bn = -\cos\phi\,\nabla_\perp d_{\partial D} - \sin\phi\,\be_z, \qquad \bt = -\sin\phi\,\nabla_\perp d_{\partial D} + \cos\phi\,\be_z,
+\end{equation*}
+satisfying $\be_z = -\sin\phi\,\bn + \cos\phi\,\bt$.
+
+\noindent\textit{Step 3.} Integrating $\divg\bsigma_z = \rho g$ over $\mathcal{K}_E$ via Gauss--Green yields
+\begin{equation*}
+\rho g|\mathcal{K}_E| = F(H) - \int_{D_{\mathrm{cap}}} q_0\,dA + \int_{\Sigma_{\mathrm{roof}}} (\bsigma\bn)\cdot\be_z\,dS.
+\end{equation*}
+
+\noindent\textit{Step 4.} By Lemma~\ref{lem:mc_equiv}, a.e.\ on $\Sigma_{\mathrm{roof}}$, $(\bsigma\bn)\cdot\be_z = -\sin\phi\,\sigma_{nn} + \cos\phi\,\tau_{nt} \le -\sin\phi\,\sigma_{nn} + \cos\phi(\sigma_{nn}\tan\phi + c) = c\cos\phi$.
+
+\noindent\textit{Step 5.} By the area formula, $dS = \sqrt{1 + |\nabla_\perp h_E|^2}\,dA = \csc\phi\,dA$ on $\Sigma_{\mathrm{roof}}$, so $\int_{\Sigma_{\mathrm{roof}}} (\bsigma\bn)\cdot\be_z\,dS \le c\cot\phi\,|D_{\mathrm{roof}}|$. Rearranging step~3 proves~\eqref{eq:thm1B}.
+
+\noindent\textit{Step 6.} Direct integration of $d_{\partial D}\cot\phi$ over disks, squares, rectangles, and strips yields the stated closed forms and cohesive critical spans.
+\end{proof}
+
+\begin{remark}[Normal Virial Multiplier for Arbitrary Ellipses]
+\label{rem:ellipse}
+For an elliptical silo $x^2/a^2 + y^2/b^2 \le 1$ ($a \ge b > 0$) of arbitrary eccentricity, testing horizontal balance against $\tilde{\bv}(x, y) := (\frac{b^2}{a^2}x, y)$ aligns $\tilde{\bv}$ with the outward normal $\bn$ on $\partial D$ ($\tilde{\bv}\cdot\bt \equiv 0$, eliminating tangential wall shear $\sigma_{nt}$ identically). Since $|\tilde{\bv}| \ge b^2/a$ on $\partial D$, $|\tilde{\bv}| \le b$ on $\overline{D}$, and $\nabla_\perp\tilde{\bv}:\bsigma_{\perp\perp} = \frac{b^2}{a^2}\sigma_{xx} + \sigma_{yy} \le \sigma_{xx} + \sigma_{yy}$, steps~1--5 of Theorem~\ref{thm:silo_floor}(1A) hold (testing against $e^{\alpha z}\be_z$ and $\lambda_{\mathrm{ell}}e^{\alpha z}\tilde{\bv}$) with $\lambda_{\mathrm{ell}} = a\mu_w/b^2$, $\eta_{\mathrm{ell}} = (a/b)\mu_w < \cot\phi$, and $M(z)$ replaced \emph{throughout} by $\tilde{M}(z) := \int_D \tilde{\bv}\cdot\bsigma_{\perp z}(\bx_\perp, z)\,dA$---requiring the modified top-moment hypothesis $\tilde{M}(0) = 0$ (which holds automatically whenever $\bsigma_{\perp z}(\bx_\perp, 0) = \mathbf{0}$ or $Q_0 = 0$; otherwise retaining $-\lambda_{\mathrm{ell}}\tilde{M}(0)e^{-\alpha_+ H}$ on the right-hand side of~\eqref{eq:thm1A}, and using $|\tilde{M}(H)| \le \mu_{b,\mathrm{eff}} b F(H)$ to obtain the rough-floor denominator $1 + \eta_{\mathrm{ell}}\mu_{b,\mathrm{eff}}$ in~\eqref{eq:thm1A_rough}).
+\end{remark}
+
+\begin{remark}[Attainability Mechanism of the Eikonal Floor]
+Equality in~\eqref{eq:thm1B} requires $\tau_{nt} = \sigma_{nn}\tan\phi + c$ a.e.\ on $\Sigma_{\mathrm{roof}}$. For $c = 0$, on a smooth floor ($\mu_b = 0$) Theorem~\ref{thm:sandpile}(3) implies that no cohesionless cone can stand with $\bsigma = \mathbf{0}$ on $\Sigma_{\mathrm{roof}}$; indeed, our discretized smooth-floor axisymmetric SOCP minima stay $7.7\%$ above~\eqref{eq:thm1B} at $\phi = 30^\circ$ ($16\times 48$, tightening to $5.2\%$ at $24\times 72$) and $3.8\%$ above~\eqref{eq:thm1B} at $\phi = 50^\circ$, whereas an unconstrained-floor deep axisymmetric trapdoor approaches~\eqref{eq:thm1B} within $0.13\%\text{--}1.26\%$ at $\phi = 30^\circ$ (Section~\ref{sec:numerics}). Whether the exact continuum infimum equals~\eqref{eq:thm1B} for any $\phi \in (0, \pi/2)$ remains open (Open Question~9.1).
+\end{remark}
+
+\section{Theorem 2: Mobilized-Slip Janssen Envelope, Reverse-Janssen Ceiling, and No Self-Locking}
+\label{sec:mobilized_reverse}
+
+\begin{theorem}[Mobilized-Slip Janssen Envelope, Reverse-Janssen Ceiling, and Unconditional Absence of Self-Locking]
+\label{thm:mobilized_reverse}
+In the cohesionless vertical silo $\Omega = D \times (0, H)$ ($c = c_w = 0$, $D \subset \R^2$ any bounded Lipschitz cross-section, top surcharge $Q_0$, $M(0) = 0$):
+\begin{enumerate}
+\item[\textbf{(2A)}] \textbf{Closure-Free 3D Mobilized-Slip Janssen Envelope (All Bounded Lipschitz $D$):} Assume downward wall slip is fully mobilized, $\sigma_{nz} = +\mu_w\sigma_{nn}$ a.e.\ on $\partial D \times (0, H)$ inside the 3D Coulomb wall cone (with $0 < \mu_w \le \tan\phi$ for non-vanishing wall normal stress on piecewise-$C^2$ walls by Proposition~\ref{prop:trace}, though the algebra holds formally for any $\mu_w > 0$). Choosing any origin in $\R^2$ for which $M(0) = 0$ (note $\operatorname*{ess\,sup}_{\partial D} h > 0$ automatically since $\oint_{\partial D} h\,ds = 2|D| > 0$), define
+\begin{equation}
+\lambda_D^- := \frac{\mu_w}{\operatorname*{ess\,sup}_{\partial D} h(\bx_\perp)} > 0, \qquad \eta_D^- := \lambda_D^- R_{\max}, \qquad \beta_- := 2\lambda_D^- K_-(\phi, \eta_D^-) > 0
+\end{equation}
+via~\eqref{eq:K_minus}. Then for \emph{every} $\phi \in (0, \pi/2)$ and $\mu_w > 0$,
+\begin{equation}
+F(H) - \lambda_D^- M(H) \le Q_0\,e^{-\beta_- H} + \rho g|D|\,\frac{1 - e^{-\beta_- H}}{\beta_-}.
+\label{eq:thm2A}
+\end{equation}
+On a smooth floor ($\mu_b = 0$), $M(H) = 0$; on a rough floor with $\eta_D^-\mu_{b,\mathrm{eff}} < 1$,
+\begin{equation}
+F(H) \le \frac{1}{1 - \eta_D^-\mu_{b,\mathrm{eff}}}\left(Q_0\,e^{-\beta_- H} + \rho g|D|\,\frac{1 - e^{-\beta_- H}}{\beta_-}\right).
+\label{eq:thm2A_rough}
+\end{equation}
+Notably, taking the origin at the symmetry center (with centered $M(0) = 0$ and $M(H)$) for circles and all centered circumscribed polygons (inradius $r_{\mathrm{in}}$, circumradius $R_{\max}$), $\sigma_{nt} \equiv 0$ identically under full downward slip, so the polygon corner factor is strictly $1$ ($\lambda_D^- = \mu_w/r_{\mathrm{in}}$, $\eta_D^- = \mu_w R_{\max}/r_{\mathrm{in}}$; specializing on a centered square of side $L = 2a$ to $\lambda_D^- = \mu_w/a$ and $\eta_D^- = \sqrt{2}\,\mu_w$). As $\mu_w \to 0^+$, $K_-(\phi, \eta_D^-) \to K_a$ (asymptotically exact).
+
+\item[\textbf{(2B)}] \textbf{Reverse-Janssen Ceiling and Unconditional Absence of Unloaded Self-Locking:} Under arbitrary wall shear direction inside the 3D Coulomb wall cone $\sqrt{\sigma_{nz}^2 + \sigma_{nt}^2} \le \mu_w\sigma_{nn}$ (allowing downward-pushing walls $\sigma_{nz} < 0$ as in filling overshoots and reverse Janssen~\cite{ovarlez2003,mahajan2020}), on any star-shaped domain $D$ with piecewise-$C^2$ boundary (where Proposition~\ref{prop:trace} caps wall friction automatically at $\mu_{w,\mathrm{eff}} := \min(\mu_w, \tan\phi)$; on a general Lipschitz boundary the same holds with $\mu_w$ directly, or with $\mu_{w,\mathrm{eff}}$ whenever $|\btau_n| \le \sigma_{nn}\tan\phi$ on $\partial D \times (0, H)$), define $\lambda_D^+$ and $\eta_D^+ = \lambda_D^+ R_{\max}$ via Theorem~\ref{thm:silo_floor}(1A) using $\mu_{w,\mathrm{eff}}$, assuming $\operatorname*{ess\,inf}_{\partial D}(h - \mu_{w,\mathrm{eff}} |t|) > 0$ and $\eta_D^+ < \cot\phi$. With the exponent $\alpha_+ = 2\lambda_D^+ K_+(\phi, \eta_D^+)$ (coinciding with Theorem~\ref{thm:silo_floor}(1A) whenever $\mu_w \le \tan\phi$, or when Theorem~\ref{thm:silo_floor}(1A) also uses $\mu_{w,\mathrm{eff}}$ on piecewise-$C^2$ walls),
+\begin{equation}
+F(H) + \lambda_D^+ M(H) \le Q_0\,e^{+\alpha_+ H} + \rho g|D|\,\frac{e^{+\alpha_+ H} - 1}{\alpha_+},
+\label{eq:thm2B}
+\end{equation}
+and whenever $\eta_D^+\mu_{b,\mathrm{eff}} < 1$ (with outward floor shear $M(H) \ge 0$ only tightening~\eqref{eq:thm2B}), $F(H)$ is bounded above by the right-hand side divided by $1 - \eta_D^+\mu_{b,\mathrm{eff}}$. Moreover, \textbf{unloaded self-locking is impossible for every friction angle $\phi \in (0, \pi/2)$}: for \emph{any} connected bounded Lipschitz domain $\Omega \subset \R^3$, any $\bsigma \in \Sigma(\Omega)$ obeying $\divg\bsigma = \mathbf{0}$ and $\bsigma \in \Cmc(\phi, 0)$ a.e.\ in $\Omega$ with zero traction $\bsigma\bn = \mathbf{0}$ on a nonempty relatively open patch $\Gamma_0 \subset \partial\Omega$ (such as a traction-free top surface), necessarily $\bsigma \equiv \mathbf{0}$ a.e.\ in $\Omega$, regardless of wall or floor friction $\mu_w, \mu_b \in [0, \infty]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (2A):}
+\textit{Step 1.} By Lemma~\ref{lem:wall_cone}(2) with $H_{\sup} := \operatorname*{ess\,sup}_{\partial D} h > 0$ (positive since $\oint_{\partial D} h\,ds = 2|D| > 0$), full downward slip $\sigma_{nz} = +\mu_w\sigma_{nn}$ forces $\sigma_{nt} = 0$ a.e.\ on $\partial D$, and since $\sigma_{nn} \ge 0$, $h\sigma_{nn} + t\sigma_{nt} = h\sigma_{nn} \le H_{\sup}\sigma_{nn} = (\lambda_D^-)^{-1}\sigma_{nz}$ a.e.\ on $\partial D$ regardless of whether $h$ changes sign. Thus $\sigma_{nz} \ge \lambda_D^-(h\sigma_{nn} + t\sigma_{nt})$ a.e.\ on $\partial D \times (0, H)$.
+
+\noindent\textit{Step 2.} Testing vertical balance against $e^{\beta z}\be_z$ and horizontal balance against $\lambda_D^- e^{\beta z}\bx_\perp$ on $\Omega$ via Gauss--Green (with $F(0) = Q_0, M(0) = 0$) and substituting step~1 yields
+\begin{equation*}
+e^{\beta H}\bigl[F(H) - \lambda_D^- M(H)\bigr] - Q_0 + \int_0^H e^{\beta z}\bigl[\lambda_D^- H_\perp(z) + \lambda_D^-\beta M(z) - \beta F(z)\bigr]\,dz \le \rho g|D|\frac{e^{\beta H} - 1}{\beta}.
+\end{equation*}
+
+\noindent\textit{Step 3.} Setting $K = \beta/(2\lambda_D^-) = K_-(\phi, \eta_D^-)$, Lemma~\ref{lem:k_roots}(2) ensures $\Tr(\mathbf{A}(K, \xi)\bsigma) \ge 0$ pointwise in $\Omega$ for all $\phi \in (0, \pi/2)$ and all $\eta_D^- > 0$. Dropping this non-negative volume integral and multiplying by $e^{-\beta_- H}$ gives~\eqref{eq:thm2A}, and $|M(H)| \le \mu_{b,\mathrm{eff}} R_{\max} F(H)$ gives~\eqref{eq:thm2A_rough}.
+
+\medskip
+\noindent\emph{Part (2B):}
+\textit{Step 1.} At $\mu_w = 0$ ($\alpha_+ = 0$), vertical balance directly gives $F(H) = Q_0 + \rho g|D|H$ without dividing by $\lambda_D^+ = 0$. For $\mu_w > 0$, Lemma~\ref{lem:wall_cone}(1) with the opposite sign and $\mu_{w,\mathrm{eff}} = \min(\mu_w, \tan\phi)$ yields $-\sigma_{nz} \le \lambda_D^+(h\sigma_{nn} + t\sigma_{nt})$. Testing vertical balance against $e^{-\alpha z}\be_z$ and horizontal balance against $-\lambda_D^+ e^{-\alpha z}\bx_\perp$ on $\Omega$ via Gauss--Green gives
+\begin{equation*}
+e^{-\alpha H}\bigl[F(H) + \lambda_D^+ M(H)\bigr] - Q_0 + \int_0^H e^{-\alpha z}\bigl[\alpha F(z) - \lambda_D^+ H_\perp(z) + \lambda_D^+\alpha M(z)\bigr]\,dz \le \rho g|D|\frac{1 - e^{-\alpha H}}{\alpha}.
+\end{equation*}
+
+\noindent\textit{Step 2.} Divided by $-\lambda_D^+ < 0$, the volume integrand equals $\Tr(\mathbf{A}(K, -\xi)\bsigma)$ with $K = \alpha/(2\lambda_D^+)$ and $|\xi| \le \eta_D^+ K$. By $z$-reflection invariance of $\Cmc(\phi, 0)$ (Lemma~\ref{lem:k_roots}(1)), setting $K = K_+(\phi, \eta_D^+)$ renders the volume integral non-negative pointwise. Dropping it and multiplying by $e^{+\alpha_+ H}$ yields~\eqref{eq:thm2B}, and $|M(H)| \le \mu_{b,\mathrm{eff}} R_{\max} F(H)$ yields the rough-floor division by $1 - \eta_D^+\mu_{b,\mathrm{eff}}$.
+
+\noindent\textit{Step 3.} \emph{(Unconditional ball-virial uniqueness for $\divg\bsigma = \mathbf{0}$):} Choose an open ball $B_{\mathrm{ext}}$ centered on $\Gamma_0$ with $B_{\mathrm{ext}} \cap \partial\Omega \subset \Gamma_0$ so that $\tilde{\Omega} := \Omega \cup B_{\mathrm{ext}}$ is open and connected and $B_{\mathrm{ext}} \setminus \overline{\Omega} \ne \emptyset$, and extend $\bsigma$ by $\mathbf{0}$ on $\tilde{\Omega} \setminus \Omega$. Because $\bsigma\bn = \mathbf{0}$ on $\Gamma_0$, the zero extension $\tilde{\bsigma}$ satisfies $\divg\tilde{\bsigma} = \mathbf{0}$ distributionally on $\tilde{\Omega}$ and $\tilde{\bsigma} \in \Cmc(\phi, 0)$ a.e.\ in $\tilde{\Omega}$. For any concentric balls $B_{r_0}(\bx_0) \subset B_R(\bx_0) \Subset \tilde{\Omega}$ with $\tilde{\bsigma} = \mathbf{0}$ a.e.\ on $B_{r_0}(\bx_0)$, convolving with a standard non-negative radial mollifier $\rho_\varepsilon$ ($\varepsilon < \min(\frac{1}{2}r_0, \dist(B_R(\bx_0), \partial\tilde{\Omega}))$) yields $\tilde{\bsigma}_\varepsilon := \rho_\varepsilon * \tilde{\bsigma} \in C^\infty(\overline{B_R(\bx_0)}; \Sym^3)$ satisfying $\divg\tilde{\bsigma}_\varepsilon = \mathbf{0}$, $\tilde{\bsigma}_\varepsilon \in \Cmc(\phi, 0)$ pointwise (by convexity of the closed cone $\Cmc(\phi, 0)$), and $\tilde{\bsigma}_\varepsilon \equiv \mathbf{0}$ on $B_{r_0/2}(\bx_0)$. Define $G_\varepsilon(r) := \int_{B_r(\bx_0)} \Tr(\tilde{\bsigma}_\varepsilon)\,dV \in C^\infty([r_0/2, R])$. Testing $\divg\tilde{\bsigma}_\varepsilon = \mathbf{0}$ against $\bv(\bx) = \bx - \bx_0$ on $B_r(\bx_0)$ via Gauss--Green gives $G_\varepsilon(r) = r\int_{\partial B_r(\bx_0)} (\tilde{\bsigma}_\varepsilon)_{nn}\,dS$. Because $\tilde{\bsigma}_\varepsilon \in \Cmc(\phi, 0)$ obeys $\lambda_1, \lambda_2 \le K_p\lambda_3$ and $(\tilde{\bsigma}_\varepsilon)_{nn} \ge \lambda_3$, we have $\Tr(\tilde{\bsigma}_\varepsilon) \le (2K_p + 1)\lambda_3 \le (2K_p + 1)(\tilde{\bsigma}_\varepsilon)_{nn}$, hence
+\begin{equation*}
+G_\varepsilon'(r) = \int_{\partial B_r(\bx_0)} \Tr(\tilde{\bsigma}_\varepsilon)\,dS \le \frac{2K_p + 1}{r}\,G_\varepsilon(r) \implies \frac{d}{dr}\!\bigl(r^{-(2K_p + 1)}G_\varepsilon(r)\bigr) \le 0.
+\end{equation*}
+Since $G_\varepsilon(r_0/2) = 0$, this forces $G_\varepsilon(R) = 0$; letting $\varepsilon \to 0^+$ yields $\int_{B_R(\bx_0)}\Tr(\tilde{\bsigma})\,dV = 0$, so $\tilde{\bsigma} = \mathbf{0}$ a.e.\ on $B_R(\bx_0)$. Therefore the set $S := \{\bx \in \tilde{\Omega} : \tilde{\bsigma} = \mathbf{0}\text{ a.e.\ on some neighborhood of }\bx\}$ is nonempty (containing $B_{\mathrm{ext}} \setminus \overline{\Omega}$), open, and closed in $\tilde{\Omega}$, so by connectedness $S = \tilde{\Omega}$ and $\bsigma \equiv \mathbf{0}$ a.e.\ in $\Omega$.
+\end{proof}
+
+\begin{remark}[Exponential Envelope vs.\ Pointwise Convergence and Elliptic Doubling]
+Equations~\eqref{eq:thm2A}--\eqref{eq:thm2A_rough} prove that the apparent bottom weight $F(H)$ is bounded above by an exponentially saturating Janssen envelope $S + (Q_0 - S)e^{-\beta_- H}$ on a smooth floor (where $S := \rho g|D|/\beta_-$; bounded above by $S$ for all $H > 0$ whenever $Q_0 \le S$, and strictly below $S$ whenever $Q_0 < S$), rather than proving that $F(H)$ itself converges pointwise to a limit as $H \to \infty$: whether statically admissible mobilized-slip stress fields may oscillate beneath this envelope without converging pointwise remains an unresolved possibility. Likewise, the boundary $\eta_D^+ = \cot\phi$ in Theorem~\ref{thm:silo_floor}(1A) and~\eqref{eq:thm2B} marks the domain cutoff of the linear exponential multiplier, whereas unloaded cohesionless self-locking is excluded for \emph{all} $\phi \in (0, \pi/2)$ by Part~(2B) above. (We note that an alternative, deeper PDE route to this uniqueness conclusion follows from Bauman's elliptic doubling estimate for nonnegative adjoint solutions~\cite{bauman1984} applied to the double-divergence equation $\partial_i\partial_j(a_{ij}v) = 0$ with $v = \Tr(\tilde{\bsigma}_\varepsilon + \delta\mathbf{I})$; our six-line ball-virial inequality provides a self-contained elementary proof directly in continuum mechanics.)
+\end{remark}
+
+\section{Theorem 3: Exact 3D Conical Hopper Screening Law}
+\label{sec:hopper}
+
+Consider a converging circular conical hopper $\Omega = \{(\bx_\perp, z) : z \in (0, H),\; |\bx_\perp| < R(z)\}$ of wall half-angle $\alpha \in (0, \pi/2)$ and virtual apex at $z = Z_0 > H$, so $R(z) = s(z)\tan\alpha$ with $s(z) := Z_0 - z \in [s_1, s_0]$, top radius $R_0 = s_0\tan\alpha$, and outlet radius $R_1 = s_1\tan\alpha \in (0, R_0)$. Define the centered slice load and shear moment $F(z) := \int_{|\bx_\perp|<R(z)} \sigma_{zz}(\bx_\perp, z)\,dA$ and $M(z) := \int_{|\bx_\perp|<R(z)} \bx_\perp\cdot\bsigma_{\perp z}(\bx_\perp, z)\,dA$, and assume $F(0) = Q_0 \ge 0$. For Parts~1, 2, and~4 below, assume zero centered top shear moment $M(0) = 0$ and wall friction angle $\delta_w = \arctan\mu_w \ge 0$ satisfying $\alpha + \delta_w < \pi/2$, and define $\mu_h := \tan(\alpha + \delta_w) > 0$ and the shifted shear matrix $\mathbf{A}_{\mathrm{hop}}(K) := \mathbf{A}(K, \mu_h K + \frac{1}{2}\tan\alpha)$. (Part~3 requires neither $\alpha + \delta_w < \pi/2$ nor $M(0) = 0$.)
+
+\begin{theorem}[Exact 3D Conical Hopper Screening Law]
+\label{thm:hopper}
+Define $\Phi_m(u) := (1 - u^{m-3})/(m - 3)$ for $m \ne 3$ and $\Phi_3(u) := \ln(1/u)$ (positive for all $m > 0, u \in (0, 1)$).
+\begin{enumerate}
+\item \textbf{Power-Law Lower Bound ($c = c_w = 0$, $M(0) = 0$, $\alpha + \delta_w < \pi/2$):} Whenever $\mu_h < \cot\phi$, let $K_{\mathrm{hop}}^+ > 1 + \frac{1}{2}\sin\phi$ be the unique larger root of
+\begin{equation}
+(\cos^2\phi - \mu_h^2\sin^2\phi)K^2 - (2 + \sin\phi + \sin^2\phi + \mu_h\tan\alpha\sin^2\phi)K + \left(1 + \sin\phi - \tfrac{1}{4}\tan^2\alpha\sin^2\phi\right) = 0,
+\label{eq:Khop_plus}
+\end{equation}
+and set $m_+ := 2\mu_h K_{\mathrm{hop}}^+/\tan\alpha$. Then
+\begin{equation}
+F(H) - \frac{\mu_h}{R_1}M(H) \ge \left(\frac{R_1}{R_0}\right)^{m_+} Q_0 + \frac{\rho g\pi R_1^3}{\tan\alpha}\,\Phi_{m_+}\!\left(\frac{R_1}{R_0}\right).
+\label{eq:thm3A}
+\end{equation}
+
+\item \textbf{Mobilized-Slip Power-Law Upper Bound and Apex Screening ($c = c_w = 0$, $M(0) = 0$, $\alpha + \delta_w < \pi/2$):} Under mobilized downward wall slip ($\tau_w = +\mu_w\sigma_{nn}$, with $0 \le \delta_w \le \phi$ for non-vanishing wall normal stress by Proposition~\ref{prop:trace}), whenever $\sec\alpha < 2\csc\phi - 1$ (e.g., $\alpha < 70.5^\circ$ at $\phi = 30^\circ$, subject to $\alpha + \delta_w < 90^\circ$), let $K_{\mathrm{hop}}^- \in (0, 1 - \frac{1}{2}\sin\phi)$ be the unique root in $(0, 1 - \frac{1}{2}\sin\phi)$ of
+\begin{equation}
+(\cos^2\phi - \mu_h^2\sin^2\phi)K^2 - (2 - \sin\phi + \sin^2\phi + \mu_h\tan\alpha\sin^2\phi)K + \left(1 - \sin\phi - \tfrac{1}{4}\tan^2\alpha\sin^2\phi\right) = 0,
+\label{eq:Khop_minus}
+\end{equation}
+and set $m_- := 2\mu_h K_{\mathrm{hop}}^-/\tan\alpha > 0$. Then
+\begin{equation}
+F(H) - \frac{\mu_h}{R_1}M(H) \le \left(\frac{R_1}{R_0}\right)^{m_-} Q_0 + \frac{\rho g\pi R_1^3}{\tan\alpha}\,\Phi_{m_-}\!\left(\frac{R_1}{R_0}\right).
+\label{eq:thm3B}
+\end{equation}
+When $m_- > 3$, two asymptotic cubic apex-screening bounds follow immediately from~\eqref{eq:thm3B} (matching the $R_1^3$ scaling order of the deep outlet floor~\eqref{eq:thm3C}, while the dimensionless prefactor derived from the linear radial multiplier is sufficient rather than optimal; on a frictional outlet, $|M(H)| \le \mu_{b,\mathrm{eff}} R_1 F(H)$ introduces $(1 + \mu_h\mu_{b,\mathrm{eff}})^{-1}$ in~\eqref{eq:thm3A} and $(1 - \mu_h\mu_{b,\mathrm{eff}})^{-1}$ in~\eqref{eq:thm3B} whenever $\mu_h\mu_{b,\mathrm{eff}} < 1$): \emph{(i)~fixed outlet $R_1 > 0$, increasing fill $R_0 \to \infty$:} whenever $Q_0(R_1/R_0)^{m_-} \to 0$ (e.g., $Q_0 = 0$, bounded $Q_0$, or bounded top pressure $q_0$), $\limsup_{R_0\to\infty}[F(H) - (\mu_h/R_1)M(H)] \le \rho g\pi R_1^3/[(m_- - 3)\tan\alpha]$, and on a smooth or sub-critical outlet ($\mu_h\mu_{b,\mathrm{eff}} < 1$), $\limsup_{R_0\to\infty} F(H) \le (1 - \mu_h\mu_{b,\mathrm{eff}})^{-1}\rho g\pi R_1^3/[(m_- - 3)\tan\alpha]$ (holding strictly at every finite $H > 0$ when $Q_0 = 0$); \emph{(ii)~shrinking outlet $R_1 \to 0^+$ at fixed angles $(\alpha, \delta_w, \phi)$:} requiring $Q_0(R_1/R_0)^{m_-} = o(R_1^3)$ yields the weighted ceiling
+\begin{equation*}
+\limsup_{R_1\to 0^+} (1 - \mu_h\mu_{b,\mathrm{eff}})\frac{F(H)}{R_1^3} \le \frac{\rho g\pi}{(m_- - 3)\tan\alpha},
+\end{equation*}
+and under a uniform sub-critical outlet margin $1 - \mu_h\mu_{b,\mathrm{eff}} \ge c_0 > 0$, this yields $\limsup_{R_1\to 0^+} F(H)/R_1^3 \le c_0^{-1}\rho g\pi/[(m_- - 3)\tan\alpha]$ (while $Q_0(R_1/R_0)^{m_-} = O(R_1^3)$ gives $F(H) = O(R_1^3)$).
+
+\item \textbf{Outlet Eikonal Floor and Necessary Cohesive Arching Span ($c \ge 0$, all $\mu_w, \mu_b \in [0, \infty]$):} Under the roof-trace hypothesis of Section~\ref{sec:setup}, for any $H \ge R_1\cot\phi$,
+\begin{equation}
+F(H) \ge \pi R_1^2\cot\phi\left(\tfrac{1}{3}\rho g R_1 - c\right),
+\label{eq:thm3C}
+\end{equation}
+so full cohesive arching ($F(H) = 0$ with $q_0 = 0$) requires $R_1 \le R_{\mathrm{crit}} := 3c/(\rho g)$ as a necessary condition, independent of $\phi$, $\alpha$, $\mu_w$, and $\mu_b$.
+
+\item \textbf{Continuous Cylindrical Limits:} As $\alpha \to 0^+$ along the family $R_1 = R$ fixed, $R_0 = R + H\tan\alpha \to R$ at fixed $H > 0$: \emph{(a)}~whenever $\mu_w < \cot\phi$ (so $\mu_h < \cot\phi$ for small $\alpha > 0$), $m_+\tan\alpha \to 2\mu_w K_+(\phi,\mu_w)$ and~\eqref{eq:thm3A} reduces continuously to Theorem~\ref{thm:silo_floor}(1A); \emph{(b)}~for every $\mu_w = \tan\delta_w \ge 0$ ($\delta_w < \pi/2$; physically $0 < \mu_w \le \tan\phi$), $m_-\tan\alpha \to 2\mu_w K_-(\phi,\mu_w)$ and~\eqref{eq:thm3B} reduces continuously to Theorem~\ref{thm:mobilized_reverse}(2A) (with the continuous extension $Q_0 + \rho g\pi R^2 H$ at $\mu_w = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textit{Step 1.} On the converging wall $\Sigma_{\mathrm{wall}} = \{r = R(z)\}$, the outward unit normal and downward unit tangent are $\bn = \cos\alpha\,\be_r + \sin\alpha\,\be_z$ and $\bt = -\sin\alpha\,\be_r + \cos\alpha\,\be_z$. Writing $\bsigma\bn = \sigma_{nn}\bn + \tau_w\bt + \tau_\theta\be_\theta$ (with $\tau_\theta$ orthogonal to both $\be_r$ and $\be_z$) gives $t_r := (\bsigma\bn)\cdot\be_r = \sigma_{nn}\cos\alpha - \tau_w\sin\alpha$ and $t_z := (\bsigma\bn)\cdot\be_z = \sigma_{nn}\sin\alpha + \tau_w\cos\alpha$. Using $|\tau_w| \le \mu_w\sigma_{nn} = \sigma_{nn}\tan\delta_w$, $\sigma_{nn} \ge 0$, and $\alpha + \delta_w < \pi/2$, the undivided identity
+\begin{equation*}
+\mu_h t_r - t_z = \tan(\alpha + \delta_w)(\sigma_{nn}\cos\alpha - \tau_w\sin\alpha) - (\sigma_{nn}\sin\alpha + \tau_w\cos\alpha) = \frac{\sigma_{nn}\sin\delta_w - \tau_w\cos\delta_w}{\cos(\alpha + \delta_w)} \ge 0
+\end{equation*}
+holds everywhere on $\Sigma_{\mathrm{wall}}$ (including where $\sigma_{nn} = 0$), with equality if and only if downward slip is fully mobilized ($\tau_w = +\mu_w\sigma_{nn}$).
+
+\noindent\textit{Step 2.} Define the Lipschitz weight $w(z) := s(z)^{-m}$ ($m > 0$) on $[0, H]$, obeying $w'(z) = \frac{m\tan\alpha}{R(z)}w(z)$ and $\frac{d}{dz}(w/R) = \frac{(m+1)\tan\alpha}{R^2}w$. Testing weak vertical balance $\divg\bsigma_z = \rho g$ against $w(z)$ and weak horizontal balance $\nabla_\perp\cdot\bsigma_{\perp\perp} + \partial_z\bsigma_{\perp z} = \mathbf{0}$ against $\bv(\bx_\perp, z) = \frac{\mu_h w(z)}{R(z)}\bx_\perp$ on the whole hopper $\Omega$ via Gauss--Green (with $F(0) = Q_0, M(0) = 0$, and $\bx_\perp = R(z)\be_r$ on $\Sigma_{\mathrm{wall}}$) gives directly
+\begin{align*}
+s_1^{-m}F(H) - s_0^{-m}Q_0 + \int_{\Sigma_{\mathrm{wall}}} w(z) t_z\,dS - \int_\Omega w'(z)\sigma_{zz}\,dV &= \rho g\pi\tan^2\alpha\int_{s_1}^{s_0} s^{2-m}\,ds, \\
+s_1^{-m}\frac{\mu_h}{R_1}M(H) + \int_{\Sigma_{\mathrm{wall}}} \mu_h w(z) t_r\,dS &= \int_\Omega \frac{\mu_h w(z)}{R(z)}\Bigl[\sigma_{xx}+\sigma_{yy} \\
+&\qquad + \frac{(m+1)\tan\alpha}{R(z)}(\bx_\perp\cdot\bsigma_{\perp z})\Bigr]\,dV.
+\end{align*}
+
+\noindent\textit{Step 3.} Subtracting the second identity from the first and applying $t_z \le \mu_h t_r$ (or equality for Part~2) on $\Sigma_{\mathrm{wall}}$ yields
+\begin{multline*}
+s_1^{-m}\!\left[F(H) - \frac{\mu_h}{R_1}M(H)\right] - s_0^{-m}Q_0 \\
++ \int_0^H \frac{\mu_h w(z)}{R(z)}\!\left[H_\perp(z) + \frac{(m+1)\tan\alpha}{R(z)}M(z) - \frac{m\tan\alpha}{\mu_h}F(z)\right]dz \ge \rho g\pi\tan^2\alpha\int_{s_1}^{s_0} s^{2-m}\,ds
+\end{multline*}
+(with the inequality reversed for Part~2).
+
+\noindent\textit{Step 4.} Setting $K := m\tan\alpha/(2\mu_h)$, the shear entry satisfies $|\xi| \le \frac{1}{2}(m+1)\tan\alpha = \mu_h K + \frac{1}{2}\tan\alpha$. Defining $\Delta_h(K) := \sqrt{(K+\frac{1}{2})^2 + (\mu_h K + \frac{1}{2}\tan\alpha)^2}$ and applying Lemma~\ref{lem:cone_extremals}:
+\emph{(i)}~For Part~1, $\sin\phi\,\Delta_h(K) \le K - (1 + \frac{1}{2}\sin\phi)$. At $K = 1 + \frac{1}{2}\sin\phi$, $\mathrm{LHS} > 0 = \mathrm{RHS}$, while as $K \to \infty$ RHS grows faster iff $\mu_h < \cot\phi$; by the intermediate value theorem and convexity of $\Delta_h$, a unique root $K_{\mathrm{hop}}^+ > 1 + \frac{1}{2}\sin\phi$ exists and satisfies~\eqref{eq:Khop_plus}.
+\emph{(ii)}~For Part~2, $\sin\phi\,\Delta_h(K) \le (1 - \frac{1}{2}\sin\phi) - K$. At $K = 0$, $\mathrm{LHS} = \frac{1}{2}\sin\phi\sec\alpha < 1 - \frac{1}{2}\sin\phi = \mathrm{RHS} \iff \sec\alpha < 2\csc\phi - 1$, yielding a unique root $K_{\mathrm{hop}}^- \in (0, 1 - \frac{1}{2}\sin\phi)$ of~\eqref{eq:Khop_minus}.
+
+\noindent\textit{Step 5.} Multiplying step~3 by $s_1^m$ and evaluating $\int_{s_1}^{s_0} s^{2-m}\,ds = s_1^{3-m}\Phi_m(R_1/R_0)$ proves~\eqref{eq:thm3A}--\eqref{eq:thm3B}.
+
+\noindent\textit{Step 6.} For Part~3, because the eikonal cone $\mathcal{K}_E = \{z \ge H - (R_1 - r)\cot\phi\}$ tapers inward upward while the hopper expands outward upward, $\mathcal{K}_E \subset \Omega$ for every $\alpha \in [0, \pi/2)$, so Theorem~\ref{thm:silo_floor}(1B) gives~\eqref{eq:thm3C}. Part~4 follows directly as $\alpha \to 0^+$ with $R_1 = R$ and $R_0 = R + H\tan\alpha$.
+\end{proof}
+
+\section{Theorem 4: Exact 3D Arbitrary-Topography Sandpile Stress-Moment Laws}
+\label{sec:sandpile}
+
+Let $\Omega = \{(\bx_\perp, z) : \bx_\perp \in B,\; 0 < z < h(\bx_\perp)\}$ be a bounded Lipschitz domain occupied by a nontrivial static three-dimensional granular mound ($h \not\equiv 0$, so $|\Omega| > 0$) resting on a flat base $B \subset \{z = 0\}$ with maximum distance $R_{\max} := \max_{\overline{B}} |\bx_\perp|$ from the chosen origin, with Lipschitz free surface $z = h(\bx_\perp) \ge 0$ ($h = 0$ on $\partial B$, $\bsigma\bn = \mathbf{0}$ on $\{z = h\}$, no lateral supporting walls), obeying $\divg\bsigma = -\rho g\be_z$ and $\bsigma \in \Cmc(\phi, c)$. Let $W := \rho g|\Omega| = \int_B \sigma_{zz}(\bx_\perp, 0)\,dA$ be total weight, and define the geometric moments and basal radial second moment
+\begin{equation}
+z_{\mathrm{cm}} := \frac{1}{|\Omega|}\int_\Omega z\,dV, \quad I_{r^2} := \frac{1}{|\Omega|}\int_\Omega r^2\,dV, \quad I_{z^2} := \frac{1}{|\Omega|}\int_\Omega z^2\,dV, \quad \langle r^2\rangle_{\mathrm{base}} := \frac{1}{W}\int_B r^2\sigma_{zz}(\bx_\perp, 0)\,dA.
+\end{equation}
+
+\begin{theorem}[Universal Sandpile Basal-Moment Bracket and Sharpened Base-Friction Law]
+\label{thm:sandpile}
+Every statically equilibrated three-dimensional granular mound $\Omega$ satisfies:
+\begin{enumerate}
+\item \textbf{Exact Stress-Moment Identities (Independent of Base Friction):}
+\begin{align}
+\int_\Omega \sigma_{zz}\,dV &= z_{\mathrm{cm}} W, \qquad \int_\Omega z\,\sigma_{zz}\,dV = \tfrac{1}{2} I_{z^2} W, \label{eq:sp_id1}\\
+\int_B r^2\sigma_{zz}(\bx_\perp, 0)\,dA &= I_{r^2} W + 2\int_\Omega z(\sigma_{xx} + \sigma_{yy})\,dV, \label{eq:sp_id2}\\
+\int_B \bx_\perp\cdot\btau_{\mathrm{out}}(\bx_\perp, 0)\,dA &= \int_\Omega (\sigma_{xx} + \sigma_{yy})\,dV, \label{eq:sp_id3}
+\end{align}
+where $\btau_{\mathrm{out}}(\bx_\perp, 0) = -\bsigma_{\perp z}(\bx_\perp, 0)$ is the outward horizontal shear traction exerted by the grains on the base.
+
+\item \textbf{Universal 3D Basal-Moment Bracket ($c = 0$):} For every construction history,
+\begin{equation}
+I_{r^2} + 2 K_a I_{z^2} \le \langle r^2\rangle_{\mathrm{base}} \le \min\!\bigl(R_{\max}^2,\; I_{r^2} + 2 K_p I_{z^2}\bigr).
+\label{eq:thm4A}
+\end{equation}
+In particular:
+\begin{itemize}
+\item \emph{3D circular cone} (radius $R$, slope $\theta$, $I_{r^2} = \frac{3}{10}R^2$, $I_{z^2} = \frac{1}{10}R^2\tan^2\theta$):
+\begin{equation}
+\frac{3}{10} + \frac{1}{5}K_a\tan^2\theta \le \frac{\langle r^2\rangle_{\mathrm{base}}}{R^2} \le \min\!\left(1,\; \frac{3}{10} + \frac{1}{5}K_p\tan^2\theta\right).
+\label{eq:thm4A_cone}
+\end{equation}
+\item \emph{2D planar wedge} (base $[-L, L]$, slope $\theta$, $I_{x^2} = \frac{1}{6}L^2$, $I_{z^2} = \frac{1}{6}L^2\tan^2\theta$):
+\begin{equation}
+\frac{1}{6} + \frac{1}{6}K_a\tan^2\theta \le \frac{\langle x^2\rangle_{\mathrm{base}}}{L^2} \le \min\!\left(1,\; \frac{1}{6} + \frac{1}{6}K_p\tan^2\theta\right).
+\label{eq:thm4A_wedge}
+\end{equation}
+\item \emph{Cohesive mound ($c > 0$, 3D):}
+\begin{equation}
+I_{r^2} + 2 K_a I_{z^2} - \frac{8c\sqrt{K_a}}{\rho g}z_{\mathrm{cm}} \le \langle r^2\rangle_{\mathrm{base}} \le I_{r^2} + 2 K_p I_{z^2} + \frac{8c\sqrt{K_p}}{\rho g}z_{\mathrm{cm}},
+\end{equation}
+which truncates to $[0, R_{\max}^2]$ (i.e.\ $\max(0,\cdot)$ below and $\min(R_{\max}^2,\cdot)$ above) whenever unilateral compressive basal contact $\sigma_{zz}(\bx_\perp, 0) \ge 0$ a.e.\ on $B$ holds.
+\end{itemize}
+Because $I_{r^2}$ is the exact basal second moment of the hydrostatic profile $\sigma_{zz}^{\mathrm{hydro}} = \rho g h(\bx_\perp)$, Eq.~\eqref{eq:thm4A} universally excludes hydrostatic basal pressure for every cohesionless mound ($h \not\equiv 0$) regardless of construction history, while its upper bound tightens the trivial geometric ceiling $R_{\max}^2$ whenever $I_{r^2} + 2K_p I_{z^2} < R_{\max}^2$, ruling out unbounded amplification of $\langle r^2\rangle_{\mathrm{base}}$ by three-dimensional hoop stresses. Both bounds are asymptotically exact as $\theta \to 0^+$.
+
+\item \textbf{Sharpened Cauchy--Schwarz Necessary Lower Bound on Base Friction ($c = 0$):} If $|\btau_{\mathrm{out}}| \le \mu_{\mathrm{base}}\sigma_{zz}$ on $B$, then
+\begin{equation}
+\mu_{\mathrm{base}} \ge \frac{2 K_a z_{\mathrm{cm}}}{\sqrt{\min\!\bigl(R_{\max}^2,\; I_{r^2} + 2 K_p I_{z^2}\bigr)}}.
+\label{eq:thm4B}
+\end{equation}
+For a 3D circular cone ($z_{\mathrm{cm}} = \frac{1}{4}R\tan\theta$), $\mu_{\mathrm{base}} \ge \frac{1}{2}K_a\tan\theta / \sqrt{\min(1, \frac{3}{10} + \frac{1}{5}K_p\tan^2\theta)}$ (at $\theta = \phi = 30^\circ$, $\mu_{\mathrm{base}} \ge \sqrt{6}/18 > 0.1360$, which is $41\%$ sharper than the naive $r \le R$ bound $\sqrt{3}/18 > 0.0962$). In particular, no static cohesionless granular mound ($h \not\equiv 0$) can stand on a frictionless floor ($\mu_{\mathrm{base}} = 0$). (For a 2D wedge, replace $2K_a z_{\mathrm{cm}}$ by $K_a z_{\mathrm{cm}}$ and $I_{r^2}+2K_p I_{z^2}$ by $I_{x^2}+K_p I_{z^2}$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textit{Step 1.} On the flat base $B \subset \{z=0\}$, the outward unit normal from $\Omega$ is $\bn_B = -\be_z$, so the traction exerted by the grains on the base is $\bsigma(-\be_z) = -\bsigma_{\perp z} - \sigma_{zz}\be_z = \btau_{\mathrm{out}} - \sigma_{zz}\be_z$. On $\{z = h\}$, $\bsigma\bn = \mathbf{0}$.
+
+\noindent\textit{Step 2.} Testing $\divg\bsigma_z = -\rho g$ against $\psi_1(z) = z$ and $\psi_2(z) = \frac{1}{2}z^2$ (both vanishing on $B$) eliminates all boundary terms via Gauss--Green, directly giving~\eqref{eq:sp_id1}.
+
+\noindent\textit{Step 3.} Testing $\divg\bsigma_z = -\rho g$ against $\frac{1}{2}r^2$ gives $-\frac{1}{2}\int_B r^2\sigma_{zz}\,dA - \int_\Omega \bx_\perp\cdot\bsigma_{\perp z}\,dV = -\frac{1}{2} I_{r^2} W$. Testing horizontal balance $\nabla_\perp\cdot\bsigma_{\perp\perp} + \partial_z\bsigma_{\perp z} = \mathbf{0}$ against $\bv = z\bx_\perp$ (which vanishes on $B$, eliminating base shear) gives $-\int_\Omega [z(\sigma_{xx}+\sigma_{yy}) + \bx_\perp\cdot\bsigma_{\perp z}]\,dV = 0$. Substituting gives~\eqref{eq:sp_id2}.
+
+\noindent\textit{Step 4.} Testing horizontal balance against $\bv = \bx_\perp$ yields $\int_B \bx_\perp\cdot\btau_{\mathrm{out}}\,dA - \int_\Omega (\sigma_{xx}+\sigma_{yy})\,dV = 0$, proving~\eqref{eq:sp_id3}.
+
+\noindent\textit{Step 5.} Applying Lemma~\ref{lem:rot_bracket} pointwise inside~\eqref{eq:sp_id2}, substituting~\eqref{eq:sp_id1}, dividing by $W$, and intersecting with $0 \le \langle r^2\rangle_{\mathrm{base}} \le R_{\max}^2$ yields~\eqref{eq:thm4A} and its cohesive extension. In 2D wedge geometry, replacing $\bx_\perp$ by $x\be_x$ and~\eqref{eq:rot3d} by~\eqref{eq:rot2d} yields~\eqref{eq:thm4A_wedge}.
+
+\noindent\textit{Step 6.} From~\eqref{eq:sp_id3}, Lemma~\ref{lem:rot_bracket} ($c=0$), and~\eqref{eq:sp_id1},
+\begin{equation*}
+2 K_a z_{\mathrm{cm}} W = 2 K_a \int_\Omega \sigma_{zz}\,dV \le \int_B \bx_\perp\cdot\btau_{\mathrm{out}}\,dA \le \mu_{\mathrm{base}}\int_B r\,\sigma_{zz}\,dA.
+\end{equation*}
+By the Cauchy--Schwarz inequality with measure $\sigma_{zz}\,dA$ on $B$, $\int_B r\,\sigma_{zz}\,dA \le W\sqrt{\langle r^2\rangle_{\mathrm{base}}} \le W\sqrt{\min(R_{\max}^2, I_{r^2} + 2K_p I_{z^2})}$, proving~\eqref{eq:thm4B}.
+\end{proof}
+
+\begin{remark}[Precision on Pressure Dips vs.\ Hydrostatic Exclusion]
+Theorem~\ref{thm:sandpile} proves that $\langle r^2\rangle_{\mathrm{base}}$ strictly exceeds the hydrostatic value $I_{r^2}$ for \emph{every} cohesionless granular mound, whether funnel-poured or rain-poured. It does \emph{not} assert that every mound must exhibit a central pressure dip: a central-peaked parabolic profile $\sigma_{zz}(r) \propto 1 - r^2/R^2$ has $\langle r^2\rangle_{\mathrm{base}}/R^2 = \frac{1}{3} > 0.3230$ (at $\theta = 32^\circ, \phi = 33^\circ$) and is fully compatible with~\eqref{eq:thm4A_cone}.
+\end{remark}
+
+\section{Theorem 5: Arbitrary-Shape Trapdoors, Drucker--Prager Cones, and Heterogeneous Media}
+\label{sec:unification}
+
+\begin{theorem}[Trapdoor Arching, Drucker--Prager Unification, and Heterogeneous Media]
+\label{thm:unification}
+\mbox{}
+\begin{enumerate}
+\item[\textbf{(5A)}] \textbf{Arbitrary-Shape 3D Terzaghi Trapdoor:} Let $B \subset \{z = H\}$ be any bounded Lipschitz horizontal trapdoor beneath a containing vertical overburden prism $B \times (0, H) \subset \Omega$ of depth $H > 0$, surcharge $q_0 \ge 0$ at $z = 0$, and $\bsigma \in \Cmc(\phi, c)$. Define $B_{\mathrm{roof}} := \{\bx_\perp \in B : d_{\partial B}(\bx_\perp) < H\tan\phi\}$ and $B_{\mathrm{cap}} := B \setminus B_{\mathrm{roof}} = \{\bx_\perp \in B : d_{\partial B}(\bx_\perp) \ge H\tan\phi\}$. Then, with zero assumptions on the overburden outside $B \times (0, H)$, on floor friction, or on flow normality (under the roof-trace hypothesis of Section~\ref{sec:setup}),
+\begin{equation}
+\begin{split}
+F_{\mathrm{trap}}(B, H) &:= \int_B \sigma_{zz}(\bx_\perp, H)\,dA \\
+&\ge \rho g\int_B \min\!\bigl(H,\; d_{\partial B}(\bx_\perp)\cot\phi\bigr)\,dA \\
+&\qquad + \int_{B_{\mathrm{cap}}} q_0\,dA - c\cot\phi\,|B_{\mathrm{roof}}|.
+\end{split}
+\label{eq:thm5A}
+\end{equation}
+For a circular trapdoor of radius $a$ beneath deep overburden ($H \ge a\cot\phi$), one obtains $F_{\mathrm{trap}} \ge \pi a^2\cot\phi(\frac{1}{3}\rho g a - c)$, independent of $H$ and $q_0$. Conversely, if $\bsigma$ has an $L^1$ normal trace along the vertical chimney boundary $\partial B \times (0, H)$ above a yielding trapdoor $B$ ($c = 0$, top surcharge $Q_0 := \int_B q_0\,dA$, with origin chosen so that the top shear moment $M_B(0) = 0$ on $B \times \{0\}$) obeying compressive normal stress $\sigma_{nn} \ge 0$ (automatic on piecewise-$C^2$ $\partial B$ by Proposition~\ref{prop:trace}, and assumed explicitly on general Lipschitz $B$), mobilized upward chimney support $\sigma_{nz} = +\mu_{\mathrm{mob}}\sigma_{nn}$ ($0 < \mu_{\mathrm{mob}} \le \tan\phi$), and zero horizontal tangential shear $\sigma_{nt} = 0$, then Theorem~\ref{thm:mobilized_reverse}(2A) applies verbatim to $B \times (0, H)$, with $M_B(z) := \int_B \bx_\perp\cdot\bsigma_{\perp z}(\bx_\perp, z)\,dA$ and with $\lambda_B^-$, $\eta_B^-$, $\beta_-$ defined as there for $D = B$ and $\mu_w = \mu_{\mathrm{mob}}$, yielding the moment inequality
+\begin{equation*}
+F_{\mathrm{trap}}(B, H) - \lambda_B^- M_B(H) \le Q_0 e^{-\beta_- H} + \rho g|B|\frac{1 - e^{-\beta_- H}}{\beta_-}
+\end{equation*}
+(which converts to a pure load ceiling on $F_{\mathrm{trap}}(B, H)$ on a smooth trapdoor or whenever $\eta_B^-\mu_{b,\mathrm{eff}} < 1$, dividing the right-hand side by $1 - \eta_B^-\mu_{b,\mathrm{eff}}$).
+
+\item[\textbf{(5B)}] \textbf{Drucker--Prager Yield-Cone Transfer:} Suppose $\bsigma$ lies in the circular Drucker--Prager cone~\cite{drucker1952a} ($k_{\mathrm{DP}} \ge 0$, $0 < \alpha_{\mathrm{DP}} < 1/(2\sqrt{3})$, with stress invariants $I_1(\bsigma) := \Tr(\bsigma)$ and $J_2(\bsigma) := \frac{1}{2}\|\bsigma - \frac{1}{3}I_1(\bsigma)\mathbf{I}\|_F^2$)
+\begin{equation}
+\Cdp(\alpha_{\mathrm{DP}}, k_{\mathrm{DP}}) := \Bigl\{\bsigma \in \Sym^3 : \sqrt{J_2(\bsigma)} \le \alpha_{\mathrm{DP}} I_1(\bsigma) + k_{\mathrm{DP}},\; I_1 + \tfrac{k_{\mathrm{DP}}}{\alpha_{\mathrm{DP}}} \ge 0\Bigr\}.
+\end{equation}
+Then $\Cdp(\alpha_{\mathrm{DP}}, k_{\mathrm{DP}}) \subset \Cmc(\phi_{\mathrm{DP}}, c_{\mathrm{DP}})$ \emph{sharply} (inverting the classical inscribed Drucker--Prager cone relation~\cite{colmenares2002}), with
+\begin{equation}
+\sin\phi_{\mathrm{DP}} = \frac{3\alpha_{\mathrm{DP}}}{\sqrt{1 - 3\alpha_{\mathrm{DP}}^2}} \in (0, 1), \qquad c_{\mathrm{DP}} = \frac{k_{\mathrm{DP}}}{\sqrt{1 - 12\alpha_{\mathrm{DP}}^2}},
+\label{eq:dp_map}
+\end{equation}
+so the inequalities of Theorems~\ref{thm:silo_floor}--\ref{thm:unification}(5A) transfer directly under $(\phi, c) \mapsto (\phi_{\mathrm{DP}}, c_{\mathrm{DP}})$ (sharpness statements do not transfer verbatim, as the sharper direct Drucker--Prager bracket~\eqref{eq:dp_sandpile} below illustrates). Moreover, for cohesionless Drucker--Prager media ($k_{\mathrm{DP}} = 0$), the exact rotation-invariant stress ratio tightens Lemma~\ref{lem:rot_bracket} strictly to
+\begin{equation}
+\frac{2(1 - \sqrt{3}\,\alpha_{\mathrm{DP}})}{1 + 2\sqrt{3}\,\alpha_{\mathrm{DP}}}\,\sigma_{zz} \le \sigma_{xx} + \sigma_{yy} \le \frac{2(1 + \sqrt{3}\,\alpha_{\mathrm{DP}})}{1 - 2\sqrt{3}\,\alpha_{\mathrm{DP}}}\,\sigma_{zz}.
+\label{eq:dp_sandpile}
+\end{equation}
+
+\item[\textbf{(5C)}] \textbf{Spatially Heterogeneous and Layered Media:} If bounded measurable fields $\rho(\bx) \in [\rho_{\min}, \rho_{\max}]$ ($\rho_{\min} > 0$), $\phi(\bx) \in [\phi_{\min}, \phi_{\max}] \subset (0, \pi/2)$, $c(\bx) \in [0, c_{\max}]$, and $\mu_w(\bx) \in [\mu_{w,\min}, \mu_{w,\max}]$ vary arbitrarily in three dimensions, set $c_{\mathrm{eff}} := \tan\phi_{\max}\operatorname*{ess\,sup}_\Omega(c\cot\phi)$ (so $c_{\mathrm{eff}} = 0$ when $c \equiv 0$). Assuming all geometric, corner, spectral, top-moment, roof-trace, and piecewise-$C^2$ wall-trace hypotheses of each transferred theorem remain satisfied under the extremal parameter substitutions below:
+\begin{enumerate}
+\item[(i)] All cohesionless lower bounds (Theorems~\ref{thm:silo_floor}(1A), \ref{thm:hopper}(1) with $c \equiv c_w \equiv 0$) hold under $(\rho, \phi, \mu_w) \mapsto (\rho_{\min}, \phi_{\max}, \mu_{w,\max})$, and all cohesive eikonal floors (Theorems~\ref{thm:silo_floor}(1B), \ref{thm:hopper}(3), \ref{thm:unification}(5A)) hold under $(\rho, \phi, c) \mapsto (\rho_{\min}, \phi_{\max}, c_{\mathrm{eff}})$ (with $\int_{\mathcal{K}_E}\rho(\bx)g\,dV$ entering~\eqref{eq:thm1B} and~\eqref{eq:thm5A} directly);
+\item[(ii)] The cohesionless Reverse-Janssen ceiling (Theorem~\ref{thm:mobilized_reverse}(2B), $c \equiv c_w \equiv 0$) holds under $(\rho, \phi, \mu_w) \mapsto (\rho_{\max}, \phi_{\max}, \mu_{w,\max})$;
+\item[(iii)] All cohesionless mobilized-slip upper bounds (Theorems~\ref{thm:mobilized_reverse}(2A)---with $\mu_{w,\min} = 0$ yielding the linear limiting envelope $Q_0 + \rho_{\max}g|D|H$---and~\ref{thm:hopper}(2) whenever $\alpha + \delta_{w,\min} < \pi/2$ and $\sec\alpha < 2\csc\phi_{\max} - 1$, $c \equiv c_w \equiv 0$) hold under $(\rho, \phi, \mu_w) \mapsto (\rho_{\max}, \phi_{\max}, \mu_{w,\min})$ (and likewise the optional shear-chimney ceiling of Theorem~\ref{thm:unification}(5A) holds using a lower bound $\mu_{\mathrm{mob},\min}$ on the internal chimney mobilization coefficient);
+\item[(iv)] Theorem~\ref{thm:sandpile} holds with density-weighted $(W, z_{\mathrm{cm}}, I_{r^2}, I_{z^2})$, $\phi \mapsto \phi_{\max}$, and (when $c \not\equiv 0$) the cohesive term evaluated with $c \mapsto c_{\mathrm{eff}}$ and $z_{\mathrm{cm}}/\rho \mapsto z_{\mathrm{cm}}^{\mathrm{geom}}/\bar{\rho}$ (where $z_{\mathrm{cm}}^{\mathrm{geom}} := \frac{1}{|\Omega|}\int_\Omega z\,dV$ and $\bar{\rho} := \frac{1}{|\Omega|}\int_\Omega \rho\,dV$).
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (5A):} Applying Theorem~\ref{thm:silo_floor}(1B) to the interior eikonal solid $\mathcal{K}_E(B) \subset B \times [0, H] \subset \Omega$ requires no exterior boundary information and yields~\eqref{eq:thm5A}. Applying Theorem~\ref{thm:mobilized_reverse}(2A) to $B \times (0, H)$ yields the shear-chimney upper bound.
+
+\medskip
+\noindent\emph{Part (5B):}
+\textit{Step 1.} For $k_{\mathrm{DP}} = 0$, if $\bsigma = \mathbf{0}$ all inequalities hold trivially. For nonzero $\bsigma \in \Cdp(\alpha_{\mathrm{DP}}, 0)$, $I_1 > 0$; normalizing $I_1 = 1$, at fixed $\lambda_3$ the invariant $J_2$ is minimized at $\lambda_1 = \lambda_2 = (1 - \lambda_3)/2$, where $\sqrt{J_2} = (1 - 3\lambda_3)/(2\sqrt{3}) \le \alpha_{\mathrm{DP}} \implies \lambda_3 \ge (1 - 2\sqrt{3}\,\alpha_{\mathrm{DP}})/3 > 0$ (since $\alpha_{\mathrm{DP}} < 1/(2\sqrt{3})$), and identically $\lambda_1 \le (1 + 2\sqrt{3}\,\alpha_{\mathrm{DP}})/3$. Substituting into $(1 - \lambda_1)/\lambda_1 \le (\sigma_{xx} + \sigma_{yy})/\sigma_{zz} \le (1 - \lambda_3)/\lambda_3$ proves~\eqref{eq:dp_sandpile} directly and guarantees $\lambda_1 \ge \lambda_3 > 0$.
+
+\noindent\textit{Step 2.} Now rescale $\lambda_1 + \lambda_3 = 2$, writing $\lambda_1 = 1 + s$, $\lambda_3 = 1 - s$ ($s = (\lambda_1 - \lambda_3)/(\lambda_1 + \lambda_3) \in [0, 1)$), and $\lambda_2 = 1 + t$ with $t \in [-s, s]$. Then $I_1 = 3 + t$ and $J_2 = s^2 + \frac{1}{3}t^2$.
+
+\noindent\textit{Step 3.} Minimizing $f(t) = (s^2 + t^2/3)/(3 + t)^2$ over $t \in [-s, s]$ gives $f'(t) = 2(t - s^2)/(3 + t)^3 = 0 \implies t_* = s^2 \in [0, s]$, with exact minimum $f(s^2) = s^2/[3(3 + s^2)]$.
+
+\noindent\textit{Step 4.} Thus $\sqrt{J_2}/I_1 \le \alpha_{\mathrm{DP}}$ implies $s^2 \le 9\alpha_{\mathrm{DP}}^2/(1 - 3\alpha_{\mathrm{DP}}^2)$, i.e.\ $s \le \sin\phi_{\mathrm{DP}} < 1$, attained sharply at $\lambda_2 = 1 + s^2$.
+
+\noindent\textit{Step 5.} For $k_{\mathrm{DP}} > 0$, shifting $\tilde{\bsigma} = \bsigma + \frac{k_{\mathrm{DP}}}{3\alpha_{\mathrm{DP}}}\mathbf{I}$ leaves $J_2$ invariant and maps $I_1 \mapsto I_1 + k_{\mathrm{DP}}/\alpha_{\mathrm{DP}}$, yielding $c_{\mathrm{DP}}\cot\phi_{\mathrm{DP}} = k_{\mathrm{DP}}/(3\alpha_{\mathrm{DP}}) \implies c_{\mathrm{DP}} = k_{\mathrm{DP}}/\sqrt{1 - 12\alpha_{\mathrm{DP}}^2}$.
+
+\medskip
+\noindent\emph{Part (5C):} Set $p_c := \operatorname*{ess\,sup}_\Omega(c(\bx)\cot\phi(\bx))$, so $c_{\mathrm{eff}} = p_c\tan\phi_{\max}$. For any $\bsigma \in \Cmc(\phi(\bx), c(\bx))$ and any unit vector $\bn \in S^2$, Lemma~\ref{lem:mc_equiv} yields $\sigma_{nn} + p_c \ge \sigma_{nn} + c(\bx)\cot\phi(\bx) \ge 0$ and $|\btau_n| \le (\sigma_{nn} + c(\bx)\cot\phi(\bx))\tan\phi(\bx) \le (\sigma_{nn} + p_c)\tan\phi_{\max} = \sigma_{nn}\tan\phi_{\max} + c_{\mathrm{eff}}$, proving the exact pointwise cone inclusion $\Cmc(\phi(\bx), c(\bx)) \subset \Cmc(\phi_{\max}, c_{\mathrm{eff}})$ (reducing to $\Cmc(\phi(\bx), 0) \subset \Cmc(\phi_{\max}, 0)$ when $c \equiv 0$). Substituting this inclusion and $\rho_{\min} \le \rho(\bx) \le \rho_{\max}$ directly into each proof yields (i), (ii), and (iv). For (iii), under local mobilized downward slip inside the 3D wall cone, $\sigma_{nt}(\bx) = 0$ and $\sigma_{nz}(\bx) = \mu_w(\bx)\sigma_{nn}(\bx) \ge \mu_{w,\min}\sigma_{nn}(\bx)$ a.e.\ on $\partial D \times (0, H)$; when $\mu_{w,\min} > 0$, Lemma~\ref{lem:wall_cone}(2) gives $\sigma_{nz} \ge \lambda_D^-(\mu_{w,\min})(h\sigma_{nn}+t\sigma_{nt})$ directly in Step~1 of Theorem~\ref{thm:mobilized_reverse}(2A), while $\mu_{w,\min} = 0$ gives $\sigma_{nz} \ge 0$ and hence $F(H) \le Q_0 + \rho_{\max}g|D|H$ directly from vertical balance. Likewise, in Theorem~\ref{thm:hopper}(2), whenever $\alpha + \delta_{w,\min} < \pi/2$ and $\sec\alpha < 2\csc\phi_{\max} - 1$, the undivided wall identity with $\delta_{w,\min}$ gives
+\begin{equation*}
+\mu_{h,\min}t_r - t_z = \frac{\sigma_{nn}\sin\delta_{w,\min} - \tau_w\cos\delta_{w,\min}}{\cos(\alpha+\delta_{w,\min})} \le 0
+\end{equation*}
+directly on $\Sigma_{\mathrm{wall}}$, establishing (iii).
+\end{proof}
+
+\section{Numerical Sharpness, 3D Discrete-Element Simulations, and Experimental Benchmarks}
+\label{sec:numerics}
+
+We test Theorems~\ref{thm:silo_floor}--\ref{thm:unification} along three independent axes: (i) discretized second-order cone programming (SOCP) limit analysis quantifying tightness against exact-cone numerical optima; (ii) direct three-dimensional rotational discrete-element method (DEM) simulations of frictional spheres in silos, hoppers, sandpiles, and an active trapdoor; and (iii) three landmark published experimental benchmarks for silos and sandpiles spanning over a century (1895--2003).
+
+\subsection{Discretized Conic-Programming Sharpness Verification}
+\label{sec:socp}
+
+To quantify intrinsic sharpness without outer-polygon yield relaxation, we solve exact-cone second-order cone programming (SOCP) limit-analysis problems across all five theorem geometries (71 Clarabel SOCP solves total: 66 primary solves across 57 parameter rows plus 5 fine-mesh refinement solves, with all 71 objectives respecting the analytical bounds; Table~\ref{tab:socp}; note that Theorem~\ref{thm:hopper}(1) has no dedicated separate minimization run, though all five hopper minima satisfy it---with the eikonal floor stronger in all five cases---Theorems~\ref{thm:unification}(5B--5C) are checked via analytical proof and random-tensor sampling rather than SOCP, and Lemmas~\ref{lem:mc_equiv}--\ref{lem:cone_extremals}, Proposition~\ref{prop:trace}, and the unloaded uniqueness proof of Theorem~\ref{thm:mobilized_reverse}(2B) are proved analytically and need no numerical test). For two-dimensional wedges and two-dimensional trapdoors we use linear $P_1$ finite-element stress fields (radiating-fan wedge meshes $14 \times 12$ and triangular trapdoor meshes $18 \times 16$), whose exact continuum solutions are statically admissible (our Clarabel optima are floating-point values converged to $10^{-7}$ tolerance, without an independent rational-arithmetic feasibility certificate). For axisymmetric three-dimensional silos ($16 \times 48$ and $16 \times 64$ for floors; $16 \times 36$ for mobilized-slip and reverse-Janssen ceilings), graded-$z$ conical hoppers ($16 \times 48$ with strict smooth-outlet shear $\sigma_{rz}(r, H) = 0$ at all outlet nodes including the wall rim), and axisymmetric trapdoors ($30 \times 48$ piecewise-uniform radial grid inside and outside $r = a$ on domain radius $3.5a$ for deep $H/a \in \{2, 4, 6\}$, and $30 \times 48$ eikonal-frustum-aligned grid with exact traction continuity across the eikonal roof for shallow $H/a = 0.5, 1.0$, where $F \ge F_{\mathrm{eik}}$ holds algebraically by construction so the shallow solves measure tightness rather than serving as independent violation tests), we solve finite-volume cell-averaged equilibrium with exact nodal Mohr--Coulomb cones; these discretized optima are numerical approximations to (rather than rigorous continuum bounds on) the continuum infimum/supremum, replacing coarse uniform-mesh discretizations where discretization error can cause non-admissible undershoots below the continuum floor. (At the shared wall--floor rim node of mobilized-wall/smooth-base discretizations, enforcing both exact nodal traction conditions yields distinct compatibility regimes: on a vertical silo wall with $\mu_w > 0$, $\sigma_{rz} = \mu_w\sigma_{rr} = 0$ forces zero nodal stress at the rim; on a converging conical hopper ($\alpha > 0$) with $t_z = \tan(\alpha+\delta_w)t_r$ and $\sigma_{rz} = 0$, nonzero rim stress requires $\sigma_{zz}/\sigma_{rr} = q := \tan(\alpha+\delta_w)/\tan\alpha$ and is therefore admissible whenever $q \le K_p$---as in four of our five hopper angles $\alpha \in \{10^\circ, 15^\circ, 25^\circ, 35^\circ\}$ at $\phi = 30^\circ, \delta_w = 15^\circ$, where $q \in [1.70, 2.64] \le 3$ and the global affine field $\bsigma(z) = \rho g z\,\mathrm{diag}(q^{-1}, q^{-1}, 1)$ is admissible---while forcing zero nodal stress only when $q > K_p$, as at $\alpha = 3^\circ$ where $q = 6.20 > 3$. In the continuum, this one-dimensional rim has zero surface measure.) (Under Coulomb wall-\emph{inequality} constraints, because the exact nodal Mohr--Coulomb cone already enforces $|\sigma_{rz}| \le \sigma_{rr}\tan\phi$, rough-wall inputs $\mu_w \ge \tan\phi$ define mathematically identical feasible sets; Clarabel finite-precision termination tolerances produce an observed reproducibility spread of $1.9\times 10^{-5}$ between $\mu_w = 0.5774$ [$0.62145$] and $\mu_w = 10.0$ [$0.62147$] at $\phi = 30^\circ$, and $4.1\times 10^{-5}$ between $\mu_w = 0.40$ and $10.0$ at $\phi = 20^\circ$; note that a reproducibility spread provides a lower bound of half the spread on solver error rather than a certified upper bound, since primal/dual feasibility certificates are not recorded.) Mesh refinement shifts representative optima by only $0.03\%\text{--}2.34\%$ while tightening every analytical gap: at $\phi = 30^\circ$, the silo floor ($16 \times 48 \to 24 \times 72$) moves from $1.5655$ to $1.5564$ ($0.58\%$, gap $3.64\% \to 3.04\%$ at $\mu_w = 0.10$) and from $0.6214$ to $0.6072$ ($2.34\%$, gap $7.64\% \to 5.17\%$ at $\mu_w = 0.5774 \approx \tan 30^\circ$); the mobilized-slip silo ceiling ($\phi = 30^\circ, \mu_w = 0.40, H = 3R$, $16 \times 36 \to 24 \times 54$) shifts by only $0.028\%$ ($2.0052 \to 2.0058$); and for the $\alpha = 15^\circ$ strict-outlet hopper ($16 \times 48 \to 24 \times 72$), the floor moves from $0.6095$ to $0.6004$ ($1.52\%$, gap $5.57\% \to 3.98\%$) and the mobilized ceiling from $28.018$ to $28.046$ ($0.10\%$, sharpness $93.81\% \to 93.90\%$).
+
+\begin{table}[t]
+\centering
+\caption{Discretized exact-cone second-order cone programming (SOCP) sharpness verification across all five theorem families (all 71 Clarabel solves reached optimality and respect the bounds; representative rows shown). Analytical bounds are rounded outward ($\ge$ down, $\le$ up). Dimensionless silo, hopper (fill ratio $R_0/R_1 = 5$, $Z_0 = 2.5, Z_1 = 0.5$), and trapdoor loads are normalized by $\pi\rho g R^3$ (or $\pi\rho g R_1^3$, $\rho g|B|a$); wedge moments are normalized by $L^2$. Strict smooth floor ($\sigma_{rz} = 0$ at all floor/outlet nodes) is imposed on silos and hoppers; unconstrained floor traction is used on trapdoors.}
+\label{tab:socp}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Geometry & Parameters & Analytical Bound & Discrete SOCP & Ratio & Naive Passive \\
+\midrule
+3D Silo Floor (Thm 1A) & $\phi=20^\circ, \mu_w=0.10, H=4R$ & $\ge 1.9694$ & $2.0311$ & $1.031$ & $1.9719$ \\
+3D Silo Floor (Thm 1A) & $\phi=30^\circ, \mu_w=0.10, H=4R$ & $\ge 1.5105$ & $1.5655$ & $1.036$ & $1.5155$ \\
+3D Silo Floor (Thm 1B) & $\phi=30^\circ, \mu_w=0.40, H=4R$ & $\ge 0.5773$ & $0.6398$ & $1.108$ & $0.4166^\dagger$ \\
+3D Silo Floor (Thm 1B) & $\phi=30^\circ, \mu_w=0.5774 \approx \tan 30^\circ, H=4R$ & $\ge 0.5773$ & $0.6214$ & $1.076$ & $0.2886^\dagger$ \\
+3D Silo Floor (Thm 1B) & $\phi=50^\circ, \mu_w=10.0, H=2R$ & $\ge 0.2796$ & $0.2902$ & $1.038$ & $0.0066^\dagger$ \\
+\addlinespace[2pt]
+3D Silo Mob.\ Slip (Thm 2A) & $\phi=30^\circ, \mu_w=0.10, H=3R$ & $\le 2.7193$ & $2.7139$ & $0.9980$ & --- \\
+3D Silo Mob.\ Slip (Thm 2A) & $\phi=30^\circ, \mu_w=0.40, H=3R$ & $\le 2.0726$ & $2.0052$ & $0.9675$ & --- \\
+3D Silo Mob.\ Slip (Thm 2A) & $\phi=40^\circ, \mu_w=0.10, H=3R$ & $\le 2.8127$ & $2.8097$ & $0.9989$ & --- \\
+3D Reverse Janssen (Thm 2B) & $\phi=20^\circ, \mu_w=0.10, H=2R$ & $\le 3.0945$ & $3.0572$ & $0.9880$ & --- \\
+3D Reverse Janssen (Thm 2B) & $\phi=30^\circ, \mu_w=0.20, H=2R$ & $\le 8.5943$ & $7.6443$ & $0.8895$ & --- \\
+\addlinespace[2pt]
+3D Hopper Floor (Thm 3C) & $\phi=30^\circ, \delta_w=15^\circ, \alpha=15^\circ$ & $\ge 0.5773$ & $0.6095$ & $1.056$ & --- \\
+3D Hopper Floor (Thm 3C) & $\phi=30^\circ, \delta_w=15^\circ, \alpha=35^\circ$ & $\ge 0.5773$ & $0.6045$ & $1.047$ & --- \\
+3D Hopper Mob.\ Slip ($m_-=4.09$) & $\phi=30^\circ, \delta_w=15^\circ, \alpha=3^\circ$ & $\le 14.484$ & $13.039$ & $0.9003$ & --- \\
+3D Hopper Mob.\ Slip (Thm 3B) & $\phi=30^\circ, \delta_w=15^\circ, \alpha=10^\circ$ & $\le 30.878$ & $29.324$ & $0.9497$ & --- \\
+3D Hopper Mob.\ Slip (Thm 3B) & $\phi=30^\circ, \delta_w=15^\circ, \alpha=25^\circ$ & $\le 24.529$ & $21.500$ & $0.8765$ & --- \\
+\addlinespace[2pt]
+2D Wedge LB/UB (Thm 4) & $\phi=30^\circ, \theta=5^\circ$ & $[0.16709, 0.17050]$ & $[0.16710, 0.17030]$ & $1.0001 / 0.9989$ & --- \\
+2D Wedge LB/UB (Thm 4) & $\phi=30^\circ, \theta=28^\circ$ & $[0.18237, 0.30803]$ & $[0.18503, 0.21920]$ & $1.0145 / 0.7116$ & --- \\
+\addlinespace[2pt]
+2D Trapdoor (Thm 5A) & $\phi=30^\circ, H/a=1.0$ & $\ge 0.7113$ & $0.7202$ & $1.0125$ & --- \\
+2D Trapdoor (Thm 5A) & $\phi=30^\circ, H/a=6.0$ & $\ge 0.8660$ & $1.0027$ & $1.1578$ & --- \\
+3D Trapdoor (Thm 5A) & $\phi=30^\circ, H/a=0.5$ & $\ge 0.3695$ & $0.3698$ & $1.0007$ & --- \\
+3D Trapdoor (Thm 5A) & $\phi=30^\circ, H/a=1.0$ & $\ge 0.5337$ & $0.5338$ & $1.0001$ & --- \\
+3D Trapdoor (Thm 5A) & $\phi=30^\circ, H/a=2.0$ & $\ge 0.5773$ & $0.5781$ & $1.0013$ & --- \\
+3D Trapdoor (Thm 5A) & $\phi=30^\circ, H/a=6.0$ & $\ge 0.5773$ & $0.5846$ & $1.0125$ & --- \\
+\bottomrule
+\multicolumn{6}{@{}l@{}}{\scriptsize $^\dagger$Strictly unattainable by Theorem~\ref{thm:silo_floor}(1B): naive passive Janssen lies below the exact 3D eikonal floor.}
+\end{tabular}%
+}
+\end{table}
+
+Across all 20 axisymmetric silo floor solves ($\phi \in \{20^\circ, 30^\circ, 40^\circ, 50^\circ\}$, $\mu_w \in [0.10, 10.0]$; Fig.~\ref{fig:silo_regime}), the two-regime lower bound $\max(\text{Thm 1A}, \text{Thm 1B})$ tracks the discretized SOCP minimum within $3.1\%\text{--}18.0\%$ across $\phi \in [20^\circ, 40^\circ]$ ($3.7\%$, $14.6\%$, $10.9\%$, and $7.7\%$ at $\phi = 30^\circ$ for $\mu_w = 0.10$, $0.20$, $0.40$, and $0.5774 \approx \tan 30^\circ$, and $8.5\%$ for rough walls at $\phi = 20^\circ$) and within $3.8\%$ at $\phi = 50^\circ$, $\mu_w = 10$ (with maximum gap $28.3\%$ near the crossover $\phi = 50^\circ$, $\mu_w = 0.20$). On a smooth floor at $\phi = 30^\circ$ with rough walls ($\mu_w = 0.5774$ and $10.0$), the discretized $16\times 48$ silo optima are $0.62145$ and $0.62147$ ($7.7\%$ above $\frac{1}{3}\cot 30^\circ \approx 0.57735$, tightening to $5.2\%$ at $24\times 72$ for $\mu_w = 0.5774$); for an axisymmetric trapdoor of radius $a$ inside a $3.5a$ domain with unconstrained floor traction, discretized SOCP closes to within $0.012\%\text{--}0.065\%$ of the eikonal floor at shallow depths ($H/a = 0.5, 1.0$) and $0.13\%\text{--}1.26\%$ at deep overburden ($H/a \in \{2, 4, 6\}$; Fig.~\ref{fig:hopper_trapdoor}b).
+
+The mobilized-slip ceiling (Theorem~\ref{thm:mobilized_reverse}A) achieves $94.7\%\text{--}99.89\%$ sharpness across all 9 axisymmetric silo solves ($16\times 36$, $\mu_w \le \tan\phi$), and the Reverse-Janssen ceiling (Theorem~\ref{thm:mobilized_reverse}B) achieves $97.1\%\text{--}98.8\%$ sharpness at $\mu_w = 0.10$, widening at stronger wall friction as exponential amplification magnifies the $K_+$ exponent margin (down to $40.3\%$ at $\phi = 30^\circ, \mu_w = 0.40$ and $15.8\%$ at $\phi = 40^\circ, \mu_w = 0.40$). In converging conical hoppers ($\phi = 30^\circ, \delta_w = 15^\circ, R_0/R_1 = 5$, strict smooth outlet $\sigma_{rz}(r, H) = 0$; Fig.~\ref{fig:hopper_trapdoor}a), Theorem~\ref{thm:hopper} bounds the discretized SOCP outlet floor within $4.7\%\text{--}8.9\%$ for $\alpha \in [10^\circ, 35^\circ]$ ($19.7\%$ at $\alpha = 3^\circ$) and the mobilized-slip ceiling within $72.3\%\text{--}95.0\%$, including the steep $m_- = 4.09 > 3$ apex-screening regime at $\alpha = 3^\circ$ ($90.03\%$ sharpness: $13.039 \le 14.484$). Finally, radiating-fan $P_1$-FEM wedge solves ($\phi = 30^\circ, \theta \in [5^\circ, 28^\circ]$; Fig.~\ref{fig:sandpile}b) confirm Theorem~\ref{thm:sandpile} to $99.994\%$ (lower bound) and $99.89\%$ (upper bound) at $\theta = 5^\circ$, maintaining $98.57\%$ lower-bound sharpness even at $\theta = 28^\circ$ right next to the angle of repose.
+
+\subsection{Direct 3D Rotational Discrete-Element Simulations}
+\label{sec:dem}
+
+To provide independent illustrative discrete-grain consistency tests with arbitrary three-dimensional force chains and zero continuum assumptions, we ran six-degree-of-freedom rotational discrete-element simulations of frictional spheres using linear spring--dashpot normal contact ($k_n = 4000$) and contact-type-specific tangential laws: particle--particle contacts use viscous-regularized Coulomb sliding friction plus rolling resistance (no tangential displacement history, permitting slow grain--grain creep at vanishing relative velocity); all horizontal base contacts use tangential spring--dashpot displacement history ($f_t = -k_t w_t - \gamma_t v_t$ with $k_t = 1200$, Coulomb-clipped at $\mu f_n$, sustaining static tangential force at $v_t = 0$) plus both sliding and rolling-resistance torque; the $N = 1800$ cylindrical wall uses tangential spring--dashpot history ($k_t = 1200$) with sliding-friction torque only (no independent rolling-resistance torque); the $N = 1200$ upward-pull cylindrical wall uses stiff viscous-regularized friction ($800\,v_t$, clipped at $\mu_w f_n$) with sliding-friction torque only; the square-silo and conical-hopper walls use viscous-regularized friction without wall-induced particle torque (and without rotational wall contact velocity in the hopper); and the outer cylindrical wall of the trapdoor container is frictionless. For silos and hoppers, reported kinetic-to-potential ratios use the height-percentile proxy $\mathrm{PE}_{\mathrm{proxy}} := \frac{1}{2}W H_{\mathrm{eff}}$ (distinct from exact $\sum_i m_i g z_i$, particularly in a frustum), whereas sandpiles use exact $\mathrm{PE} = W z_{\mathrm{cm}}$ (Fig.~\ref{fig:janssen_dem}b and Fig.~\ref{fig:hopper_trapdoor}):
+\begin{itemize}
+\item \emph{Cylindrical and square silos ($\mu_w \in \{0.20, 0.40, 0.80\}$, $\mu_b = 0.50$, $N = 1200\text{--}1800$ spheres):} Under damped gravitational settling (global linear body drag $1.2\,m\mathbf{v}$ at sampling---vs.\ $0.25$ earlier and $0.20$ during the driven wall phases of the $N = 1800$ runs---with $\mathrm{KE}/\mathrm{PE}_{\mathrm{proxy}} = 1.0\times 10^{-3}\text{--}1.4\times 10^{-3}$; static wall force and vertical force residual are not recorded, and Cauchy--Schwarz allows body drag up to $0.17\text{--}0.22\,W$), cylindrical bottom weight ratios $F_{\mathrm{static}}/W \in [0.70, 0.81]$ (rounded from $[0.704, 0.811]$) and the Janssen-geometry square silo ($\mu_w = 0.324$, $F_{\mathrm{static}}/W = 0.826$, $F_{\mathrm{static}} = 1494.9$ vs.\ $\phi = 35^\circ$ eikonal floor $225.3$) sit far above Theorem~\ref{thm:silo_floor}(1B)'s eikonal floor evaluated at $\phi = 35^\circ$ even under the drag upper limit. In the descriptive upward-wall-pull runs ($N = 1200$, wall pull speed $v_w = 0.30$, $\mu_b = 0.50$, driven-phase body drag $0.05\,m\mathbf{v}$), mean wall-force ratios $F_{zw}/(\mu_w F_{nw})$ average $0.991$ ($\mu_w = 0.20$), $0.918$ ($\mu_w = 0.40$), and $0.560$ ($\mu_w = 0.80$, gross wall ratio $0.448$), with apparent weights dropping to $F/W = 0.689, 0.496, 0.439$---all three below Theorem~\ref{thm:mobilized_reverse}(2A)'s rough-base ceiling at $\phi = 25^\circ$ with $\mu_{w,\mathrm{eff}} = \min(\mu_w, \tan 25^\circ)$ and $\mu_{b,\mathrm{eff}} = \min(0.50, \tan 25^\circ)$ ($\le 0.885, 0.802, 0.784$, rounded outward, and also below the tighter smooth-base ceiling $\le 0.802, 0.653, 0.614$) and above Theorem~\ref{thm:silo_floor}(1B) ($\phi = 35^\circ$). Because mean wall mobilization does not establish pointwise $\sigma_{nz} = \mu_w\sigma_{nn}$, the continuum internal friction angle of the discrete spheres is not independently measured, and the explicit tangential wall damping ($800\,v_t$ at $\Delta t = 0.0035$) has local amplification factor $|1 - \Delta t\cdot 800(1/m + a^2/I)| > 1$ in the unsaturated regime (clipped by Coulomb friction during sliding, with no timestep-convergence study), these $N = 1200$ upward-pull runs are reported strictly as descriptive discrete-grain diagnostics without inferring a continuum yield cap. By contrast, in the $N = 1800$ partial-mobilization rough-base runs (wall pull speed $v_w = 0.04$, $41\%\text{--}73\%$ mean mobilization in cylinders, $33\%$ in the square silo), comparing against the hypothetical smooth-base full-slip ceiling evaluated with Proposition~\ref{prop:trace}'s capped wall friction $\mu_{w,\mathrm{eff}} = \min(\mu_w, \tan\phi)$ shows mixed empirical diagnostics rather than a test of Theorem~\ref{thm:mobilized_reverse}(2A): at $\phi = 20^\circ$, the $\mu_w = 0.20, 0.40$ cylinders and the square silo exceed the capped smooth-base threshold ($1271 > 1221$, $959 > 902$, square $1377 > 1054$), whereas the roughest cylinder ($\mu_w = 0.80$) lies below it ($869 < 1035$); at $\phi = 25^\circ$, only $\mu_w = 0.40$ exceeds the capped smooth-base threshold slightly ($959 > 954$, by $0.5\%$), while both $\mu_w = 0.20$ ($1271 < 1303$) and $\mu_w = 0.80$ ($869 < 1008$) lie below it. Under downward wall push (mobilizing $17\%\text{--}25\%$ of downward wall friction), Reverse-Janssen overshoots reach $F/W = 1.11, 1.29, 1.32 > 1$ (rounded from $1.109, 1.291, 1.323$; well below Theorem~\ref{thm:mobilized_reverse}(2B)'s rough-base exponential ceilings at $\phi = 35^\circ$ with capped $\mu_{w,\mathrm{eff}} = \min(\mu_w, \tan 35^\circ)$, which grow to $1.38\times 10^2 W$, $2.39\times 10^5 W$, and $5.35\times 10^9 W$ at $H/R = 3.5\text{--}4.6$, making the DEM Reverse-Janssen check only a weak consistency test compared with the tight SOCP checks above).
+\item \emph{Conical hoppers ($\alpha = 15^\circ, 25^\circ$, $R_1 = 3.5$, fill ratios $R_0/R_1 = 2.32, 2.81$, $\mu_w = 0.30$, global body drag $1.2\,m\mathbf{v}$ at sampling, $\mathrm{KE}/\mathrm{PE}_{\mathrm{proxy}} = 4.7\times 10^{-4}\text{--}8.7\times 10^{-4}$, vertical force residual not recorded):} Damped outlet loads ($F_1/(\pi\rho g R_1^3) = 5.85$ and $4.58$; Cauchy--Schwarz drag upper limits $0.15\,W$ and $0.10\,W$) lie far above Theorem~\ref{thm:hopper}(3)'s outlet eikonal floor at $\phi = 35^\circ$ ($0.476$; Fig.~\ref{fig:hopper_trapdoor}a). (Because wall mobilization was not enforced on the static DEM hoppers and their outlet is rough, they serve as descriptive comparisons against Theorem~\ref{thm:hopper}'s universal floor only, not the smooth-outlet mobilized-slip ceiling.)
+\item \emph{Illustrative active 3D circular trapdoor experiment ($R_{\mathrm{trap}} = 3.2$, $H/R_{\mathrm{trap}} = 3.24$):} In an illustrative damped moving-floor numerical experiment (global linear body drag $1.2\,m\mathbf{v}$ at the initial load and $1.5\,m\mathbf{v}$ from iteration $1100$ onward covering all sampled post-lowering loads, with kinetic energy and vertical force residual not recorded; the normal dashpot of the base contact uses absolute grain velocity rather than relative trapdoor--grain velocity during lowering; $F_{\mathrm{final}} = 174.9$ is the final instantaneous sample at iteration $1599$ without a recorded convergence trace; and the reference overburden $W = 330.7$ is an area-fraction estimate referenced to the initial floor elevation $z = 0$), lowering the trapdoor reduces the trapdoor load to $F_{\mathrm{final}} = 174.9$ ($47\%$ below $W$ and $39\%$ below the initial load $288.2$, with a minimum of $126.5$---$62\%$ below $W$---over iterations $1101\text{--}1599$; active lowering steps $0\text{--}800$ were not sampled), remaining strictly above Theorem~\ref{thm:unification}(5A)'s eikonal floor at $\phi = 35^\circ$ ($48.5$; Fig.~\ref{fig:hopper_trapdoor}b).
+\item \emph{3D rotational sandpiles (zero-body-drag nearly equilibrated cylindrical column collapse $N = 1100$, $\theta \approx 20.3^\circ$, and settled conical lattice $N = 787$, $\theta \approx 16.8^\circ$; vertical force balance $|F_{\mathrm{base}} - W|/W = 0.14\%$ and $0.094\%$, $\mathrm{KE}/(W z_{\mathrm{cm}}) = 1.8\times 10^{-4}$ and $1.4\times 10^{-4}$, missing our strict static criterion $10^{-3}/10^{-5}$ because of residual particle motion---noting also that the unsaturated explicit rolling-damping update can amplify small spin oscillations---while satisfying relaxed diagnostic checks $< 2\times 10^{-3}$ and $< 2\times 10^{-4}$):} Both discrete heaps exhibit outward radial stress redistribution strictly exceeding their geometric hydrostatic moment $I_{r^2}$ ($+6.7\%$ collapse, $+5.1\%$ conical lattice using $F_{\mathrm{base}}$ normalization; $+6.9\%$ and $+5.0\%$ using weight $W$ normalization) and satisfy Theorem~\ref{thm:sandpile}'s moment bracket directly on raw grain coordinates ($52.47 \in [51.01, 74.44]$ and $46.28 \in [45.24, 60.40]$ at $\phi = 35^\circ$, or $52.54$ and $46.23$ when normalized by $W$, and likewise with contact-plane height $z - a$), while the imposed base friction coefficient $\mu_b = 0.70$ strictly exceeds Theorem~\ref{thm:sandpile}(3)'s necessary lower bound on base friction ($\ge 0.098$ and $\ge 0.089$).
+\end{itemize}
+
+\subsection{Landmark Experimental Benchmarks}
+\label{sec:experiments}
+
+We test selected consequences of Theorems~\ref{thm:silo_floor}, \ref{thm:mobilized_reverse}, and \ref{thm:sandpile} against three classic experimental datasets transcribed or vector-extracted from open-access published sources (all 65 bracket comparisons are satisfied; Table~\ref{tab:experiments}). Because historical datasets do not independently measure every local continuum quantity (such as internal friction angle $\phi$, floor shear moment $M(H)$, or pointwise wall mobilization), these serve as physical consistency and bracket checks under nominal material parameters rather than exhaustive verifications of every theorem clause.
+
+\begin{table}[t]
+\centering
+\caption{Consistency comparisons of Theorems~\ref{thm:silo_floor}, \ref{thm:mobilized_reverse}, and \ref{thm:sandpile} against published experimental datasets for silos and sandpiles under nominal material parameters (all 65 comparisons satisfied). Analytical bounds are rounded outward ($\ge$ down, $\le$ up). Comparisons against universal floors and brackets are \emph{limit} tests; Janssen~\cite{janssen1895,sperl2006} and Bertho et~al.~\cite{bertho2003} wall-slip ceilings are \emph{mobilized-slip consistency} tests assuming nominal $\phi$ and smooth-floor/mobilized-wall conditions.}
+\label{tab:experiments}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Dataset & Geometry / Material & Covered Law & Observed Quantity & Exact Continuum Bound & Satisfied \\
+\midrule
+Janssen (1895)~\cite{janssen1895,sperl2006} & 4 square wooden silos & Thm 1B (floor) & 59 pts ($L=20\text{--}60\text{ cm}$) & $\min F_{\mathrm{obs}}/F_{\mathrm{eik}} = 1.238$ & 59/59 \\
+(55 free + 4 surcharge) & Wheat, $\mu_w \in [0.302, 0.346]$ & Thm 2A (ceiling) & ($\phi = 28^\circ$, $[25^\circ,35^\circ]$) & $\max F_{\mathrm{obs}}/F_{\mathrm{ub}} = 0.883$ ($\mu_w=0.302$) & 59/59 \\
+\addlinespace[2pt]
+Bertho et~al.\ (2003)~\cite{bertho2003} & Cylinder $D=30\text{ mm}$ & Thm 1B \& 2A ($\phi=25^\circ$) & $\lambda = 30 \pm 2\text{ mm}$ & $\lambda \in [10.72,\; 61.97]\text{ mm}$ & yes \\
+(moving-tube slip) & Cylinder $D=40\text{ mm}$ & Thm 1B \& 2A ($\phi=25^\circ$) & $\lambda = 48 \pm 4\text{ mm}$ & $\lambda \in [14.29,\; 82.62]\text{ mm}$ & yes \\
+\addlinespace[2pt]
+Vanel et~al.\ (1999)~\cite{vanel1999pre} & Conical sandpile, funnel (dip) & Thm 4 ($\phi=33^\circ$) & $\langle r^2\rangle/R^2 = 0.3456$ & $[0.3230,\; 0.5649]$ ($>0.3000$) & yes \\
+($\theta = 32^\circ$ sand, & Conical sandpile, rain (peak) & Thm 4 ($\phi=33^\circ$) & $\langle r^2\rangle/R^2 = 0.3458$ & $[0.3230,\; 0.5649]$ ($>0.3000$) & yes \\
+53 vector points) & Wedge sandpile, funnel (dip) & Thm 4 ($\phi=33^\circ$) & $\langle x^2\rangle/L^2 = 0.2022$ & $[0.1858,\; 0.3875]$ ($>0.1667$) & yes \\
+ & Wedge sandpile, rain (peak) & Thm 4 ($\phi=33^\circ$) & $\langle x^2\rangle/L^2 = 0.2017$ & $[0.1858,\; 0.3875]$ ($>0.1667$) & yes \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_janssen_1895_and_dem.pdf}
+\caption{(a)~All 59 original square-silo wheat measurements of Janssen~\cite{janssen1895,sperl2006} ($L = 20, 30, 40, 60\text{ cm}$, including the 4 lid-surcharge points marked by red stars) collapsed onto the dimensionless height ratio $H/L$, lying strictly between Theorem~\ref{thm:silo_floor}(1B)'s exact finite-depth square eikonal-pyramid floor (saturating at $\frac{1}{6}\cot 28^\circ$ for $H/L \ge \frac{1}{2}\cot 28^\circ$; the shallowest $L = 20\text{ cm}$ point, with normalized load $F/(\gamma L^3) = 0.3125$ at $H/L = 0.395$, lies cleanly above its finite-depth floor) and Theorem~\ref{thm:mobilized_reverse}(2A)'s square ceiling ($\mu_w = 0.302$, unit corner factor; dashed curve shown for $Q_0 = 0$, and every surcharged point also lies below its own $Q_0 > 0$ ceiling). (b)~Direct three-dimensional rotational GPU DEM silos comparing mobilized upward wall pull ($N = 1200$, below Theorem~\ref{thm:mobilized_reverse}A's smooth-base ceiling at $\phi = 25^\circ$), static damped settling ($N = 1800$, global body drag $1.2\,m\mathbf{v}$, above its own Theorem~\ref{thm:silo_floor}B eikonal floor at $\phi = 35^\circ$), and downward wall push ($N = 1800$) producing Reverse-Janssen overshoots $F/W \in [1.11, 1.32] > 1$.}
+\label{fig:janssen_dem}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_sandpile_vanel_and_wedge.pdf}
+\caption{(a)~Basal vertical stress profiles of conical sandpiles ($\theta = 32^\circ$) measured by Vanel et~al.~\cite{vanel1999pre} under localized funnel pouring (central dip) and distributed rain pouring (central peak), compared against the forbidden hydrostatic cone profile ($\langle r^2\rangle/R^2 = 0.3000$). Integrated exactly over the piecewise-linear profiles, both opposite central profiles exhibit nearly identical basal second moments ($0.3456$ and $0.3458$, differing by $<0.1\%$), sitting $7.0\%$ above Theorem~\ref{thm:sandpile}'s universal floor ($0.3230$). (b)~Linear $P_1$-FEM radiating-fan wedge SOCP bounds ($\phi = 30^\circ$, confirming $98.6\%\text{--}99.994\%$ lower-bound sharpness) together with Vanel et~al.'s~\cite{vanel1999pre} funnel and rain wedge measurements ($0.2022$ and $0.2017$, differing by $0.3\%$ and sitting $8.5\%\text{--}8.8\%$ above the $\phi = 33^\circ$ Theorem~\ref{thm:sandpile} floor).}
+\label{fig:sandpile}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_hopper_and_trapdoor.pdf}
+\caption{(a)~Three-dimensional converging conical hopper screening ($\phi = 30^\circ, \delta_w = 15^\circ$, fill ratio $R_0/R_1 = 5$, strict smooth outlet $\sigma_{rz} = 0$): Theorem~\ref{thm:hopper}'s mobilized-slip power-law ceiling (dashed) and exact outlet eikonal floor (solid green) bracket the discretized axisymmetric three-dimensional Mohr--Coulomb SOCP extrema across $\alpha \in [3^\circ, 35^\circ]$ ($4.7\%\text{--}8.9\%$ floor gap for $\alpha \ge 10^\circ$, $19.7\%$ at $\alpha = 3^\circ$; $72.3\%\text{--}95.0\%$ ceiling sharpness, including $90.0\%$ at the steep $m_- = 4.09 > 3$ apex-screening case $\alpha = 3^\circ$); damped 3D rotational GPU DEM hoppers ($R_0/R_1 = 2.32, 2.81$, $\mu_w = 0.30$, global body drag $1.2\,m\mathbf{v}$, compared against the $\phi = 35^\circ$ floor $0.476$) lie far above Theorem~\ref{thm:hopper}(3)'s outlet floor. (b)~Depth-saturating active trapdoor arching ($\phi = 30^\circ$ analytical/SOCP curves; $\phi = 35^\circ$ floor check for DEM): Theorem~\ref{thm:unification}(5A)'s two-dimensional ($\to \frac{1}{2}\cot 30^\circ$) and three-dimensional ($\to \frac{1}{3}\cot 30^\circ$) eikonal floors lie strictly below linear $P_1$-FEM 2D SOCP ($1.3\%\text{--}15.8\%$ gap), discretized axisymmetric 3D SOCP across all five depths $H/a \in \{0.5, 1, 2, 4, 6\}$ ($0.01\%\text{--}1.26\%$ gap), and the illustrative damped 3D GPU DEM trapdoor experiment (global body drag $1.5\,m\mathbf{v}$, final instantaneous sample at iteration $1599$ is $47\%$ below area-fraction overburden $W$, filled diamond; post-lowering relaxation minimum over iterations $1101\text{--}1599$ is $62\%$ below $W$, hollow diamond).}
+\label{fig:hopper_trapdoor}
+\end{figure}
+
+\textbf{Janssen's original 1895 square wooden silos~\cite{janssen1895,sperl2006}:} All 59 measurements across four square cells ($L = 20, 30, 40, 60\text{ cm}$, bulk density $\gamma = 800\text{ kg/m}^3$, 55 free-surface filling points plus 4 lid-surcharge runs, directly measured wall friction $\mu_w \in [0.302, 0.346]$) lie inside our universal bracket (Fig.~\ref{fig:janssen_dem}a). Under the nominal dry-wheat internal friction angle $\phi = 28^\circ$ (not separately measured by Janssen, alongside unmeasured $M(H)$ and wall mobilization), every point exceeds Theorem~\ref{thm:silo_floor}(1B)'s finite-depth square eikonal-pyramid floor ($\min F_{\mathrm{obs}}/F_{\mathrm{eik}} = 1.238$) and lies below Theorem~\ref{thm:mobilized_reverse}(2A)'s smooth-base square ceiling ($\max F_{\mathrm{obs}}/F_{\mathrm{ub}} = 0.883$ at $\mu_w = 0.302$ and $0.903$ at $\mu_w = 0.346$, using the exact square parameter $\eta_{\mathrm{sq}}^- = \sqrt{2}\,\mu_w$ and exact unit corner factor); all 59/59 points continue to pass across the full sensitivity sweep $\phi \in [25^\circ, 35^\circ]$ ($\min F_{\mathrm{obs}}/F_{\mathrm{eik}} \in [1.168, 1.441]$, $\max F_{\mathrm{obs}}/F_{\mathrm{ub}} \in [0.849, 0.901]$ at $\mu_w = 0.302$ and $[0.863, 0.924]$ at $\mu_w = 0.346$). Notice in Fig.~\ref{fig:silo_regime}b that Janssen's wheat-on-wood cells ($\mu_w \approx 0.324, \phi \approx 28^\circ$) already sit inside the regime where naive passive Janssen is unattainable.
+
+\textbf{Bertho et~al.'s (2003) moving-tube dynamical Janssen silos~\cite{bertho2003}:} Steady upward tube motion supports a mobilized-slip interpretation ($\sigma_{nz} = +\mu_w\sigma_{nn}$, though local boundary shear traces and floor friction were not directly measured). Both glass-bead cylinder series ($D = 30\text{ mm}$ and $40\text{ mm}$, nominal $\phi = 25^\circ$, $\mu_w = 0.30$) lie squarely inside the exact outward-rounded screening-length bracket $[\frac{D}{6}\cot\phi,\; \frac{D}{4\mu_w K_-}]$ ($30 \pm 2\text{ mm} \in [10.72, 61.97]\text{ mm}$ and $48 \pm 4\text{ mm} \in [14.29, 82.62]\text{ mm}$, and likewise across the full parameter window $\phi \in [24^\circ, 26^\circ]$, $\mu_w \in [0.25, 0.35]$).
+
+\textbf{Vanel et~al.'s (1999) conical and wedge sandpiles~\cite{vanel1999pre}:} Extracting all 53 vector points across the four published sandpile curves ($\theta = 32^\circ$, nominal $\phi = 33^\circ$) and integrating the piecewise-linear profiles analytically (continuing horizontally to $r = 0$ whenever the innermost point exceeds $0.001\,R$ and linearly to $p(R) = 0$ whenever the outermost point falls short of $0.999\,R$; enforcing $p(R) = 0$ identically shifts the funnel-cone moment by $< 0.0002$ and changes no conclusion; integrated weights lie within $0.00\%\text{--}0.11\%$ of $1/3$ for cones and $1/2$ for wedges) reveals a notable empirical observation (Fig.~\ref{fig:sandpile}a,b). Although distributed rain pouring eliminates the central pressure dip produced by localized funnel pouring, the integrated basal second moments are empirically very close ($0.3456$ funnel vs.\ $0.3458$ rain for cones, differing by $<0.1\%$ prior to digitization and experimental uncertainty propagation; $0.2022$ vs.\ $0.2017$ for wedges, differing by $0.3\%$). All four profiles strictly exceed the hydrostatic values ($0.3000$ and $0.1667$) and sit $7.0\%\text{--}8.8\%$ above Theorem~\ref{thm:sandpile}'s universal floor ($0.3230$ and $0.1858$). (As noted in~\cite{vanel1999pre}, the Plexiglas end walls of the $20\text{ cm}$-wide wedge channel introduce up to $8\%$ unnormalized mass screening in the rain-poured wedge prior to normalization, compared with $\le 1.5\%$ for the conical piles and funnel-poured wedge; such three-dimensional end-wall shear is outside the strictly planar wedge identities and is not removed by pressure renormalization.)
+
+\section{Scope, Limitations, and Open Questions}
+\label{sec:discussion}
+
+\subsection{Scope}
+All interior virial and stress-moment theorems (Theorems~\ref{thm:silo_floor}(1A), \ref{thm:mobilized_reverse}, \ref{thm:hopper}(1--2), and \ref{thm:sandpile}) hold for arbitrary static three-dimensional $H(\divg)$ stress fields with $L^1$ boundary traces, and the eikonal-roof theorems (Theorems~\ref{thm:silo_floor}(1B), \ref{thm:hopper}(3), and \ref{thm:unification}(5A)) hold for piecewise-$C^1$ (or $H(\divg)$) fields whose $L^1$ normal trace on $\Sigma_{\mathrm{roof}}$ obeys the pointwise Mohr--Coulomb traction inequality $\mathcal{H}^2$-a.e., satisfying $\divg\bsigma = \rho\bg$, pointwise Mohr--Coulomb or Drucker--Prager yield, and Coulomb boundary friction, without assuming constitutive elasticity, associated plastic flow, horizontal uniformity, or preparation history. Four exact scope boundaries must be respected when applying these laws:
+\begin{enumerate}
+\item \emph{Wall-slip direction:} Theorem~\ref{thm:mobilized_reverse}(2A) requires mobilized upward wall support ($\sigma_{nz} = +\mu_w\sigma_{nn}$); when wall friction reverses sign during filling compaction or downward wall motion (or upward base compression), bottom weight can exceed the hydrostatic column weight and is instead governed by Theorem~\ref{thm:mobilized_reverse}(2B).
+\item \emph{Floor shear:} On frictional bases ($\mu_b > 0$), Theorems~\ref{thm:silo_floor}(1A), \ref{thm:mobilized_reverse}(2A--2B), \ref{thm:hopper}(1--2), and the optional mobilized-chimney upper bound in Theorem~\ref{thm:unification}(5A) explicitly retain the boundary shear moment $M(H)$ and the resulting $(1 \pm \eta_D\mu_{b,\mathrm{eff}})^{-1}$ prefactors whenever $\eta_D\mu_{b,\mathrm{eff}} < 1$; Theorem~\ref{thm:silo_floor}(1B), Theorem~\ref{thm:hopper}(3), Theorem~\ref{thm:sandpile}, and the eikonal trapdoor floor~\eqref{eq:thm5A} in Theorem~\ref{thm:unification}(5A) require no floor-friction restriction whatsoever.
+\item \emph{Finite grain size and continuum validity:} In ultra-narrow tubes ($D/d \lesssim 5$), discrete grain-scale arching and wall-normal contact correlations can deviate from a local continuum Cauchy stress tensor; our bounds apply to continuum stress fields and coarse-grained packings satisfying the continuum yield inequality.
+\item \emph{Dynamic discharge and inertia:} Theorems~\ref{thm:silo_floor}--\ref{thm:unification} govern static and quasistatic equilibrium ($\rho\dot{\mathbf{u}} \approx \mathbf{0}$); inertial silo quakes, shock waves, and rapid chute flows require adding the dynamic momentum flux $\divg(\rho\mathbf{u}\otimes\mathbf{u})$.
+\end{enumerate}
+
+\subsection{Open Questions}
+\begin{itemize}
+\item \textbf{Open Question 9.1 (Exact Attainability of the Eikonal Floor Across $\phi \in (0, \pi/2)$):} Our discretized axisymmetric conic-programming simulations approach Theorem~\ref{thm:silo_floor}(1B)'s circular floor $\frac{1}{3}\pi\rho g R^3\cot\phi$ within $0.13\%\text{--}1.26\%$ for an unconstrained-floor deep trapdoor (and $7.7\%$ on a $16\times 48$ grid, $5.2\%$ on $24\times 72$, for a smooth-floor rough silo at $\phi = 30^\circ$; $3.8\%$ at $\phi = 50^\circ$). Does there exist an explicit sequence of statically admissible three-dimensional Mohr--Coulomb stress fields approaching the bound $\frac{1}{3}\pi\rho g R^3\cot\phi$ for any $\phi \in (0, \pi/2)$ (on rough or smooth floors), or is there a strictly positive intrinsic continuum gap?
+\item \textbf{Open Question 9.2 (Optimal Non-Linear Dual Velocity Fields Beyond Linear Virial Multipliers):} Optimizing spatially varying multipliers $\bv(\bx_\perp, z) = e^{\beta z}(\varphi(\bx_\perp), \psi(\bx_\perp))$ in the dual Mohr--Coulomb cone should yield an exact one-dimensional eigenvalue problem closing the remaining $3.1\%\text{--}28.3\%$ gap between Theorem~\ref{thm:silo_floor}(1A) and discretized conic programming at intermediate $\mu_w$, and extending the exponential virial branch smoothly beyond the linear-multiplier cutoff $\eta_D^+ = \cot\phi$.
+\item \textbf{Open Question 9.3 (Higher Radial Moment Hierarchy and Necessary Conditions for a Central Sandpile Dip):} Can higher-order harmonic or polynomial stress-moment identities coupled to the Mohr--Coulomb cone establish sharp universal bounds on $\langle r^4\rangle_{\mathrm{base}}$ and on the central pressure ratio $\sigma_{zz}(0,0)/(\rho g H)$?
+\item \textbf{Open Question 9.4 (Inertial $\mu(I)$ Granular Collapse and Runout Bounds):} Extending the virial--cone framework to unsteady three-dimensional $\mu(I)$ granular flows ($\partial_t(\rho\mathbf{u}) + \divg(\bsigma + \rho\mathbf{u}\otimes\mathbf{u}) = \rho\bg$) offers a promising path toward assumption-free three-dimensional bounds on granular column runout and avalanche mobility.
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{10}
+
+\bibitem{janssen1895}
+H.~A. Janssen.
+\newblock Versuche \"uber {G}etreidedruck in {S}ilozellen.
+\newblock {\em Zeitschrift des Vereines deutscher Ingenieure}, 39:1045--1049,
+  1895.
+
+\bibitem{sperl2006}
+Matthias Sperl.
+\newblock Experiments on corn pressure in silo cells --- translation and
+  comment of {Janssen's} paper from 1895.
+\newblock {\em Granular Matter}, 8:59--65, 2006.
+
+\bibitem{terzaghi1936}
+Karl Terzaghi.
+\newblock Stress distribution in dry and in saturated sand above a yielding
+  trap-door.
+\newblock In {\em Proceedings of the First International Conference on Soil
+  Mechanics and Foundation Engineering}, volume~1, pages 307--311, Cambridge,
+  MA, 1936.
+
+\bibitem{terzaghi1943}
+Karl Terzaghi.
+\newblock {\em Theoretical Soil Mechanics}.
+\newblock John Wiley \& Sons, New York, 1943.
+
+\bibitem{jenike1964}
+Andrew~W. Jenike.
+\newblock Storage and flow of solids.
+\newblock Technical Report Bulletin No. 123, Utah Engineering Experiment
+  Station, University of Utah, 1964.
+
+\bibitem{walker1966}
+D.~M. Walker.
+\newblock An approximate theory for pressures and arching in hoppers.
+\newblock {\em Chemical Engineering Science}, 21:975--997, 1966.
+
+\bibitem{bouchaud1995}
+Jean-Philippe Bouchaud, Michael~E. Cates, and Philippe Claudin.
+\newblock Stress distribution in granular media and nonlinear wave equation.
+\newblock {\em Journal de Physique I}, 5:639--656, 1995.
+
+\bibitem{wittmer1996}
+J.~P. Wittmer, P.~Claudin, M.~E. Cates, and J.-P. Bouchaud.
+\newblock An explanation for the central stress minimum in sand piles.
+\newblock {\em Nature}, 382:336--338, 1996.
+
+\bibitem{wittmer1997}
+J.~P. Wittmer, M.~E. Cates, and P.~Claudin.
+\newblock Stress propagation and arching in static sandpiles.
+\newblock {\em Journal de Physique I}, 7:39--80, 1997.
+
+\bibitem{mueth1998}
+Daniel~M. Mueth, Heinrich~M. Jaeger, and Sidney~R. Nagel.
+\newblock Force distribution in a granular medium.
+\newblock {\em Physical Review E}, 57:3164--3169, 1998.
+
+\bibitem{vanel1999pre}
+L.~Vanel, D.~Howell, D.~Clark, R.~P. Behringer, and E.~Cl\'ement.
+\newblock Memories in sand: experimental tests of construction history on
+  stress distributions under sandpiles.
+\newblock {\em Physical Review E}, 60:R5040--R5043, 1999.
+
+\bibitem{didwania2000}
+A.~K. Didwania, F.~Cantelaube, and J.~D. Goddard.
+\newblock Static multiplicity of stress states in granular heaps.
+\newblock {\em Proceedings of the Royal Society of London. Series A},
+  456:2569--2588, 2000.
+
+\bibitem{goldenberg2005}
+C.~Goldenberg and I.~Goldhirsch.
+\newblock Friction enhances elasticity in granular solids.
+\newblock {\em Nature}, 435:188--191, 2005.
+
+\bibitem{cowin1977}
+Stephen~C. Cowin.
+\newblock The theory of static loads in bins.
+\newblock {\em Journal of Applied Mechanics}, 44:409--412, 1977.
+
+\bibitem{bertho2003}
+Y.~Bertho, F.~Giorgiutti-Dauphin\'e, and J.-P. Hulin.
+\newblock Dynamical {Janssen} effect on granular packings with moving walls.
+\newblock {\em Physical Review Letters}, 90:144301, 2003.
+
+\bibitem{ovarlez2003}
+G.~Ovarlez, C.~Fond, and E.~Cl\'ement.
+\newblock Overshoot effect in the {Janssen} granular column: a crucial test for
+  granular mechanics.
+\newblock {\em Physical Review E}, 67:060302, 2003.
+
+\bibitem{mahajan2020}
+Shivam Mahajan, Michael Tennenbaum, Sudhir~N. Pathak, Devontae Baxter, Xiaochen
+  Fan, Pablo Padilla, Caleb Anderson, Alberto Fernandez-Nieves, and Massimo
+  Pica~Ciamarra.
+\newblock Reverse {Janssen} effect in narrow granular columns.
+\newblock {\em Physical Review Letters}, 124:128002, 2020.
+
+\bibitem{sokolovskii1965}
+Vadim~V. Sokolovskii.
+\newblock {\em Statics of Granular Media}.
+\newblock Pergamon Press, Oxford, 1965.
+
+\bibitem{enstad1975}
+Gisle Enstad.
+\newblock On the theory of arching in mass flow hoppers.
+\newblock {\em Chemical Engineering Science}, 30:1273--1283, 1975.
+
+\bibitem{michalowski2004}
+R.~L. Michalowski and N.~Park.
+\newblock Admissible stress fields and arching in piles of sand.
+\newblock {\em G\'eotechnique}, 54:529--538, 2004.
+
+\bibitem{smith2012}
+C.~C. Smith.
+\newblock Limit loads for a shallow anchor/trapdoor embedded in a
+  non-associative {Coulomb} soil.
+\newblock {\em G\'eotechnique}, 62:563--571, 2012.
+
+\bibitem{osman2019}
+A.~S. Osman and S.~W. Jacobsz.
+\newblock Analysis of maximum arching conditions in active plane-strain
+  trapdoors in sand.
+\newblock {\em Computers and Geotechnics}, 113:103089, 2019.
+
+\bibitem{drucker1952a}
+Daniel~C. Drucker and William Prager.
+\newblock Soil mechanics and plastic analysis or limit design.
+\newblock {\em Quarterly of Applied Mathematics}, 10:157--165, 1952.
+
+\bibitem{colmenares2002}
+L.~B. Colmenares and M.~D. Zoback.
+\newblock A statistical evaluation of intact rock failure criteria constrained
+  by polyaxial test data for five different rocks.
+\newblock {\em International Journal of Rock Mechanics and Mining Sciences},
+  39:695--729, 2002.
+
+\bibitem{coulomb1776}
+Charles-Augustin Coulomb.
+\newblock Essai sur une application des r\`egles de maximis et minimis \`a
+  quelques probl\`emes de statique, relatifs \`a l'architecture.
+\newblock {\em M\'emoires de Math\'ematique et de Physique pr\'esent\'es \`a
+  l'Acad\'emie Royale des Sciences}, 7:343--382, 1776.
+
+\bibitem{rankine1857}
+William John~Macquorn Rankine.
+\newblock On the stability of loose earth.
+\newblock {\em Philosophical Transactions of the Royal Society of London},
+  147:9--27, 1857.
+
+\bibitem{sundaram1979}
+V.~Sundaram and S.~C. Cowin.
+\newblock A reassessment of static bin pressure experiments.
+\newblock {\em Powder Technology}, 22:23--32, 1979.
+
+\bibitem{walters1973}
+J.~K. Walters.
+\newblock A theoretical analysis of stresses in silos with vertical walls.
+\newblock {\em Chemical Engineering Science}, 28:13--21, 1973.
+
+\bibitem{drescher1991}
+Andrew Drescher.
+\newblock {\em Analytical Methods in Bin-Load Analysis}.
+\newblock Elsevier, Amsterdam, 1991.
+
+\bibitem{nedderman1992}
+R.~M. Nedderman.
+\newblock {\em Statics and Kinematics of Granular Materials}.
+\newblock Cambridge University Press, Cambridge, 1992.
+
+\bibitem{boutreux1997}
+Thomas Boutreux, Elie Rapha\"el, and Pierre-Gilles de~Gennes.
+\newblock Propagation of a pressure step in a granular material: the role of
+  wall friction.
+\newblock {\em Physical Review E}, 55:5759--5773, 1997.
+
+\bibitem{vanel1999epjb}
+L.~Vanel and E.~Cl\'ement.
+\newblock Pressure screening and fluctuations at the bottom of a granular
+  column.
+\newblock {\em The European Physical Journal B}, 11:525--533, 1999.
+
+\bibitem{landry2003}
+James~W. Landry, Gary~S. Grest, Leonardo~E. Silbert, and Steven~J. Plimpton.
+\newblock Confined granular packings: structure, stress, and forces.
+\newblock {\em Physical Review E}, 67:041303, 2003.
+
+\bibitem{brockbank1997}
+R.~Brockbank, J.~M. Huntley, and R.~C. Ball.
+\newblock Contact force distribution beneath a three-dimensional granular pile.
+\newblock {\em Journal de Physique II}, 7:1521--1532, 1997.
+
+\bibitem{iglesia2014}
+Geraldo~R. Iglesia, Herbert~H. Einstein, and Robert~V. Whitman.
+\newblock Investigation of soil arching with centrifuge tests.
+\newblock {\em Journal of Geotechnical and Geoenvironmental Engineering},
+  140:04013005, 2014.
+
+\bibitem{drucker1952b}
+Daniel~C. Drucker, William Prager, and H.~J. Greenberg.
+\newblock Extended limit design theorems for continuous media.
+\newblock {\em Quarterly of Applied Mathematics}, 9:381--389, 1952.
+
+\bibitem{salencon1983}
+Jean Salen\c{c}on.
+\newblock {\em Calcul \`a la rupture et analyse limite}.
+\newblock Presses de l'\'Ecole Nationale des Ponts et Chauss\'ees, Paris, 1983.
+
+\bibitem{sloan1988}
+S.~W. Sloan.
+\newblock Lower bound limit analysis using finite elements and linear
+  programming.
+\newblock {\em International Journal for Numerical and Analytical Methods in
+  Geomechanics}, 12:61--77, 1988.
+
+\bibitem{sloan1989}
+S.~W. Sloan.
+\newblock Upper bound limit analysis using finite elements and linear
+  programming.
+\newblock {\em International Journal for Numerical and Analytical Methods in
+  Geomechanics}, 13:263--282, 1989.
+
+\bibitem{lyamin2002}
+A.~V. Lyamin and S.~W. Sloan.
+\newblock Lower bound limit analysis using non-linear programming.
+\newblock {\em International Journal for Numerical Methods in Engineering},
+  55:573--611, 2002.
+
+\bibitem{krabbenhoft2007}
+K.~Krabbenh\o{}ft, A.~V. Lyamin, and S.~W. Sloan.
+\newblock Formulation and solution of some plasticity problems as conic
+  programs.
+\newblock {\em International Journal of Solids and Structures}, 44:1533--1549,
+  2007.
+
+\bibitem{drescher1993}
+A.~Drescher and E.~Detournay.
+\newblock Limit load in translational failure mechanisms for associative and
+  non-associative materials.
+\newblock {\em G\'eotechnique}, 43:443--456, 1993.
+
+\bibitem{evans2015}
+Lawrence~C. Evans and Ronald~F. Gariepy.
+\newblock {\em Measure Theory and Fine Properties of Functions}.
+\newblock CRC Press, Boca Raton, FL, revised edition, 2015.
+
+\bibitem{mirsky1975}
+L.~Mirsky.
+\newblock A trace inequality of {John von Neumann}.
+\newblock {\em Monatshefte f\"ur Mathematik}, 79:303--306, 1975.
+
+\bibitem{bauman1984}
+Patricia Bauman.
+\newblock Positive solutions of elliptic equations in nondivergence form and
+  their adjoints.
+\newblock {\em Arkiv f\"or Matematik}, 22:153--173, 1984.
+
+\end{thebibliography}
+
+\end{document}
