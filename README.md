@@ -14,11 +14,18 @@ Classical theories of how dry grains load their container, from Janssen's silo f
 
 Lean 4 source: https://github.com/david44hello/paper_silo_floor_load/tree/main/lean
 
-Theorems 1–5 are partly formalized in Lean 4. Seven headline three-dimensional continuum virial and moment bounds from Theorems 1–4 (`theorem_1A_virial_floor`, `theorem_2A_mobilized_envelope`, `theorem_2B_reverse_janssen`, `theorem_3_1_hopper_lower`, `theorem_3_2_hopper_upper`, `theorem_4_2_sandpile_bracket`, and `theorem_4_3_sandpile_base_friction`) are proved conditional on the weak Gauss–Green balance predicate (`SatisfiesGaussGreen`, cited from Evans–Gariepy and Girault–Raviart), interior Mohr–Coulomb admissibility a.e., boundary laws, integrability hypotheses, and a few explicit steps of this paper's own proof (`H_sup > 0` in Theorem 2A, rotated wall-frame traction relations in Theorems 3(1)–3(2), nonnegative basal pressure in Theorem 4(3), and chimney compression in Theorem 5A). These external inputs and omitted steps are assumed as explicit hypotheses and are not formalized in Lean. Across the full library, 63 declarations are audited (48 without the three continuum predicates and 15 conditional on one of them); standalone eikonal and mollification PDE derivations and several corollaries are not in Lean.
+**Partial Lean 4.37.1 formalization of version 2 of the paper.** Ten compared continuum statements from Proposition 2.1, Theorems 1–5, and Corollary 1.2 are stated in `lean/RegistryChallenge.lean` and proved in `lean/RegistrySolution.lean`, **all with explicit conditions** and no extra Lean axioms (`theorem_2B_no_self_locking_of_weak_free_patch`, `continuum_mobilized`, `continuum_silo`, `local_floor`, `continuum_cohesive`, `continuum_hopper_lower`, `continuum_hopper_upper`, `continuum_mound`, `continuum_boundary`, and `continuum_mound_cohesive`). For all 10 compared statements, `lake comparator` checked that the proofs match the stated Lean theorems and `nanoda` 0.4.32 checked the exported proofs.
 
-For the 7 compared statements in `RegistryChallenge.lean`, `lake comparator` checked that the proofs match the stated Lean theorems, and `nanoda` 0.4.32 checked the exported proofs.
+Four steps of this paper's own argument remain assumed as explicit hypotheses in the ten compared statements at full paper generality:
 
-The [Lean README](lean/README.md) lists all hypotheses, omitted steps, and principal omissions. The [claim map](lean/CLAIM_MAP.tsv) and [proof guide](lean/WHAT_TO_READ.md) lead to the individual declarations.
+1. **B1 — Chimney full-prism normal trace (`continuum_mobilized`):** When applied to the Section 7 chimney, the compared statement assumes an $L^1$ vector normal traction with weak row pairing on the entire prism (including both horizontal faces), whereas the paper specifies only an $L^1$ side trace, surcharge, and moments.
+2. **B2 — Ambient full-face vector traction (`local_floor`):** Even when the top cap is empty, the compared floor statement assumes all three ambient vector traction components and their weak pairing near both full horizontal faces, whereas Sections 3 and 7 use only vertical floor load and cap surcharge.
+3. **B3 — Inner eikonal boundary normal trace (`local_floor`):** For the piecewise $C^1$ regularity branch of Section 2.1, the compared floor statement still requires an integrable normal traction on the entire boundary of the inner eikonal solid as input rather than deriving it.
+4. **B4 — Roof shear law or one-sided flux limit (`local_floor`):** The compared floor statement requires the caller to supply either the explicit roof shear inequality or an interior one-sided normal flux limit, whereas the paper treats the roof law as automatic for continuous or piecewise $C^1$ admissible fields.
+
+The ten compared statements also take the integrable-density form of the weak normal trace (`HDivTraction`), the classical planar and spatial divergence theorems, the Lipschitz graph area formula, and the displayed boundary-measure splits as explicit typed inputs (along with the physical mound footprint and the Mohr–Coulomb friction angle range; footprint zero-extension and the Drucker–Prager angle range are proved separately in the library, as are vertical-only and regular finite-piece weakenings of B1–B4 under explicit geometric inputs). Lean does not prove these external analytic formulas (they are not formalized in Lean). Experimental data, numerical simulations, and unrestricted irregular domain decompositions are outside the formalization.
+
+The [Lean README](lean/README.md) details all ten compared statements, all assumptions, the separate library modules, and omissions. The [claim map](lean/CLAIM_MAP.tsv), [additional inventory](lean/EXTENDED_CLAIMS.tsv), and [proof guide](lean/WHAT_TO_READ.md) index the individual declarations.
 
 Theorem numbers as in version 2 of the paper.
 
@@ -37,7 +44,8 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
+- Earlier Lean 4 files listed in `NOTICE`: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0 (see `LICENSE-APACHE`).
+- New Lean 4 additions and documentation: Copyright (C) Dave Goel 2026–now. All rights reserved (see `LICENSE` and `NOTICE`).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
@@ -46,6 +54,7 @@ Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic times
 
 - **`v1.01`** — [`timestamps/v1.01/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_silo_floor_load/blob/main/timestamps/v1.01/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.01/SHA256SUMS.txt`](https://github.com/david44hello/paper_silo_floor_load/blob/main/timestamps/v1.01/SHA256SUMS.txt) (33 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 04:10:17 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981793** (`2026-12-27 05:11:33 UTC`)
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_silo_floor_load/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_silo_floor_load/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 04:20:23 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981640** (`2026-12-26 04:30:45 UTC`)
+- **`v2-lean`** — [`timestamps/v2-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_silo_floor_load/blob/main/timestamps/v2-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_silo_floor_load/blob/main/timestamps/v2-lean/SHA256SUMS.txt) (96 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 19:19:43 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 19:19 UTC`)
 - **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_silo_floor_load/blob/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_silo_floor_load/blob/main/timestamps/v2/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 04:36:11 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981793** (`2026-12-27 05:11:33 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.

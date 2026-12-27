@@ -3,13 +3,16 @@
   "solution_module": "RegistrySolution",
   "definition_names": [],
   "theorem_names": [
-    "GranularArching.theorem_1A_virial_floor",
-    "GranularArching.theorem_2A_mobilized_envelope",
-    "GranularArching.theorem_2B_reverse_janssen",
-    "GranularArching.theorem_3_1_hopper_lower",
-    "GranularArching.theorem_3_2_hopper_upper",
-    "GranularArching.theorem_4_2_sandpile_bracket",
-    "GranularArching.theorem_4_3_sandpile_base_friction"
+    "GranularArching.theorem_2B_no_self_locking_of_weak_free_patch",
+    "GranularArching.continuum_mobilized",
+    "GranularArching.continuum_silo",
+    "GranularArching.local_floor",
+    "GranularArching.continuum_cohesive",
+    "GranularArching.continuum_hopper_lower",
+    "GranularArching.continuum_hopper_upper",
+    "GranularArching.continuum_mound",
+    "GranularArching.continuum_boundary",
+    "GranularArching.continuum_mound_cohesive"
   ],
   "permitted_axioms": [
     "propext",

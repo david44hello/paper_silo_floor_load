@@ -1,8 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. All rights reserved.
 module
 
-public import GranularArching
-
-/-!
-The library proves the compared statements of `RegistryChallenge.lean`, under the same names.
--/
+public import GranularArching.Theorems.ContinuumLaws

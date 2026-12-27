@@ -1,1 +1,37 @@
 Copyright (C) Dave Goel 2026--now.
+
+The following original files remain covered by the Apache License, Version 2.0.
+lean/GranularArching.lean
+lean/GranularArching/Defs.lean
+lean/GranularArching/Lemmas/ConeExtremals.lean
+lean/GranularArching/Lemmas/MohrCoulomb.lean
+lean/GranularArching/Lemmas/Thresholds.lean
+lean/GranularArching/Lemmas/WallAndBracket.lean
+lean/GranularArching/Theorems/BoundaryTrace.lean
+lean/GranularArching/Theorems/CalculusHelpers.lean
+lean/GranularArching/Theorems/DiskEikonal.lean
+lean/GranularArching/Theorems/DruckerPrager.lean
+lean/GranularArching/Theorems/GeometryIntegrals.lean
+lean/GranularArching/Theorems/Hopper.lean
+lean/GranularArching/Theorems/HopperLimit.lean
+lean/GranularArching/Theorems/Sandpile.lean
+lean/GranularArching/Theorems/SiloFloor.lean
+lean/GranularArching/Theorems/SiloUpper.lean
+lean/GranularArching/Theorems/Unification.lean
+lean/GranularArching/Theorems/VolumeHelpers.lean
+lean/GranularArching/Theorems/Witnesses.lean
+lean/lake-manifest.json
+lean/lakefile.toml
+lean/lean-toolchain
+lean/scripts/audit.py
+lean/scripts/check.sh
+
+The independent comparison copy in lean/RegistryChallenge/Core.lean
+uses definitions from lean/GranularArching/Defs.lean with a shorter
+selection, changed imports and comments omitted. Those definitions
+retain their Apache 2.0 terms. No rights in the other new material
+are granted by that license.
+
+Earlier public versions of lean/PrintAxioms.lean, lean/RegistryChallenge.lean,
+and lean/RegistrySolution.lean (published at tags v1.01 and v2) also retain
+their original Apache License, Version 2.0, terms (see LICENSE-APACHE).

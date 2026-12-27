@@ -1,193 +1,879 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. All rights reserved.
 module
 
-public import GranularArching
+public import GranularArching.Extended
 
-#check @GranularArching.theorem_1A_virial_floor
-#print axioms GranularArching.theorem_1A_virial_floor
-
-#check @GranularArching.theorem_1B_eikonal_floor
-#print axioms GranularArching.theorem_1B_eikonal_floor
-
-#check @GranularArching.theorem_1B_disk_floor
-#print axioms GranularArching.theorem_1B_disk_floor
-
-#check @GranularArching.corollary_1_1_silo_refute_passive_janssen
-#print axioms GranularArching.corollary_1_1_silo_refute_passive_janssen
-
-#check @GranularArching.theorem_2A_mobilized_envelope
-#print axioms GranularArching.theorem_2A_mobilized_envelope
-
-#check @GranularArching.theorem_2B_reverse_janssen
-#print axioms GranularArching.theorem_2B_reverse_janssen
-
-#check @GranularArching.theorem_2B_no_self_locking
-#print axioms GranularArching.theorem_2B_no_self_locking
-
-#check @GranularArching.theorem_3_1_hopper_lower
-#print axioms GranularArching.theorem_3_1_hopper_lower
-
-#check @GranularArching.theorem_3_2_hopper_upper
-#print axioms GranularArching.theorem_3_2_hopper_upper
-
-#check @GranularArching.theorem_3_4_cylindrical_limit_exp
-#print axioms GranularArching.theorem_3_4_cylindrical_limit_exp
-
-#check @GranularArching.theorem_4_2_sandpile_bracket
-#print axioms GranularArching.theorem_4_2_sandpile_bracket
-
-#check @GranularArching.theorem_4_3_sandpile_base_friction
-#print axioms GranularArching.theorem_4_3_sandpile_base_friction
-
-#check @GranularArching.theorem_5B_cone_inclusion
-#print axioms GranularArching.theorem_5B_cone_inclusion
-
-#check @GranularArching.theorem_5B_sharp_bracket
-#print axioms GranularArching.theorem_5B_sharp_bracket
-
-#check @GranularArching.lemma_1_mc_equiv_zero
-#print axioms GranularArching.lemma_1_mc_equiv_zero
-
-#check @GranularArching.lemma_1_mc_equiv
-#print axioms GranularArching.lemma_1_mc_equiv
-
-#check @GranularArching.lemma_2_upper
+#print axioms GranularArching.Vec3
+#print axioms GranularArching.Vec2
+#print axioms GranularArching.Mat3
+#print axioms GranularArching.eX
+#print axioms GranularArching.eY
+#print axioms GranularArching.eZ
+#print axioms GranularArching.horiz
+#print axioms GranularArching.mkVec3
+#print axioms GranularArching.horizVec3
+#print axioms GranularArching.vec3NormSq
+#print axioms GranularArching.vec3Norm
+#print axioms GranularArching.vec2NormSq
+#print axioms GranularArching.vec2Norm
+#print axioms GranularArching.frobInner
+#print axioms GranularArching.frobNormSq
+#print axioms GranularArching.normalStress
+#print axioms GranularArching.shearTraction
+#print axioms GranularArching.horizShear
+#print axioms GranularArching.IsOrthonormalFrame3
+#print axioms GranularArching.K_p
+#print axioms GranularArching.K_a
+#print axioms GranularArching.InMohrCoulombZero
+#print axioms GranularArching.InMohrCoulomb
+#print axioms GranularArching.I1
+#print axioms GranularArching.devStress
+#print axioms GranularArching.J2
+#print axioms GranularArching.InDruckerPrager
+#print axioms GranularArching.sinPhiDP
+#print axioms GranularArching.phiDP
+#print axioms GranularArching.cDP
+#print axioms GranularArching.A_mat
+#print axioms GranularArching.K_plus
+#print axioms GranularArching.K_minus
+#print axioms GranularArching.muCrit
+#print axioms GranularArching.expQuot
+#print axioms GranularArching.expQuotPos
+#print axioms GranularArching.Phi_m
+#print axioms GranularArching.muHop
+#print axioms GranularArching.K_hop_plus
+#print axioms GranularArching.K_hop_minus
+#print axioms GranularArching.mHopPlus
+#print axioms GranularArching.mHopMinus
+#print axioms GranularArching.gradVec
+#print axioms GranularArching.SatisfiesGaussGreen
+#print axioms GranularArching.siloDomain
+#print axioms GranularArching.siloTopMeasure
+#print axioms GranularArching.siloBotMeasure
+#print axioms GranularArching.siloWallMeasure
+#print axioms GranularArching.siloBoundaryMeasure
+#print axioms GranularArching.bottomForce
+#print axioms GranularArching.topSurcharge
+#print axioms GranularArching.bottomMoment
+#print axioms GranularArching.topMoment
+#print axioms GranularArching.horizTangent
+#print axioms GranularArching.distBoundary
+#print axioms GranularArching.eikonalHeight
+#print axioms GranularArching.eikonalSolid
+#print axioms GranularArching.eikonalRoofProj
+#print axioms GranularArching.eikonalCapProj
+#print axioms GranularArching.eikonalRoofNormal
+#print axioms GranularArching.eikonalRoofMeasure
+#print axioms GranularArching.eikonalBoundaryMeasure
+#print axioms GranularArching.HasEikonalRoofRepresentation
+#print axioms GranularArching.hopperRadius
+#print axioms GranularArching.disk2
+#print axioms GranularArching.hopperDomain
+#print axioms GranularArching.moundDomain
+#print axioms GranularArching.moundBaseMeasure
+#print axioms GranularArching.closedBall3
+#print axioms GranularArching.openBall3
+#print axioms GranularArching.HasConePreservingMollification
+#print axioms GranularArching.trace_mul_eq_sum_eigenvalues
+#print axioms GranularArching.conj_diagonal_mem_mc
 #print axioms GranularArching.lemma_2_upper
-
-#check @GranularArching.lemma_2_lower
 #print axioms GranularArching.lemma_2_lower
-
-#check @GranularArching.lemma_3_upper
+#print axioms GranularArching.sin_pos_of_mem_Ioo
+#print axioms GranularArching.cos_pos_of_mem_Ioo
+#print axioms GranularArching.sin_lt_one_of_mem_Ioo
+#print axioms GranularArching.tan_pos_of_mem_Ioo
+#print axioms GranularArching.K_p_pos
+#print axioms GranularArching.K_p_gt_one
+#print axioms GranularArching.K_a_pos
+#print axioms GranularArching.K_a_lt_one
+#print axioms GranularArching.K_p_mul_K_a
+#print axioms GranularArching.K_p_sub_one_div_add_one
+#print axioms GranularArching.three_K_p_add_one_div
+#print axioms GranularArching.K_p_add_three_div
+#print axioms GranularArching.K_p_sub_one_div_tan
+#print axioms GranularArching.one_sub_K_a_div_tan
+#print axioms GranularArching.vec3NormSq_nonneg
+#print axioms GranularArching.vec2NormSq_nonneg
+#print axioms GranularArching.vec3Norm_nonneg
+#print axioms GranularArching.vec3Norm_sq
+#print axioms GranularArching.vec3NormSq_shearTraction
+#print axioms GranularArching.real_unitary_transpose_mul_self
+#print axioms GranularArching.real_unitary_mul_transpose_self
+#print axioms GranularArching.real_spectral_eq
+#print axioms GranularArching.spectral_weights_sum
+#print axioms GranularArching.spectral_normalStress
+#print axioms GranularArching.spectral_mulVec_normSq
+#print axioms GranularArching.eigenvector_unit
+#print axioms GranularArching.eigenvector_orthog
+#print axioms GranularArching.normalStress_eigenvector
+#print axioms GranularArching.normalStress_ge_min_eig
+#print axioms GranularArching.normalStress_le_max_eig
+#print axioms GranularArching.lemma_1_mc_equiv_zero
+#print axioms GranularArching.normalStress_add_smul_one
+#print axioms GranularArching.shearTraction_add_smul_one
+#print axioms GranularArching.isHermitian_add_smul_one
+#print axioms GranularArching.lemma_1_mc_equiv
+#print axioms GranularArching.mc_trace_le_mul_normalStress
+#print axioms GranularArching.mc_trace_nonneg
+#print axioms GranularArching.mc_eq_zero_of_trace_eq_zero
+#print axioms GranularArching.mc_zero_conj_orthogonal
+#print axioms GranularArching.A_mat_isHermitian
+#print axioms GranularArching.A_mat_spectral_diag
+#print axioms GranularArching.A_mat_upper_iff
+#print axioms GranularArching.A_mat_lower_iff
+#print axioms GranularArching.K_plus_gt_threshold
+#print axioms GranularArching.K_plus_pos
 #print axioms GranularArching.lemma_3_upper
-
-#check @GranularArching.lemma_3_lower
+#print axioms GranularArching.K_minus_pos
+#print axioms GranularArching.K_minus_lt_threshold
 #print axioms GranularArching.lemma_3_lower
-
-#check @GranularArching.mul_K_minus_strictMono_eta
+#print axioms GranularArching.K_plus_zero
+#print axioms GranularArching.K_minus_zero
 #print axioms GranularArching.mul_K_minus_strictMono_eta
-
-#check @GranularArching.mul_K_minus_strictAnti_phi
 #print axioms GranularArching.mul_K_minus_strictAnti_phi
-
-#check @GranularArching.lemma_4_wall_cone_general
+#print axioms GranularArching.horiz_virial_le_zero
+#print axioms GranularArching.horiz_virial_ge_zero
 #print axioms GranularArching.lemma_4_wall_cone_general
-
-#check @GranularArching.lemma_4_wall_cone_mobilized
 #print axioms GranularArching.lemma_4_wall_cone_mobilized
-
-#check @GranularArching.lemma_5_rot_bracket_2d
 #print axioms GranularArching.lemma_5_rot_bracket_2d
-
-#check @GranularArching.lemma_5_rot_bracket_3d
 #print axioms GranularArching.lemma_5_rot_bracket_3d
-
-#check @GranularArching.lemma_5_standard_3d
 #print axioms GranularArching.lemma_5_standard_3d
-
-#check @GranularArching.proposition_2_1_flat_trace_transmission
+#print axioms GranularArching.ballFraction
+#print axioms GranularArching.HalfDensityBoundary
+#print axioms GranularArching.unique_adjacent_piece
+#print axioms GranularArching.roof_of_regular_pieces
+#print axioms GranularArching.upper_limsup
+#print axioms GranularArching.fixed_outlet_signed_limsup
+#print axioms GranularArching.shrinking_outlet_signed_limsup
+#print axioms GranularArching.physical_disk
+#print axioms GranularArching.mound_base_in_frontier
+#print axioms GranularArching.boundaryArea_moundDomain
+#print axioms GranularArching.hopper_mobilization_angle
+#print axioms GranularArching.column_mobilization_bound
+#print axioms GranularArching.Body
+#print axioms GranularArching.integrable_of_compact_weight
+#print axioms GranularArching.Body.volume_mul
+#print axioms GranularArching.Body.boundary_mul
+#print axioms GranularArching.Body.tests
+#print axioms GranularArching.Body.integrable
+#print axioms GranularArching.Body.flat_integrable
+#print axioms GranularArching.Body.flat_vertical
+#print axioms GranularArching.Body.flat_moment
+#print axioms GranularArching.mc_collar_normal_lower
+#print axioms GranularArching.mc_collar_shear_lower
+#print axioms GranularArching.collarCutoff
+#print axioms GranularArching.collarCutoff_zero
+#print axioms GranularArching.collarCutoff_nonneg
+#print axioms GranularArching.collarCutoff_deriv_integral
 #print axioms GranularArching.proposition_2_1_flat_trace_transmission
-
-#check @GranularArching.floor_moment_abs_le
-#print axioms GranularArching.floor_moment_abs_le
-
-#check @GranularArching.theorem_1A_rough_floor
-#print axioms GranularArching.theorem_1A_rough_floor
-
-#check @GranularArching.theorem_1B_cohesive_critical_spans
-#print axioms GranularArching.theorem_1B_cohesive_critical_spans
-
-#check @GranularArching.corollary_1_1_refute_passive_janssen
-#print axioms GranularArching.corollary_1_1_refute_passive_janssen
-
-#check @GranularArching.corollary_1_1_thirty_degrees
-#print axioms GranularArching.corollary_1_1_thirty_degrees
-
-#check @GranularArching.corollary_1_2_cohesive_silo_algebra
-#print axioms GranularArching.corollary_1_2_cohesive_silo_algebra
-
-#check @GranularArching.theorem_2A_rough_envelope
-#print axioms GranularArching.theorem_2A_rough_envelope
-
-#check @GranularArching.theorem_3_2_cubic_apex_screening
-#print axioms GranularArching.theorem_3_2_cubic_apex_screening
-
-#check @GranularArching.theorem_3_3_outlet_eikonal_floor
-#print axioms GranularArching.theorem_3_3_outlet_eikonal_floor
-
-#check @GranularArching.theorem_3_4_cylindrical_limit_roots
-#print axioms GranularArching.theorem_3_4_cylindrical_limit_roots
-
-#check @GranularArching.theorem_4_1_identities
-#print axioms GranularArching.theorem_4_1_identities
-
-#check @GranularArching.theorem_4_2_bracket
-#print axioms GranularArching.theorem_4_2_bracket
-
-#check @GranularArching.theorem_4_2_geom_cap
-#print axioms GranularArching.theorem_4_2_geom_cap
-
-#check @GranularArching.theorem_4_2_hydrostatic_exclusion
-#print axioms GranularArching.theorem_4_2_hydrostatic_exclusion
-
-#check @GranularArching.theorem_4_3_base_friction
-#print axioms GranularArching.theorem_4_3_base_friction
-
-#check @GranularArching.theorem_4_3_thirty_degree_sharpening
-#print axioms GranularArching.theorem_4_3_thirty_degree_sharpening
-
-#check @GranularArching.theorem_5A_trapdoor_floor
-#print axioms GranularArching.theorem_5A_trapdoor_floor
-
-#check @GranularArching.theorem_5A_trapdoor_chimney_ceiling
-#print axioms GranularArching.theorem_5A_trapdoor_chimney_ceiling
-
-#check @GranularArching.theorem_5B_sharp_witness
+#print axioms GranularArching.hasFDerivAt_coord
+#print axioms GranularArching.contDiff_coord
+#print axioms GranularArching.measurable_mkVec3_const
+#print axioms GranularArching.measurable_mkVec3_prod
+#print axioms GranularArching.gradVec_const
+#print axioms GranularArching.frobInner_zero_left
+#print axioms GranularArching.gradVec_sub_const
+#print axioms GranularArching.frobInner_one_left
+#print axioms GranularArching.contDiffOn_sub_const
+#print axioms GranularArching.contDiffOn_exp_eZ
+#print axioms GranularArching.frobInner_gradVec_exp_eZ
+#print axioms GranularArching.contDiff_horizVec3
+#print axioms GranularArching.contDiffOn_exp_horiz
+#print axioms GranularArching.frobInner_gradVec_exp_horiz
+#print axioms GranularArching.contDiffOn_z_eZ
+#print axioms GranularArching.frobInner_gradVec_z_eZ
+#print axioms GranularArching.contDiffOn_half_zSq_eZ
+#print axioms GranularArching.frobInner_gradVec_half_zSq_eZ
+#print axioms GranularArching.contDiffOn_half_rSq_eZ
+#print axioms GranularArching.frobInner_gradVec_half_rSq_eZ
+#print axioms GranularArching.contDiffOn_z_horiz
+#print axioms GranularArching.frobInner_gradVec_z_horiz
+#print axioms GranularArching.contDiffOn_horiz
+#print axioms GranularArching.frobInner_gradVec_horiz
+#print axioms GranularArching.integral_exp_Ioo
+#print axioms GranularArching.integral_exp_neg_Ioo
+#print axioms GranularArching.integral_rpow_hopper
+#print axioms GranularArching.cap_level_null
+#print axioms GranularArching.cap_strict_ae
+#print axioms GranularArching.chimneyTraction
+#print axioms GranularArching.chimneyTraction_top
+#print axioms GranularArching.chimneyTraction_bottom
+#print axioms GranularArching.chimneyTraction_side
+#print axioms GranularArching.chimney_traction_iff
+#print axioms GranularArching.ChimneyFaceAgreement
+#print axioms GranularArching.chimney_faces_agree
+#print axioms GranularArching.ChimneyFaceAgreement.loads
+#print axioms GranularArching.MobilizedChimney
+#print axioms GranularArching.ChimneyCeiling
+#print axioms GranularArching.chimney_mobilized
+#print axioms GranularArching.MobilizedChimney.of_side
+#print axioms GranularArching.ChimneyFaceAgreement.transfer
+#print axioms GranularArching.physical_chimney
+#print axioms GranularArching.local_chimney
+#print axioms GranularArching.siloWall_area_disk2
+#print axioms GranularArching.boundaryArea_siloDomain_disk2
+#print axioms GranularArching.continuum_cohesive_of_parametricArea
+#print axioms GranularArching.circlePerimeterMeasure
+#print axioms GranularArching.CircularWallCoulomb
+#print axioms GranularArching.circlePerimeterMeasure_univ
+#print axioms GranularArching.cohesiveSiloBound
+#print axioms GranularArching.cohesive_silo_virial_floor
+#print axioms GranularArching.cohesiveSiloBound_eq
+#print axioms GranularArching.corollary_1_2_cohesive_silo
+#print axioms GranularArching.corollary_1_2_zero_wall_friction
+#print axioms GranularArching.continuous_expQuot_rate
+#print axioms GranularArching.corollary_1_2_wall_limit
+#print axioms GranularArching.corollary_1_2_tresca_correction
+#print axioms GranularArching.corollary_1_2_tresca_limit
+#print axioms GranularArching.ColumnExample.square
+#print axioms GranularArching.ColumnExample.offset₂
+#print axioms GranularArching.ColumnExample.offset
+#print axioms GranularArching.ColumnExample.sideLength
+#print axioms GranularArching.ColumnExample.sideX
+#print axioms GranularArching.ColumnExample.sideY
+#print axioms GranularArching.ColumnExample.perimeter
+#print axioms GranularArching.ColumnExample.measurable_square
+#print axioms GranularArching.ColumnExample.area
+#print axioms GranularArching.ColumnExample.pressure
+#print axioms GranularArching.ColumnExample.stress
+#print axioms GranularArching.ColumnExample.traction
+#print axioms GranularArching.ColumnExample.balance
+#print axioms GranularArching.ColumnExample.body
+#print axioms GranularArching.ColumnExample.admissible
+#print axioms GranularArching.ColumnExample.horizontal
+#print axioms GranularArching.ColumnExample.loads
+#print axioms GranularArching.ColumnExample.floor_friction
+#print axioms GranularArching.ColumnExample.normal
+#print axioms GranularArching.ColumnExample.wall_charts
+#print axioms GranularArching.ColumnExample.support
+#print axioms GranularArching.ColumnExample.wall_loads
+#print axioms GranularArching.ColumnExample.wall_friction
+#print axioms GranularArching.ColumnExample.radius
+#print axioms GranularArching.ColumnExample.radius_pos
+#print axioms GranularArching.ColumnExample.radius_sq
+#print axioms GranularArching.ColumnExample.radial_bound
+#print axioms GranularArching.ColumnExample.corner
+#print axioms GranularArching.ColumnExample.two_sided
+#print axioms GranularArching.ColumnExample.raw_corner_fails
+#print axioms GranularArching.ColumnExample.concrete
+#print axioms GranularArching.coneMoundHeight
+#print axioms GranularArching.coneMound
+#print axioms GranularArching.coneMound_measurableSet
+#print axioms GranularArching.integral_disk2_radial
+#print axioms GranularArching.integral_coneMound
+#print axioms GranularArching.coneMound_moments
+#print axioms GranularArching.coneMoundBasalMoment
+#print axioms GranularArching.coneMound_cohesionless
+#print axioms GranularArching.coneMound_hydrostatic_moment
+#print axioms GranularArching.coneMound_exclusions
+#print axioms GranularArching.coneMound_thirty_degrees
+#print axioms GranularArching.coneMound_shallow_bounds
+#print axioms GranularArching.coneMound_shallow_limit
+#print axioms GranularArching.ConeTrace
+#print axioms GranularArching.SupportingChart
+#print axioms GranularArching.trace_on_chart
+#print axioms GranularArching.trace_on_cover
+#print axioms GranularArching.horizontalChart
+#print axioms GranularArching.trace_horizontal
+#print axioms GranularArching.YieldField
+#print axioms GranularArching.YieldField.mc
+#print axioms GranularArching.YieldField.zero
+#print axioms GranularArching.YieldField.of_variable
+#print axioms GranularArching.continuum_unloaded
+#print axioms GranularArching.continuum_eikonal
+#print axioms GranularArching.continuum_mobilized
+#print axioms GranularArching.continuum_silo
+#print axioms GranularArching.continuum_cohesive
+#print axioms GranularArching.continuum_hopper_lower
+#print axioms GranularArching.continuum_hopper_upper
+#print axioms GranularArching.continuum_mound
+#print axioms GranularArching.continuum_boundary
+#print axioms GranularArching.continuum_mound_cohesive
+#print axioms GranularArching.continuous_expQuot
+#print axioms GranularArching.Phi_m_eq_expQuot
+#print axioms GranularArching.tendsto_hopper_cylindrical_factors_full
+#print axioms GranularArching.tendsto_muHop_zero
+#print axioms GranularArching.tendsto_mHopPlus_mul_tan
+#print axioms GranularArching.tendsto_mHopMinus_mul_tan
+#print axioms GranularArching.theorem_3_4_cylindrical_limit_lower
+#print axioms GranularArching.theorem_3_4_cylindrical_limit_upper
+#print axioms GranularArching.theorem_3_4_cylindrical_limit_geometry
+#print axioms GranularArching.theorem_3_4_cylindrical_limit_zero
+#print axioms GranularArching.theorem_5B_strict_bracket
+#print axioms GranularArching.theorem_5B_bracket_witnesses
+#print axioms GranularArching.theorem_5B_bracket_optimal
+#print axioms GranularArching.theorem_5B_sharp_witness_cohesive
+#print axioms GranularArching.distBoundary_disk2
+#print axioms GranularArching.disk2_measurableSet
+#print axioms GranularArching.eikonalCapProj_disk2_subset_zero
+#print axioms GranularArching.volume_eikonalCapProj_disk2
+#print axioms GranularArching.volume_real_eikonalRoofProj_disk2
+#print axioms GranularArching.integral_eikonalHeight_disk2
+#print axioms GranularArching.frobNormSq_eq_trace_mul
+#print axioms GranularArching.J2_eq_eig_formula
+#print axioms GranularArching.I1_add_smul_one
+#print axioms GranularArching.J2_add_smul_one
+#print axioms GranularArching.sinPhiDP_mem_Ioo
+#print axioms GranularArching.phiDP_mem_Ioo
+#print axioms GranularArching.sin_phiDP
+#print axioms GranularArching.cos_phiDP
+#print axioms GranularArching.cDP_div_tan_phiDP
+#print axioms GranularArching.dp_zero_eig_bounds
+#print axioms GranularArching.dp_lode_ineq
+#print axioms GranularArching.theorem_5B_cone_inclusion
 #print axioms GranularArching.theorem_5B_sharp_witness
-
-#check @GranularArching.theorem_5C_heterogeneous_cone_inclusion
-#print axioms GranularArching.theorem_5C_heterogeneous_cone_inclusion
-
-#check @GranularArching.theorem_5C_cone_optimality
-#print axioms GranularArching.theorem_5C_cone_optimality
-
-#check @GranularArching.theorem_5C_heterogeneous_roof_bound
-#print axioms GranularArching.theorem_5C_heterogeneous_roof_bound
-
-#check @GranularArching.circle_corner_factor
+#print axioms GranularArching.theorem_5B_sharp_bracket
+#print axioms GranularArching.moundFootprint
+#print axioms GranularArching.moundFreeArea
+#print axioms GranularArching.moundBaseTraction
+#print axioms GranularArching.moundBasePressure
+#print axioms GranularArching.moundFootprint_subset
+#print axioms GranularArching.moundFootprint_measurableSet
+#print axioms GranularArching.moundDomain_footprint
+#print axioms GranularArching.boundaryArea_moundFootprint
+#print axioms GranularArching.moundFreeArea_of_graph
+#print axioms GranularArching.moundBasePressure_of_mem
+#print axioms GranularArching.moundBasePressure_of_height_zero
+#print axioms GranularArching.ae_moundBaseTraction_iff
+#print axioms GranularArching.integral_mul_moundBasePressure
+#print axioms GranularArching.integrableOn_mul_moundBasePressure
+#print axioms GranularArching.integral_moundBasePressure
+#print axioms GranularArching.moundBasePressure_nonneg
+#print axioms GranularArching.continuum_mound_footprint
+#print axioms GranularArching.continuum_mound_cohesive_footprint
+#print axioms GranularArching.continuum_mound_footprint_uniform
+#print axioms GranularArching.continuum_mound_cohesive_footprint_uniform
 #print axioms GranularArching.circle_corner_factor
-
-#check @GranularArching.square_corner_factor
 #print axioms GranularArching.square_corner_factor
-
-#check @GranularArching.ellipse_corner_ratio
 #print axioms GranularArching.ellipse_corner_ratio
-
-#check @GranularArching.eikonal_volume_circle
 #print axioms GranularArching.eikonal_volume_circle
-
-#check @GranularArching.eikonal_volume_slit
 #print axioms GranularArching.eikonal_volume_slit
-
-#check @GranularArching.eikonal_volume_rectangle_and_square
 #print axioms GranularArching.eikonal_volume_rectangle_and_square
-
-#check @GranularArching.cone_geometric_moments
 #print axioms GranularArching.cone_geometric_moments
-
-#check @GranularArching.wedge_geometric_moments
 #print axioms GranularArching.wedge_geometric_moments
-
-#check @GranularArching.witness_isotropic_mem_mc
+#print axioms GranularArching.hopper_wall_identity
+#print axioms GranularArching.hopper_wall_nonneg
+#print axioms GranularArching.hopper_wall_eq_zero_mobilized
+#print axioms GranularArching.K_hop_plus_spec
+#print axioms GranularArching.K_hop_minus_spec
+#print axioms GranularArching.contDiffOn_hopper_eZ
+#print axioms GranularArching.frobInner_gradVec_hopper_eZ
+#print axioms GranularArching.contDiffOn_hopper_horiz
+#print axioms GranularArching.frobInner_gradVec_hopper_horiz
+#print axioms GranularArching.theorem_3_1_hopper_lower
+#print axioms GranularArching.theorem_3_2_hopper_upper
+#print axioms GranularArching.theorem_3_2_cubic_apex_screening
+#print axioms GranularArching.theorem_3_3_outlet_eikonal_floor
+#print axioms GranularArching.theorem_3_4_cylindrical_limit_roots
+#print axioms GranularArching.hopperRadial
+#print axioms GranularArching.hopperWallNormal
+#print axioms GranularArching.hopperWallTangent
+#print axioms GranularArching.hopperWallAzimuth
+#print axioms GranularArching.hopperRadial_unit
+#print axioms GranularArching.hopper_wall_frame
+#print axioms GranularArching.hopper_wall_projections
+#print axioms GranularArching.hopper_wall_decomposition
+#print axioms GranularArching.hopper_wall_shear_norm
+#print axioms GranularArching.HopperWallCoulomb
+#print axioms GranularArching.hopperWallCoulomb_iff
+#print axioms GranularArching.hopper_wall_cos_pos
+#print axioms GranularArching.hopper_wall_friction
+#print axioms GranularArching.hopper_wall_traction_identity
+#print axioms GranularArching.hopper_wall_traction_bound
+#print axioms GranularArching.hopper_wall_azimuth_eq_zero
+#print axioms GranularArching.hopper_wall_moment_projections
+#print axioms GranularArching.theorem_3_1_hopper_lower_coulomb
+#print axioms GranularArching.theorem_3_2_hopper_upper_mobilized
+#print axioms GranularArching.hopperRadius_sq_antitone
+#print axioms GranularArching.eikonalSolid_outlet_subset_hopperDomain
+#print axioms GranularArching.theorem_3_3_hopper_outlet_floor
+#print axioms GranularArching.tendsto_hopper_cylindrical_factors
+#print axioms GranularArching.theorem_3_4_cylindrical_limit_exp
+#print axioms GranularArching.ParametricArea
+#print axioms GranularArching.extrusion
+#print axioms GranularArching.parameters
+#print axioms GranularArching.extrude_jacobian
+#print axioms GranularArching.extrusion_area
+#print axioms GranularArching.PerimeterArcs
+#print axioms GranularArching.PerimeterArcs.length
+#print axioms GranularArching.PerimeterArcs.wall
+#print axioms GranularArching.ParametricArea.graph
+#print axioms GranularArching.PerimeterArcs.boundary
+#print axioms GranularArching.exists_supportingChart_of_local
+#print axioms GranularArching.levelNormal
+#print axioms GranularArching.contDiffAt_levelGrad
+#print axioms GranularArching.contDiffAt_levelNormal
+#print axioms GranularArching.levelNormal_unit
+#print axioms GranularArching.exists_supportingChart_of_contDiffAt_two
+#print axioms GranularArching.exists_countable_chart_cover
+#print axioms GranularArching.LocalDefiningFunctions
+#print axioms GranularArching.LocalDefiningFunctions.of_frontier
+#print axioms GranularArching.LocalDefiningFunctions.chart_cover
+#print axioms GranularArching.trace_on_local_patches
+#print axioms GranularArching.levelGrad_comp_horiz
+#print axioms GranularArching.planarLevelNormal
+#print axioms GranularArching.levelNormal_comp_horiz
+#print axioms GranularArching.PlanarDefiningFunctions
+#print axioms GranularArching.PlanarDefiningFunctions.of_frontier
+#print axioms GranularArching.PlanarDefiningFunctions.lift
+#print axioms GranularArching.WallCharts.of_local
+#print axioms GranularArching.WallCharts.of_planar
+#print axioms GranularArching.VerticalPatchNormal
+#print axioms GranularArching.PatchNormal.vertical
+#print axioms GranularArching.VerticalPatchNormal.transfer
+#print axioms GranularArching.PatchNormal.vertical_locality
+#print axioms GranularArching.SharedPressureFaces
+#print axioms GranularArching.SharedPrismFaces.pressure
+#print axioms GranularArching.SharedPressureFaces.localize
+#print axioms GranularArching.eikonal_vertical_trace
+#print axioms GranularArching.eikonal_pressure_agrees
+#print axioms GranularArching.eikonal_pressure_integrable
+#print axioms GranularArching.local_floor_pressure
+#print axioms GranularArching.local_floor_vertical
+#print axioms GranularArching.local_floor_pressure_deep
+#print axioms GranularArching.mound_pressure
+#print axioms GranularArching.mound_bracket_contact
+#print axioms GranularArching.mound_cohesionless
+#print axioms GranularArching.hopperBoundaryMeasure
+#print axioms GranularArching.Body.hopper_tests
+#print axioms GranularArching.hopper_moment
+#print axioms GranularArching.hopper_subcritical_denominator_pos
+#print axioms GranularArching.hopper_corrected_force_le
+#print axioms GranularArching.theorem_3_1_hopper_rough_lower
+#print axioms GranularArching.theorem_3_2_hopper_rough_upper
+#print axioms GranularArching.HasWeakRowDiv
+#print axioms GranularArching.partitionTraction
+#print axioms GranularArching.HasWeakRowDiv.restrict
+#print axioms GranularArching.HDivTraction.hasWeakRowDiv
+#print axioms GranularArching.HasWeakRowDiv.eq_ae
+#print axioms GranularArching.partitionTraction_vanishes_off_frontier
+#print axioms GranularArching.HDivTraction.of_partition
+#print axioms GranularArching.HasWeakRowDiv.rowDiv_eq_on_piece
+#print axioms GranularArching.HDivTraction.of_smooth_partition
+#print axioms GranularArching.roof_representation_of_smooth_partition
+#print axioms GranularArching.wallSupport
+#print axioms GranularArching.wallLever
+#print axioms GranularArching.wallMargin
+#print axioms GranularArching.wallCornerRatio
+#print axioms GranularArching.circleWallNormal
+#print axioms GranularArching.circlePerimeter_geometry
+#print axioms GranularArching.circlePerimeter_supporting_line
+#print axioms GranularArching.disk2_max_radius
+#print axioms GranularArching.theorem_1A_circle_perimeter
+#print axioms GranularArching.theorem_2A_circle_perimeter
+#print axioms GranularArching.tangentFace
+#print axioms GranularArching.tangentFace_coordinates
+#print axioms GranularArching.tangentFace_distance
+#print axioms GranularArching.tangentFacesMeasure
+#print axioms GranularArching.ae_tangentFacesMeasure_iff
+#print axioms GranularArching.tangentFacesMeasure_ne_zero
+#print axioms GranularArching.tangentFaces_geometry
+#print axioms GranularArching.theorem_2A_circumscribed_polygon_perimeter
+#print axioms GranularArching.centeredSquare
+#print axioms GranularArching.squareFaceNormal
+#print axioms GranularArching.squareWallNormal
+#print axioms GranularArching.squarePerimeterMeasure
+#print axioms GranularArching.squareFaceNormal_unit
+#print axioms GranularArching.squarePerimeterMeasure_univ
+#print axioms GranularArching.squareWallNormal_face
+#print axioms GranularArching.squarePerimeter_geometry
+#print axioms GranularArching.ae_squarePerimeter_iff
+#print axioms GranularArching.mem_centeredSquare
+#print axioms GranularArching.mem_closure_centeredSquare
+#print axioms GranularArching.squarePerimeter_supporting_line
+#print axioms GranularArching.centeredSquare_max_radius
+#print axioms GranularArching.theorem_2A_square_perimeter
+#print axioms GranularArching.squarePerimeter_le_iff
+#print axioms GranularArching.squarePerimeter_margin
+#print axioms GranularArching.squarePerimeter_margin_pos_iff
+#print axioms GranularArching.squarePerimeter_corner_le_iff
+#print axioms GranularArching.squarePerimeter_corner_superlevel_pos
+#print axioms GranularArching.squarePerimeter_corner_essSup
+#print axioms GranularArching.theorem_1A_square_perimeter
+#print axioms GranularArching.ColumnExample.square_open
+#print axioms GranularArching.ColumnExample.hdiv
+#print axioms GranularArching.ColumnExample.planar
+#print axioms GranularArching.ColumnExample.yield_field
+#print axioms GranularArching.ColumnExample.physical_two_sided
+#print axioms GranularArching.ColumnExample.HorizontalArea
+#print axioms GranularArching.ColumnExample.horizontalArea_of_graph
+#print axioms GranularArching.ColumnExample.horizontalArea_iff_unit
+#print axioms GranularArching.ColumnExample.wall_area
+#print axioms GranularArching.ColumnExample.surface_area
+#print axioms GranularArching.ColumnExample.domain_volume
+#print axioms GranularArching.ColumnExample.physical_family
+#print axioms GranularArching.ColumnExample.physical_concrete
+#print axioms GranularArching.euclideanArea
+#print axioms GranularArching.boundaryArea
+#print axioms GranularArching.RepresentsNormal
+#print axioms GranularArching.HDivTraction
+#print axioms GranularArching.boundaryArea_supported
+#print axioms GranularArching.HDivTraction.finite_volume
+#print axioms GranularArching.HDivTraction.gaussGreen
+#print axioms GranularArching.HDivTraction.body
+#print axioms GranularArching.HDivTraction.unique
+#print axioms GranularArching.FluxGeometry
+#print axioms GranularArching.rowDiv
+#print axioms GranularArching.FluxGeometry.smooth
+#print axioms GranularArching.HDivTraction.eq_mulVec
+#print axioms GranularArching.HDivTraction.shift
+#print axioms GranularArching.cohesive_patch_transmission
+#print axioms GranularArching.HDivTraction.partition
+#print axioms GranularArching.HDivTraction.replace_interior
+#print axioms GranularArching.piecewise_flux_limit
+#print axioms GranularArching.roof_representation_of_pieces
+#print axioms GranularArching.piecewise_floor
+#print axioms GranularArching.Planar.Point
+#print axioms GranularArching.Planar.Stress
+#print axioms GranularArching.Planar.MohrCoulomb
+#print axioms GranularArching.Planar.mohrCoulomb_iff_principal
+#print axioms GranularArching.Planar.MohrCoulomb.bracket
+#print axioms GranularArching.Planar.solid
+#print axioms GranularArching.Planar.power
+#print axioms GranularArching.Planar.Equilibrium
+#print axioms GranularArching.Planar.Equilibrium.force
+#print axioms GranularArching.Planar.theorem_4_1_identities
+#print axioms GranularArching.Planar.measurableSet_solid
+#print axioms GranularArching.Planar.integral_solid
+#print axioms GranularArching.Planar.wedgeHeight
+#print axioms GranularArching.Planar.continuous_wedgeHeight
+#print axioms GranularArching.Planar.wedgeHeight_bounds
+#print axioms GranularArching.Planar.wedge_moments
+#print axioms GranularArching.Planar.MohrCoulomb.diagonal_nonneg
+#print axioms GranularArching.Planar.Equilibrium.geom_cap
+#print axioms GranularArching.Planar.Equilibrium.moment_bounds
+#print axioms GranularArching.Planar.Equilibrium.shear_lower
+#print axioms GranularArching.Planar.Equilibrium.shear_upper
+#print axioms GranularArching.Planar.basalMoment
+#print axioms GranularArching.Planar.Equilibrium.wedge_force
+#print axioms GranularArching.Planar.theorem_4_2_wedge_bracket
+#print axioms GranularArching.Planar.theorem_4_3_wedge_base_friction
+#print axioms GranularArching.Planar.wedge_hydrostatic_moment
+#print axioms GranularArching.Planar.theorem_4_2_wedge_hydrostatic_exclusion
+#print axioms GranularArching.Planar.slitHeight
+#print axioms GranularArching.Planar.slitCap
+#print axioms GranularArching.Planar.slitDensity
+#print axioms GranularArching.Planar.RoofTrace
+#print axioms GranularArching.Planar.RoofTrace.vertical
+#print axioms GranularArching.Planar.slit_area
+#print axioms GranularArching.Planar.theorem_1B_slit
+#print axioms GranularArching.Planar.slit_deep_geometry
+#print axioms GranularArching.Planar.theorem_1B_slit_deep
+#print axioms GranularArching.moundDomain_nonempty_iff
+#print axioms GranularArching.isOpen_moundDomain
+#print axioms GranularArching.moundDomain_fubini
+#print axioms GranularArching.mound_hydrostatic_weight
+#print axioms GranularArching.mound_hydrostatic_moments
+#print axioms GranularArching.mound_hydrostatic_exclusion
+#print axioms GranularArching.mound_not_hydrostatic_of_continuousOn
+#print axioms GranularArching.rectangle2
+#print axioms GranularArching.mem_rectangle2
+#print axioms GranularArching.isOpen_rectangle2
+#print axioms GranularArching.volume_rectangle2
+#print axioms GranularArching.volume_rectangle2_ne_top
+#print axioms GranularArching.distBoundary_rectangle2
+#print axioms GranularArching.superlevel_distBoundary_rectangle2
+#print axioms GranularArching.volume_superlevel_distBoundary_rectangle2
+#print axioms GranularArching.volume_eikonalCapProj_rectangle2
+#print axioms GranularArching.volume_real_eikonalRoofProj_rectangle2
+#print axioms GranularArching.integral_eikonalHeight_rectangle2_layers
+#print axioms GranularArching.integral_eikonalHeight_rectangle2
+#print axioms GranularArching.integral_eikonalHeight_square
+#print axioms GranularArching.theorem_1B_rectangle_floor
+#print axioms GranularArching.theorem_1B_rectangle_floor_cohesionless
+#print axioms GranularArching.theorem_1B_square_floor
+#print axioms GranularArching.theorem_1B_square_floor_cohesionless
+#print axioms GranularArching.horizontalGradient
+#print axioms GranularArching.lipschitz_distBoundary
+#print axioms GranularArching.ae_differentiableAt_distBoundary
+#print axioms GranularArching.distBoundary_mul_horizontalGradient
+#print axioms GranularArching.exists_nearest_frontier
+#print axioms GranularArching.horizontalGradient_distBoundary_unit
+#print axioms GranularArching.ae_horizontalGradient_distBoundary_unit
+#print axioms GranularArching.graphParam
+#print axioms GranularArching.surfaceJacobian
+#print axioms GranularArching.graphJacobian
+#print axioms GranularArching.graphNormal
+#print axioms GranularArching.dotProduct_horizontalGradient
+#print axioms GranularArching.fderiv_graphParam
+#print axioms GranularArching.graphJacobian_eq_sqrt_gram
+#print axioms GranularArching.graphJacobian_pos
+#print axioms GranularArching.eq_graphNormal_iff
+#print axioms GranularArching.eikonalElevation
+#print axioms GranularArching.continuous_distBoundary
+#print axioms GranularArching.lipschitz_eikonalElevation
+#print axioms GranularArching.measurableSet_eikonalRoofProj
+#print axioms GranularArching.eikonalElevation_on_roof
+#print axioms GranularArching.eikonalElevation_on_cap
+#print axioms GranularArching.hasFDerivAt_eikonalElevation
+#print axioms GranularArching.eikonalElevation_geometry
+#print axioms GranularArching.ae_eikonalElevation_geometry
+#print axioms GranularArching.eikonalElevation_lt_height
+#print axioms GranularArching.frontier_eikonalSolid
+#print axioms GranularArching.graphAreaMeasure
+#print axioms GranularArching.measurableEmbedding_graphParam
+#print axioms GranularArching.graphAreaMeasure_of_ae_const
+#print axioms GranularArching.graphAreaMeasure_cap
+#print axioms GranularArching.graphAreaMeasure_roof
+#print axioms GranularArching.graphAreaMeasure_eikonalElevation
+#print axioms GranularArching.SatisfiesGraphAreaFormula
+#print axioms GranularArching.HasEikonalGraphArea
+#print axioms GranularArching.SatisfiesGraphAreaFormula.eikonal
+#print axioms GranularArching.HasEikonalGraphArea.eq_eikonalBoundaryMeasure
+#print axioms GranularArching.HasEikonalGraphArea.ae_on_roof_iff
+#print axioms GranularArching.HasEikonalGraphArea.ae_normal_iff
+#print axioms GranularArching.HasGraphShearTrace
+#print axioms GranularArching.HasGraphShearTrace.of_outward_normal
+#print axioms GranularArching.hasEikonalRoofRepresentation_of_graph
+#print axioms GranularArching.hasEikonalRoofRepresentation_of_frontier
+#print axioms GranularArching.volume_eikonalSolid_ne_top
+#print axioms GranularArching.theorem_1B_eikonal_floor_of_graph
+#print axioms GranularArching.theorem_5A_trapdoor_floor_of_graph
+#print axioms GranularArching.OneSidedFlux
+#print axioms GranularArching.OneSidedFlux.shear
+#print axioms GranularArching.FluxGeometry.oneSided
+#print axioms GranularArching.roof_representation_of_limits
+#print axioms GranularArching.roof_representation_of_smooth
+#print axioms GranularArching.variable_eikonal_floor_of_limits
+#print axioms GranularArching.weighted_cauchy_schwarz
+#print axioms GranularArching.theorem_4_1_identities
+#print axioms GranularArching.theorem_4_2_bracket
+#print axioms GranularArching.theorem_4_2_geom_cap
+#print axioms GranularArching.theorem_4_2_hydrostatic_exclusion
+#print axioms GranularArching.theorem_4_3_base_friction
+#print axioms GranularArching.theorem_4_3_thirty_degree_sharpening
+#print axioms GranularArching.theorem_4_2_sandpile_bracket
+#print axioms GranularArching.theorem_4_3_sandpile_base_friction
+#print axioms GranularArching.hopper_weighted_force_le
+#print axioms GranularArching.theorem_3_2_subcritical_hopper_upper
+#print axioms GranularArching.hopper_cubic_upper_with_surcharge
+#print axioms GranularArching.theorem_3_2_subcritical_cubic_apex_screening
+#print axioms GranularArching.tendsto_hopper_surcharge_of_isBigO
+#print axioms GranularArching.theorem_3_2_fixed_outlet_eventually
+#print axioms GranularArching.theorem_3_2_fixed_outlet_limsup
+#print axioms GranularArching.theorem_3_2_fixed_outlet_force_limsup
+#print axioms GranularArching.theorem_3_2_shrinking_outlet_weighted_eventually
+#print axioms GranularArching.theorem_3_2_shrinking_outlet_weighted_limsup
+#print axioms GranularArching.theorem_3_2_shrinking_outlet_force_limsup
+#print axioms GranularArching.theorem_3_2_shrinking_outlet_force_isBigO
+#print axioms GranularArching.PatchNormal
+#print axioms GranularArching.HDivTraction.patch
+#print axioms GranularArching.PatchNormal.restrict
+#print axioms GranularArching.PatchNormal.integrable_test
+#print axioms GranularArching.PatchNormal.locality
+#print axioms GranularArching.HDivTraction.locality
+#print axioms GranularArching.ContainsPrism
+#print axioms GranularArching.ContainsPrism.silo
+#print axioms GranularArching.ContainsPrism.hopper
+#print axioms GranularArching.SharedPrismFaces
+#print axioms GranularArching.ContainsPrism.faces
+#print axioms GranularArching.SharedPrismFaces.local_prism
+#print axioms GranularArching.eikonal_floor_agrees
+#print axioms GranularArching.eikonal_cap_agrees
+#print axioms GranularArching.common_loads
+#print axioms GranularArching.eikonal_height_positive
+#print axioms GranularArching.local_floor
+#print axioms GranularArching.physical_floor
+#print axioms GranularArching.mobilized_column
+#print axioms GranularArching.silo_two_sided
+#print axioms GranularArching.integral_siloBoundaryMeasure
+#print axioms GranularArching.floor_moment_abs_le
+#print axioms GranularArching.theorem_1A_virial_floor
+#print axioms GranularArching.theorem_1A_rough_floor
+#print axioms GranularArching.eikonal_roof_vertical_bound
+#print axioms GranularArching.theorem_1B_eikonal_floor
+#print axioms GranularArching.theorem_1B_cohesive_critical_spans
+#print axioms GranularArching.corollary_1_1_refute_passive_janssen
+#print axioms GranularArching.corollary_1_1_thirty_degrees
+#print axioms GranularArching.corollary_1_2_cohesive_silo_algebra
+#print axioms GranularArching.theorem_1B_disk_floor
+#print axioms GranularArching.corollary_1_1_silo_refute_passive_janssen
+#print axioms GranularArching.PlanarFlux
+#print axioms GranularArching.support_bound_pos
+#print axioms GranularArching.effective_floor
+#print axioms GranularArching.effective_moment
+#print axioms GranularArching.silo_moment
+#print axioms GranularArching.wallArea
+#print axioms GranularArching.WallCharts
+#print axioms GranularArching.wallPressure
+#print axioms GranularArching.wallLateral
+#print axioms GranularArching.wallShear
+#print axioms GranularArching.trace_silo_wall
+#print axioms GranularArching.theorem_2A_mobilized_envelope
+#print axioms GranularArching.theorem_2A_rough_envelope
+#print axioms GranularArching.theorem_2B_reverse_janssen
+#print axioms GranularArching.isOpen_openBall3
+#print axioms GranularArching.openBall3_subset_closedBall3
+#print axioms GranularArching.ball_virial_zero_propagation
+#print axioms GranularArching.closedBall3_subset_of_isOpen
+#print axioms GranularArching.theorem_2B_no_self_locking
+#print axioms GranularArching.disk_open
+#print axioms GranularArching.mem_closure_disk2
+#print axioms GranularArching.mem_frontier_disk2
+#print axioms GranularArching.disk_frontier_null
+#print axioms GranularArching.disk_ne_univ
+#print axioms GranularArching.SatisfiesGraphAreaFormula.horizontal
+#print axioms GranularArching.SatisfiesGraphAreaFormula.rim_null
+#print axioms GranularArching.hopperWall
+#print axioms GranularArching.hopperWallArea
+#print axioms GranularArching.measurableSet_hopperWall
+#print axioms GranularArching.hopperWallArea_supported
+#print axioms GranularArching.hopperWallArea_geometry
+#print axioms GranularArching.support_hopperWallArea_subset
+#print axioms GranularArching.frontier_hopperDomain
+#print axioms GranularArching.boundaryArea_hopperDomain
+#print axioms GranularArching.restrict_boundaryArea_hopperWall
+#print axioms GranularArching.hopperWallArea_le_boundaryArea
+#print axioms GranularArching.hopperWallArea_ae_frontier
+#print axioms GranularArching.hopperWall_eq_graph
+#print axioms GranularArching.hopperWallArea_eq_map
+#print axioms GranularArching.hopperWallArea_finite
+#print axioms GranularArching.boundaryArea_hopperDomain_finite
+#print axioms GranularArching.support_hopperWallArea
+#print axioms GranularArching.siloWall
+#print axioms GranularArching.measurableSet_siloWall
+#print axioms GranularArching.frontier_siloDomain
+#print axioms GranularArching.boundaryArea_siloDomain_split
+#print axioms GranularArching.boundaryArea_siloDomain
+#print axioms GranularArching.siloWall_perimeter_supported
+#print axioms GranularArching.continuousAt_K_plus
+#print axioms GranularArching.continuous_K_minus
+#print axioms GranularArching.tendsto_K_plus_zero
+#print axioms GranularArching.tendsto_K_minus_zero
+#print axioms GranularArching.theorem_1A_K_plus_limit
+#print axioms GranularArching.theorem_1A_square_K_plus_limit
+#print axioms GranularArching.theorem_2A_K_minus_limit
+#print axioms GranularArching.K_minus_at_cot
+#print axioms GranularArching.K_plus_sub_K_p_isBigO
+#print axioms GranularArching.K_minus_sub_K_a_isBigO
+#print axioms GranularArching.K_plus_small_angle
+#print axioms GranularArching.K_minus_small_angle
+#print axioms GranularArching.Phi_m_pos
+#print axioms GranularArching.continuousAt_Phi_m_three
+#print axioms GranularArching.continuous_Phi_m
+#print axioms GranularArching.hopperPlusPoly
+#print axioms GranularArching.hopperMinusPoly
+#print axioms GranularArching.hopperPlusPoly_eq
+#print axioms GranularArching.hopperMinusPoly_eq
+#print axioms GranularArching.hopper_leading_pos_iff
+#print axioms GranularArching.hopper_leading_zero_iff
+#print axioms GranularArching.hopperMinusPoly_zero_pos_iff
+#print axioms GranularArching.K_hop_plus_factor
+#print axioms GranularArching.K_hop_plus_unique
+#print axioms GranularArching.hopperMinusPoly_strictAntiOn
+#print axioms GranularArching.K_hop_minus_unique
+#print axioms GranularArching.K_hop_minus_linear
+#print axioms GranularArching.K_hop_plus_existsUnique_iff
+#print axioms GranularArching.K_hop_minus_existsUnique_iff
+#print axioms GranularArching.K_hop_plus_cone_iff
+#print axioms GranularArching.K_hop_minus_cone_iff
+#print axioms GranularArching.mHopPlus_pos
+#print axioms GranularArching.mHopMinus_pos
+#print axioms GranularArching.trace_ae_nonneg
+#print axioms GranularArching.TestIntegrals
+#print axioms GranularArching.levelGrad
+#print axioms GranularArching.trace_level_integral
+#print axioms GranularArching.trace_level_nonneg
+#print axioms GranularArching.dp_field
+#print axioms GranularArching.dp_transfer
+#print axioms GranularArching.dp_no_self_locking
+#print axioms GranularArching.DPRoofTrace
+#print axioms GranularArching.dp_eikonal_floor
+#print axioms GranularArching.variable_mound_contact
+#print axioms GranularArching.theorem_5A_trapdoor_floor
+#print axioms GranularArching.theorem_5A_trapdoor_chimney_ceiling
+#print axioms GranularArching.theorem_5C_heterogeneous_cone_inclusion
+#print axioms GranularArching.theorem_5C_cone_optimality
+#print axioms GranularArching.theorem_5C_heterogeneous_roof_bound
+#print axioms GranularArching.SatisfiesCompactEquilibrium
+#print axioms GranularArching.SatisfiesFreePatchEquilibrium
+#print axioms GranularArching.freePatchEquilibrium_of_gaussGreen
+#print axioms GranularArching.compactEquilibrium_zero_extension
+#print axioms GranularArching.mc_zero_extension
+#print axioms GranularArching.ball_zero_of_compactEquilibrium
+#print axioms GranularArching.theorem_2B_no_self_locking_of_compactEquilibrium
+#print axioms GranularArching.theorem_2B_no_self_locking_of_weak_free_patch
+#print axioms GranularArching.theorem_2B_no_self_locking_of_free_patch
+#print axioms GranularArching.Body.siloExpIntegrable
+#print axioms GranularArching.Body.silo_area_ne_top
+#print axioms GranularArching.effective_variable_wall
+#print axioms GranularArching.variable_column_wall
+#print axioms GranularArching.theorem_5C_column_floor
+#print axioms GranularArching.theorem_5C_column_reverse
+#print axioms GranularArching.theorem_5C_column_mobilized_zero
+#print axioms GranularArching.theorem_5C_column_mobilized
+#print axioms GranularArching.theorem_5C_column_mobilized_limit
+#print axioms GranularArching.hopper_wall_trace
+#print axioms GranularArching.theorem_5C_hopper_lower_coulomb
+#print axioms GranularArching.theorem_5C_hopper_rough_lower
+#print axioms GranularArching.theorem_5C_hopper_upper_mobilized
+#print axioms GranularArching.theorem_5C_hopper_rough_upper
+#print axioms GranularArching.theorem_5C_hopper_lower
+#print axioms GranularArching.theorem_5C_hopper_upper
+#print axioms GranularArching.eikonalCohesionShift
+#print axioms GranularArching.eikonalEffectiveCohesion
+#print axioms GranularArching.eikonal_shift_bounded_of_bounds
+#print axioms GranularArching.theorem_5C_heterogeneous_cone_inclusion_ae
+#print axioms GranularArching.eikonalEffectiveCohesion_eq_zero
+#print axioms GranularArching.eikonal_effective_traction
+#print axioms GranularArching.eikonalRoofPoint
+#print axioms GranularArching.measurable_eikonalRoofPoint
+#print axioms GranularArching.HasLocalEikonalRoofTrace
+#print axioms GranularArching.HasVariableEikonalRoofRepresentation
+#print axioms GranularArching.ae_eikonalRoofPoint_of_ae_roof
+#print axioms GranularArching.HasLocalEikonalRoofTrace.effective
+#print axioms GranularArching.HasVariableEikonalRoofRepresentation.effective
+#print axioms GranularArching.eikonalSolid_subset_siloDomain
+#print axioms GranularArching.eikonal_weight_lower_bound
+#print axioms GranularArching.eikonal_mass_lower_bound
+#print axioms GranularArching.eikonal_floor_of_projected_bound
+#print axioms GranularArching.theorem_5C_local_eikonal_floor
+#print axioms GranularArching.eikonal_floor_of_variable_density
+#print axioms GranularArching.VariableEikonalFloorBounds
+#print axioms GranularArching.theorem_5C_eikonal_floor
+#print axioms GranularArching.theorem_5C_silo_eikonal_floor
+#print axioms GranularArching.theorem_5C_trapdoor_floor
+#print axioms GranularArching.theorem_5C_disk_floor
+#print axioms GranularArching.outlet_prism_subset_hopperDomain
+#print axioms GranularArching.theorem_5C_outlet_eikonal_floor
+#print axioms GranularArching.SiloExpIntegrable
+#print axioms GranularArching.SiloWallConeBound
+#print axioms GranularArching.theorem_5C_silo_virial_floor
+#print axioms GranularArching.theorem_5C_silo_reverse_janssen
+#print axioms GranularArching.theorem_5C_silo_reverse_rough
+#print axioms GranularArching.SiloMobilizedWall
+#print axioms GranularArching.theorem_5C_silo_mobilized_envelope
+#print axioms GranularArching.theorem_5C_silo_mobilized_zero
+#print axioms GranularArching.theorem_5C_trapdoor_chimney_ceiling
+#print axioms GranularArching.integral_siloDomain_exp
+#print axioms GranularArching.integral_siloDomain_exp_neg
+#print axioms GranularArching.volume_real_eikonalSolid
+#print axioms GranularArching.volume_disk2
+#print axioms GranularArching.integral_hopperDomain_rpow
+#print axioms GranularArching.chimneyLifts
+#print axioms GranularArching.ChimneyFace
+#print axioms GranularArching.ChimneyFace.vertical
+#print axioms GranularArching.ChimneyFace.horizontal
+#print axioms GranularArching.ChimneyFace.Q
+#print axioms GranularArching.ChimneyFace.M0
+#print axioms GranularArching.ChimneyFace.F
+#print axioms GranularArching.ChimneyFace.M
+#print axioms GranularArching.ChimneyFace.scale_on_face
+#print axioms GranularArching.ChimneyFace.Coulomb
+#print axioms GranularArching.ChimneyFace.Coulomb.load
+#print axioms GranularArching.ChimneyFace.Coulomb.moment
+#print axioms GranularArching.WeakChimney
+#print axioms GranularArching.WeakChimney.wall_compression
+#print axioms GranularArching.WeakChimney.moment
+#print axioms GranularArching.WeakChimney.floor_coulomb
+#print axioms GranularArching.weak_chimney_mobilized
 #print axioms GranularArching.witness_isotropic_mem_mc
-
-#check @GranularArching.witness_anisotropic_mc_thirty_deg
 #print axioms GranularArching.witness_anisotropic_mc_thirty_deg
-
-#check @GranularArching.witness_drucker_prager_nondegenerate
 #print axioms GranularArching.witness_drucker_prager_nondegenerate
-
-#check @GranularArching.witness_nonvacuous_regimes
 #print axioms GranularArching.witness_nonvacuous_regimes
-
-#check @GranularArching.witness_cube_gauss_green
+#print axioms GranularArching.unitSquare
+#print axioms GranularArching.unitCube
+#print axioms GranularArching.cubeOutwardNormal
+#print axioms GranularArching.cubeFaceMeasure
+#print axioms GranularArching.unitCubeBoundaryMeasure
 #print axioms GranularArching.witness_cube_gauss_green
