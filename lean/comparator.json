@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "GranularArching.theorem_1A_virial_floor",
+    "GranularArching.theorem_2A_mobilized_envelope",
+    "GranularArching.theorem_2B_reverse_janssen",
+    "GranularArching.theorem_3_1_hopper_lower",
+    "GranularArching.theorem_3_2_hopper_upper",
+    "GranularArching.theorem_4_2_sandpile_bracket",
+    "GranularArching.theorem_4_3_sandpile_base_friction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
